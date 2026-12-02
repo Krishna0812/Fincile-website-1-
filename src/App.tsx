@@ -17,6 +17,10 @@ import BlogPayPalReconciliation from "./pages/BlogPayPalReconciliation.tsx";
 import BlogBNPLReconciliation from "./pages/BlogBNPLReconciliation.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import { WebAuth } from "./pages/web/WebAuth.tsx";
+import { WebDashboard } from "./pages/web/WebDashboard.tsx";
+import { WebRun } from "./pages/web/WebRun.tsx";
+import { WebAdmin } from "./pages/web/WebAdmin.tsx";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +44,11 @@ const App = () => (
           <Route path="/blog/shopify-paypal-reconciliation" element={<BlogPayPalReconciliation />} />
           <Route path="/blog/shopify-bnpl-reconciliation" element={<BlogBNPLReconciliation />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/login" element={<WebAuth mode="login" />} />
+          <Route path="/signup" element={<WebAuth mode="signup" />} />
+          <Route path="/app" element={<WebDashboard />} />
+          <Route path="/app/runs/:id" element={<WebRun />} />
+          <Route path="/admin" element={<WebAdmin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
