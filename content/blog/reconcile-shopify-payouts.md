@@ -1,6 +1,6 @@
 ---
 title: How to Reconcile Shopify Payouts: A Step-by-Step Guide
-seoTitle: How to Reconcile Shopify Payouts: Step-by-Step Guide
+seoTitle: Shopify Payout Reconciliation: Step-by-Step Guide
 slug: reconcile-shopify-payouts
 date: 2026-10-07
 description: Match Shopify orders to payouts and your bank deposit. A step-by-step guide to reconciling Shopify Payments payouts, refunds, fees and chargebacks.
@@ -94,6 +94,8 @@ Once the payout ties, post it so your accounts show gross sales, fees, refunds a
 **Can I do this in a spreadsheet?** Yes, for a small store. Paste the payout CSV next to your orders export and match on order number. It gets slow as order volume grows.
 
 ## Skip the manual matching
+
+Doing this every month? Keep our [Shopify reconciliation checklist](/blog/shopify-reconciliation-checklist) open as a month-end routine.
 
 Reconciling by hand works, but it's repetitive. Fincile is a Shopify app that does the order-to-payout matching for you and flags what doesn't tie: orders marked paid that never settled, duplicate charges, chargebacks and failed refunds. You can start with a free audit of up to 100 orders by uploading a payout CSV, and export a CSV or PDF report for your accountant.
 
