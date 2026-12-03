@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api, ApiError, formatCents, type WebUser } from "@/lib/webApi";
+import { useSeoMeta } from "@/lib/seo";
 
 type RunRow = { id: string; created_at: string; gateway: string; total_transactions: number; total_issues: number; total_loss_cents: number; health_score: number };
 
@@ -15,6 +16,8 @@ async function readFile(file: File | undefined): Promise<string> {
 
 export function WebDashboard() {
   const navigate = useNavigate();
+  useSeoMeta({ title: "Dashboard | Fincile", description: "Your Fincile reconciliation dashboard.", path: "/app", noindex: true });
+
   const [user, setUser] = useState<WebUser | null>(null);
   const [runs, setRuns] = useState<RunRow[]>([]);
   const [error, setError] = useState("");

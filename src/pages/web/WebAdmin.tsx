@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api, ApiError } from "@/lib/webApi";
+import { useSeoMeta } from "@/lib/seo";
 
 type AdminUser = { id: string; email: string; name: string; role: string; plan: string; plan_status: string; created_at: string; run_count: number };
 
 export function WebAdmin() {
   const [users, setUsers] = useState<AdminUser[]>([]);
+  useSeoMeta({ title: "Admin | Fincile", description: "Fincile admin.", path: "/admin", noindex: true });
+
   const [error, setError] = useState("");
 
   useEffect(() => {

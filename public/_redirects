@@ -8,3 +8,7 @@
 # rather than duplicating legal content across two codebases.
 /privacy https://app.getfincile.com/privacy 301
 /terms https://app.getfincile.com/terms 301
+
+# /pricing is not a route on this site, so it fell through to the 200 NotFound
+# page. Google already shows www.getfincile.com/pricing in search results.
+/pricing https://app.getfincile.com/pricing 301

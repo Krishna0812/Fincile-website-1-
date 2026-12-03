@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api, formatCents } from "@/lib/webApi";
+import { useSeoMeta } from "@/lib/seo";
 
 type Exception = { id: string; category: string; issueType: string; orderId: string; gateway: string; orderDate: string; varianceCents: number; riskLevel: string; notes: string };
 type RunDetail = { id: string; createdAt: string; gateway: string; report: { totalTransactions: number; totalIssues: number; totalLossCents: number; healthScore: number; summary: string; recommendations: string[] }; exceptions: Exception[] };
@@ -15,6 +16,8 @@ function toCsv(rows: Exception[]): string {
 
 export function WebRun() {
   const { id } = useParams();
+  useSeoMeta({ title: "Run | Fincile", description: "Reconciliation run details.", path: "/app/runs", noindex: true });
+
   const [run, setRun] = useState<RunDetail | null>(null);
   const [error, setError] = useState("");
 

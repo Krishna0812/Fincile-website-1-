@@ -5,9 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api, ApiError } from "@/lib/webApi";
+import { useSeoMeta } from "@/lib/seo";
 
 export function WebAuth({ mode }: { mode: "login" | "signup" }) {
   const navigate = useNavigate();
+  useSeoMeta({ title: "Account | Fincile", description: "Log in or create a Fincile account.", path: "/login", noindex: true });
+
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
