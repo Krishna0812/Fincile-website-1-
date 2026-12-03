@@ -6,7 +6,7 @@ date: 2026-10-07
 description: Match Shopify orders to payouts and your bank deposit. A step-by-step guide to reconciling Shopify Payments payouts, refunds, fees and chargebacks.
 ---
 
-If you sell on Shopify, your sales report and your bank balance will rarely agree on the first try. That's normal. The skill is knowing which differences are just timing and which ones need chasing.
+Shopify payout reconciliation is the job of proving that every order marked paid reached your bank, and that each payout equals the deposit you received. If you sell on Shopify, your sales report and your bank balance will rarely agree on the first try. That's normal. The skill is knowing which differences are just timing and which ones need chasing.
 
 This guide walks through how to reconcile Shopify Payments payouts, one payout at a time, so you can match orders to deposits and spot what's missing. It's written for store owners and for the bookkeepers and accountants who close their books.
 
@@ -90,6 +90,12 @@ Once the payout ties, post it so your accounts show gross sales, fees, refunds a
 **How long do Shopify payouts take?** It depends on your country, your payout schedule and your account. Check Shopify's current payout timing guidance for your region.
 
 **What if an order is paid but I can't find the money?** First check it isn't just pending. If it's well past its expected date and not in any payout, contact Shopify Payments support with the order number.
+
+**How do I download a Shopify payout reconciliation report?** In Shopify admin, open Finance, then Payouts, click the payout date, then Export and Export payout transactions. For a whole period, use Settings, Payments, View payouts, View Transactions, then Export and choose Export balance transactions. See Step 1 above.
+
+**What is the difference between Shopify payments reconciliation and payout reconciliation?** Payments reconciliation checks that each customer charge is recorded against the right order. Payout reconciliation checks that the batch of charges, minus fees, refunds and chargebacks, equals the deposit in your bank. Most stores need both.
+
+**Why do my Shopify orders and my accounting not reconcile?** Usually because the books record gross sales while the bank receives a net payout, and because refunds, fees, disputes and timing land in different periods. Record each payout as one entry that matches the bank deposit, and keep fees and refunds on their own lines.
 
 **Can I do this in a spreadsheet?** Yes, for a small store. Paste the payout CSV next to your orders export and match on order number. It gets slow as order volume grows.
 

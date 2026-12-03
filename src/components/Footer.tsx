@@ -8,6 +8,8 @@ const links = [
   { label: 'Security', href: '/#security', internal: false },
   { label: 'About', href: '/about', internal: true },
   { label: 'Blog', href: '/blog', internal: true },
+  { label: 'Shopify Reconciliation Software', href: '/blog/shopify-reconciliation-software', internal: true },
+  { label: 'Payout Reconciliation Guide', href: '/blog/reconcile-shopify-payouts', internal: true },
   { label: 'Contact', href: '/#contact', internal: false },
 ];
 

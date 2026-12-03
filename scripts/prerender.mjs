@@ -25,6 +25,7 @@ const routes = [
   "/blog/reconcile-shopify-payouts",
   "/blog/shopify-order-paid-no-payment-stripe",
   "/blog/shopify-reconciliation-checklist",
+  "/blog/shopify-reconciliation-software",
 ];
 
 const mimeTypes = {
