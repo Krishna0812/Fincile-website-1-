@@ -6,7 +6,7 @@ date: 2026-11-13
 description: A practical month-end checklist for reconciling Shopify orders, payouts, fees, refunds and bank deposits, with the checks that catch real problems.
 ---
 
-Use this checklist at the end of each month, or after each payout if you process many orders. It is written for store owners and for the bookkeepers who close their books. The core idea is simple: reconcile payout by payout, not month by month, because a payout is the unit your bank actually sees.
+Shopify reconciliation means proving that your Shopify orders, your payouts and your bank deposits all agree. Use this checklist at the end of each month, or after each payout if you process many orders. It is written for store owners and for the bookkeepers who close their books. The core idea is simple: reconcile payout by payout, not month by month, because a payout is the unit your bank actually sees.
 
 ## Before you start
 
@@ -36,6 +36,22 @@ Use this checklist at the end of each month, or after each payout if you process
 - Confirm fees and refunds are recorded separately from sales.
 - Keep the payout report with the entry as support.
 
+## Shopify cash reconciliation best practices
+
+- Reconcile payout by payout, not month by month. A payout is the unit your bank sees.
+- Use a clearing account for payouts and check that it returns to zero.
+- Keep fees, refunds and chargebacks on separate lines from sales.
+- Save the payout report with each entry as support.
+- Chase orders marked paid with no matching payment first. They are the most likely to be real losses.
+
+## Frequently asked questions
+
+**What is Shopify reconciliation?** It is the monthly or per-payout check that orders, payouts and bank deposits tie out, with a written reason for every difference.
+
+**How often should I reconcile Shopify?** At least once a month. If you process many orders, reconcile after each payout.
+
+**Do I need software for Shopify reconciliation?** A spreadsheet works for a small store. As order volume grows, see [how to choose Shopify reconciliation software](/blog/shopify-reconciliation-software).
+
 ## Where Fincile fits
 
 Fincile checks the payments behind your Shopify orders. It compares orders marked paid against Stripe, PayPal or a payout CSV and lists missing payments, duplicate charges, chargebacks and failed refunds. It does not post entries to QuickBooks or Xero, and it does not change your books. Use it before you post, so the entries you record are based on payments that exist.
@@ -43,5 +59,6 @@ Fincile checks the payments behind your Shopify orders. It compares orders marke
 ## Related guides
 
 - [How to reconcile Shopify payouts, step by step](/blog/reconcile-shopify-payouts)
+- [Shopify reconciliation software: how to choose](/blog/shopify-reconciliation-software)
 - [Shopify order marked paid but no payment in Stripe](/blog/shopify-order-paid-no-payment-stripe)
 - [Why your Shopify payout doesn't match your sales](/blog/shopify-payout-discrepancy)
