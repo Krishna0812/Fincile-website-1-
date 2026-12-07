@@ -1,38 +1,28 @@
-import { useInView } from '@/hooks/use-animations';
-import { FileText, Clock, Lock } from 'lucide-react';
-import { SHOPIFY_APP_STORE_URL, TRIAL_LINE } from '@/lib/site';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
+import { PRICING_LINE } from '@/lib/site';
 
 export default function EarlyAccess() {
-  const { ref, inView } = useInView();
   return (
-    <section className="py-20 lg:py-28 gradient-section">
-      <div ref={ref} className={`container mx-auto px-4 lg:px-8 text-center max-w-3xl transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase border border-primary-foreground/30 text-primary-foreground px-4 py-1.5 rounded-full mb-6">
-          Get Started
-        </span>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground mb-4">
-          Run Your First Audit Free — No Credit Card Required
-        </h2>
-        <p className="text-base lg:text-lg text-primary-foreground/80 mb-10 leading-relaxed">
-          Install Fincile from the Shopify App Store and run your first audit free (up to 100 orders). See exactly what your store might be missing before you pay anything.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10">
-          {[
-            { icon: <FileText size={16} />, text: 'Free audit — up to 100 orders, no card needed' },
-            { icon: <Clock size={16} />, text: 'Results in minutes, not 24 hours' },
-            { icon: <Lock size={16} />, text: 'Read-only Shopify access, encrypted at rest' },
-          ].map(t => (
-            <div key={t.text} className="flex items-center gap-2 text-sm text-primary-foreground/90">
-              {t.icon} {t.text}
-            </div>
-          ))}
+    <section className="pb-12">
+      <div className="wrap">
+        <div className="grid items-center gap-10 rounded-3xl bg-accent px-6 py-10 md:grid-cols-[1.15fr_1fr] md:gap-14 md:p-16" data-reveal>
+          <div>
+            <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.6rem]">Run your first audit free. No card required.</h2>
+            <p className="mt-4 max-w-[52ch] text-muted-foreground">
+              Run your first audit free (up to 100 orders). See exactly what your store might be missing before you pay anything.
+            </p>
+          </div>
+          <div>
+            <ul className="grid gap-3.5">
+              {['Free audit, up to 100 orders', 'Results in minutes', 'We keep the results, not your uploaded files'].map((t) => (
+                <li key={t} className="flex items-start gap-3"><Check size={20} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />{t}</li>
+              ))}
+            </ul>
+            <Link to="/signup" className="btn btn-primary mt-7">Start free audit <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
+            <p className="mt-3.5 text-sm text-muted-foreground">{PRICING_LINE} <Link to="/pricing" className="link">See pricing</Link></p>
+          </div>
         </div>
-
-        <a href={SHOPIFY_APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center h-12 px-8 rounded-lg text-base font-semibold bg-card text-teal hover:bg-card/90 active:scale-[0.98] transition-all hover:-translate-y-0.5 shadow-lg mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-teal">
-          Install Free on Shopify →
-        </a>
-        <p className="text-sm text-primary-foreground/60">{TRIAL_LINE} Questions? Email support@getfincile.com</p>
       </div>
     </section>
   );

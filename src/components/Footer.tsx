@@ -1,74 +1,46 @@
 import { Link } from 'react-router-dom';
-import logo from '@/assets/fincile-logo.png';
-import { PRICING_LINE, TRIAL_LINE } from '@/lib/site';
+import { Brand } from './Navbar';
+import ServiceTerms from './ServiceTerms';
+import { PRICING_LINE, SHOPIFY_APP_STORE_URL, TRIAL_LINE } from '@/lib/site';
 
-const links = [
-  { label: 'How It Works', href: '/#how-it-works', internal: false },
-  { label: 'What We Detect', href: '/#what-we-detect', internal: false },
-  { label: 'Security', href: '/#security', internal: false },
-  { label: 'About', href: '/about', internal: true },
-  { label: 'Blog', href: '/blog', internal: true },
-  { label: 'Shopify Reconciliation Software', href: '/blog/shopify-reconciliation-software', internal: true },
-  { label: 'Payout Reconciliation Guide', href: '/blog/reconcile-shopify-payouts', internal: true },
-  { label: 'Contact', href: '/#contact', internal: false },
+const cols = [
+  { h: 'Product', links: [['How it works', '/#how-it-works'], ['What we detect', '/#what-we-detect'], ['Pricing', '/pricing'], ['Security', '/#security'], ['Log in', '/login']] },
+  { h: 'Resources', links: [['About', '/about'], ['Blog', '/blog'], ['Shopify reconciliation software', '/blog/shopify-reconciliation-software'], ['Payout reconciliation guide', '/blog/reconcile-shopify-payouts']] },
+  { h: 'Contact', links: [['support@getfincile.com', 'mailto:support@getfincile.com'], ['Request an audit', '/#contact'], ['Shopify app', SHOPIFY_APP_STORE_URL]] },
 ];
+
+const a = 'text-muted-foreground transition-colors hover:text-foreground';
 
 export default function Footer() {
   return (
-    <footer className="bg-navy py-16">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-10 mb-12">
+    <footer className="border-t border-border pb-10 pt-16 text-[0.92rem]">
+      <div className="wrap">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <img
-              src={logo}
-              alt="Fincile"
-              className="mb-4 block"
-              style={{ width: '150px', height: 'auto', objectFit: 'contain' }}
-            />
-            <p className="text-sm text-primary-foreground/60 leading-relaxed">
-              Revenue reconciliation and audit intelligence for Shopify merchants.
-            </p>
+            <Brand />
+            <p className="mt-3.5 max-w-[34ch] text-muted-foreground">Revenue reconciliation and audit intelligence for Shopify merchants.</p>
           </div>
-
-          <div>
-            <h4 className="text-sm font-semibold text-primary-foreground mb-4">Links</h4>
-            <div className="space-y-2">
-              {links.map((link) =>
-                link.internal ? (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    className="block text-sm text-primary-foreground/60 hover:text-teal transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="block text-sm text-primary-foreground/60 hover:text-teal transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                )
-              )}
+          {cols.map((c) => (
+            <div key={c.h}>
+              <h2 className="mb-3.5 text-[0.82rem] font-medium text-muted-foreground">{c.h}</h2>
+              <ul className="grid gap-2.5">
+                {c.links.map(([label, href]) => (
+                  <li key={href}>
+                    {href.startsWith('/') && !href.includes('#') ? (
+                      <Link to={href} className={a}>{label}</Link>
+                    ) : (
+                      <a href={href} className={a} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-semibold text-primary-foreground mb-4">Get in Touch</h4>
-            <a href="mailto:support@getfincile.com" className="block text-sm text-teal hover:underline mb-2">
-              support@getfincile.com
-            </a>
-            <p className="text-sm text-primary-foreground/60">{TRIAL_LINE}</p>
-            <p className="text-sm text-primary-foreground/60">{PRICING_LINE}</p>
-          </div>
+          ))}
         </div>
-
-        <div className="border-t border-primary-foreground/10 pt-6">
-          <p className="text-xs text-primary-foreground/40 text-center">
-            (c) 2026 Fincile. Revenue Audit - Reconciliation - Intelligence. All rights reserved.
-          </p>
+        <ServiceTerms />
+        <div className="mt-10 flex flex-wrap justify-between gap-4 text-[0.84rem] text-muted-foreground">
+          <span>© 2026 Fincile. All rights reserved.</span>
+          <span>{TRIAL_LINE} {PRICING_LINE}</span>
         </div>
       </div>
     </footer>

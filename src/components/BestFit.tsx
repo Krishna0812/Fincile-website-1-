@@ -1,27 +1,61 @@
-import { useInView } from '@/hooks/use-animations';
-import { TrendingUp, RotateCcw, Search } from 'lucide-react';
+import { useRef, useState } from 'react';
 
-const cards = [
-  { icon: <TrendingUp size={22} />, title: 'Growing Stores', desc: 'Brands processing enough monthly orders that manual reconciliation checking is slow, inconsistent, or simply not happening. If you are processing 200+ orders per month, you need automated verification.' },
-  { icon: <RotateCcw size={22} />, title: 'Refund-Heavy Operations', desc: 'Teams dealing with frequent charge disputes, partial refunds, Buy Now Pay Later complexity, or multiple payment gateways running simultaneously across the same store.' },
-  { icon: <Search size={22} />, title: 'Founders & Finance Leads', desc: 'Operators who want a definitive answer to whether what Shopify shows as collected actually matches what settled in their bank account — before investors or accountants ask.' },
+const fits = [
+  { tab: 'Growing stores', big: '200+', title: 'Orders a month', body: 'At this volume, checking reconciliation by hand is slow, inconsistent or not happening at all. You need automated verification.' },
+  { tab: 'Refund-heavy operations', big: 'BNPL', title: 'Disputes, partial refunds, several gateways', body: 'Frequent charge disputes, partial refunds, Buy Now Pay Later complexity, or several gateways running on the same store.' },
+  { tab: 'Founders and finance leads', big: '1 answer', title: 'Does collected equal settled?', body: 'A definite answer on whether what Shopify shows as collected matches what settled in your bank, before investors or accountants ask.' },
 ];
 
 export default function BestFit() {
-  const { ref, inView } = useInView();
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const n = (i + d + fits.length) % fits.length;
+    setActive(n);
+    tabs.current[n]?.focus();
+  };
+
   return (
-    <section className="py-20 lg:py-28 bg-surface">
-      <div ref={ref} className={`container mx-auto px-4 lg:px-8 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <div className="text-center mb-14">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-teal mb-3 block">Best Fit</span>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-navy">Designed for Shopify Merchants With Reconciliation Pain</h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {cards.map(c => (
-            <div key={c.title} className="bg-card rounded-xl border border-border p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-              <div className="w-10 h-10 rounded-lg bg-teal-light flex items-center justify-center text-teal mb-4">{c.icon}</div>
-              <h3 className="text-base font-semibold text-navy mb-2">{c.title}</h3>
-              <p className="text-sm text-text-secondary leading-relaxed">{c.desc}</p>
+    <section className="border-t border-border py-24 md:py-32">
+      <div className="wrap">
+        <h2 className="mb-12 max-w-[760px] text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]" data-reveal>Built for Shopify merchants with reconciliation pain.</h2>
+        <div data-reveal>
+          <div role="tablist" aria-label="Who Fincile is for" className="mb-7 flex flex-wrap gap-2">
+            {fits.map((f, i) => (
+              <button
+                key={f.tab}
+                ref={(el) => (tabs.current[i] = el)}
+                role="tab"
+                id={`fit-tab-${i}`}
+                aria-controls={`fit-panel-${i}`}
+                aria-selected={active === i}
+                tabIndex={active === i ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => onKey(e, i)}
+                className={`h-11 rounded-full border px-5 text-[0.94rem] font-medium transition-colors duration-200 ${
+                  active === i ? 'border-foreground bg-foreground text-background' : 'border-input text-muted-foreground hover:border-foreground hover:text-foreground'
+                }`}
+              >
+                {f.tab}
+              </button>
+            ))}
+          </div>
+          {fits.map((f, i) => (
+            <div
+              key={f.tab}
+              role="tabpanel"
+              id={`fit-panel-${i}`}
+              aria-labelledby={`fit-tab-${i}`}
+              hidden={active !== i}
+              className="panel items-start [&:not([hidden])]:grid gap-4 p-7 md:grid-cols-[auto_1fr] md:gap-10 md:p-10"
+            >
+              <span className="num text-[2.6rem] font-medium leading-none text-primary md:text-[4rem]">{f.big}</span>
+              <div>
+                <h3 className="text-2xl font-semibold tracking-[-0.03em]">{f.title}</h3>
+                <p className="mt-2.5 max-w-[60ch] text-muted-foreground">{f.body}</p>
+              </div>
             </div>
           ))}
         </div>

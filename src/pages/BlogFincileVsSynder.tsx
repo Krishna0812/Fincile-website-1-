@@ -36,7 +36,7 @@ export default function BlogFincileVsSynder() {
     <div className="min-h-screen bg-surface flex flex-col">
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-24">
+      <main id="main" className="flex-1 pt-32 pb-24">
         <div className="container mx-auto px-4 lg:px-8 max-w-2xl">
 
           {/* Breadcrumb */}
@@ -116,7 +116,7 @@ export default function BlogFincileVsSynder() {
               <h3 className="text-xl font-bold text-primary-foreground mb-3">
                 See what Fincile catches in your Shopify data
               </h3>
-              <p className="text-sm text-primary-foreground/70 leading-relaxed mb-6 max-w-md mx-auto">
+              <p className="text-sm text-primary-foreground/85 leading-relaxed mb-6 max-w-md mx-auto">
                 Connect your Shopify store via OAuth, select your gateway, and run your first audit in under 5 minutes.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -124,18 +124,18 @@ export default function BlogFincileVsSynder() {
                   href="https://apps.shopify.com/fincile"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-teal text-navy hover:opacity-90 active:scale-[0.98] transition-all"
+                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all"
                 >
                   Try Free — Up to 100 Orders →
                 </a>
                 <Link
                   to="/"
-                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 transition-all"
+                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 transition-all"
                 >
-                  Learn more
+                  How Fincile works
                 </Link>
               </div>
-              <p className="text-xs text-primary-foreground/40 mt-4">No credit card required · Read-only access · Results in minutes</p>
+              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Read-only access · Results in minutes</p>
             </div>
 
           </article>

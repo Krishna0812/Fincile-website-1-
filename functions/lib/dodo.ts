@@ -1,0 +1,54 @@
+import type { Env } from "./env";
+import type { PaidPlan } from "./plans";
+
+// Dodo Payments REST (website only). Credentials come from env; nothing is hardcoded.
+export function dodoBaseUrl(env: Env): string {
+  return env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
+}
+
+export async function createCheckoutUrl(env: Env, input: { userId: string; email: string; name: string; plan: PaidPlan }): Promise<string> {
+  const productId = { starter: env.DODO_PRODUCT_STARTER, growth: env.DODO_PRODUCT_GROWTH, scale: env.DODO_PRODUCT_SCALE }[input.plan];
+  if (!env.DODO_PAYMENTS_API_KEY || !productId || !env.WEBSITE_URL) {
+    throw new Error("Billing is not configured");
+  }
+  const res = await fetch(`${dodoBaseUrl(env)}/checkouts`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      product_cart: [{ product_id: productId, quantity: 1 }],
+      customer: { email: input.email, name: input.name || input.email },
+      return_url: `${env.WEBSITE_URL}/app?billing=return`,
+      cancel_url: `${env.WEBSITE_URL}/pricing`,
+      // The site promises a 14-day trial on paid plans; set it here so it holds whatever the product says.
+      subscription_data: { trial_period_days: 14 },
+      metadata: { website_user_id: input.userId, plan: input.plan },
+    }),
+  });
+  if (!res.ok) throw new Error(`Dodo checkout failed: ${res.status}`);
+  const body = (await res.json()) as { checkout_url?: string };
+  if (!body.checkout_url) throw new Error("Dodo checkout returned no checkout_url");
+  return body.checkout_url;
+}
+
+function base64ToBytes(b64: string): Uint8Array {
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+// Standard Webhooks signature check (Dodo signs with this scheme).
+// signed content = `${webhook-id}.${webhook-timestamp}.${rawBody}`; header `webhook-signature: v1,<base64 hmac>`.
+export async function verifyDodoWebhook(secret: string, rawBody: string, headers: { id: string; timestamp: string; signature: string }): Promise<boolean> {
+  if (!secret || !headers.id || !headers.timestamp || !headers.signature) return false;
+  const ts = Number(headers.timestamp);
+  if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300) return false;
+  const keyB64 = secret.startsWith("whsec_") ? secret.slice(6) : secret;
+  const key = await crypto.subtle.importKey("raw", base64ToBytes(keyB64), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${headers.id}.${headers.timestamp}.${rawBody}`));
+  const expected = btoa(String.fromCharCode(...new Uint8Array(mac)));
+  return headers.signature.split(" ").some((part) => {
+    const [version, sig] = part.split(",");
+    if (version !== "v1" || !sig || sig.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < sig.length; i++) diff |= sig.charCodeAt(i) ^ expected.charCodeAt(i);
+    return diff === 0;
+  });
+}

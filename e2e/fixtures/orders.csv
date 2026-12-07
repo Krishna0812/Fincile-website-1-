@@ -1,0 +1,4 @@
+Name,Email,Financial Status,Total,Currency,Created at,Gateway,Billing Name,Refunded Amount
+#1001,a@x.com,paid,120.00,USD,2026-11-02 10:00:00 -0500,stripe,Ana Ruiz,0
+#1002,b@x.com,paid,80.50,USD,2026-11-03 11:00:00 -0500,stripe,Ben Ito,0
+#1003,c@x.com,paid,45.00,USD,2026-11-04 12:00:00 -0500,stripe,Cara Lee,0

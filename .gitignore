@@ -25,3 +25,11 @@ dist-ssr
 
 # Local Cloudflare Pages emulator state
 .wrangler
+
+# Local secrets for wrangler pages dev
+.dev.vars
+.wrangler
+
+# Playwright
+test-results
+playwright-report

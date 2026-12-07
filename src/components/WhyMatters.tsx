@@ -1,32 +1,45 @@
-import { useInView } from '@/hooks/use-animations';
-import { ShoppingCart, CreditCard, Landmark, Wallet } from 'lucide-react';
+import { ArrowLeftRight } from 'lucide-react';
+import { siPaypal, siShopify, siStripe } from 'simple-icons';
+import { GatewayLogo } from './Hero';
 
 const sources = [
-  { icon: <ShoppingCart size={20} />, title: 'Shopify Master Orders', desc: 'This is your source of truth. We use it to verify that every single order processed was actually successfully captured.' },
-  { icon: <CreditCard size={20} />, title: 'Shopify Payments', desc: 'Essential for detecting Ghost Orders — cases where Shopify says "Paid" but the funds never left the gateway.' },
-  { icon: <Landmark size={20} />, title: 'Stripe / Gateway Data', desc: 'This provides actual settlement data. We use it to surface duplicate charges and hidden processor fee leaks.' },
-  { icon: <Wallet size={20} />, title: 'PayPal Business', desc: 'PayPal data is notoriously fragmented. This specific export ensures 100% visibility into your actual cash flow.' },
+  { icon: siShopify, title: 'Shopify Payments', body: 'Detects ghost orders: Shopify says “Paid”, but the funds never left the gateway.' },
+  { icon: siStripe, title: 'Stripe and gateway data', body: 'Actual settlement data. Surfaces duplicate charges and hidden processor fee leaks.' },
+  { icon: siPaypal, title: 'PayPal Business', body: 'PayPal data is fragmented. This export gives full visibility into your actual cash flow.' },
 ];
 
 export default function WhyMatters() {
-  const { ref, inView } = useInView();
   return (
-    <section className="py-20 lg:py-28 bg-card">
-      <div ref={ref} className={`container mx-auto px-4 lg:px-8 max-w-3xl transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <span className="text-xs font-semibold tracking-[0.2em] uppercase text-teal mb-3 block">Why This Matters</span>
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-12 leading-tight">
-          Why Your Shopify Payouts Never Match Your Bank — And Where to Look
-        </h2>
-        <div className="space-y-10">
-          {sources.map(s => (
-            <div key={s.title} className="flex gap-4">
-              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-teal-light flex items-center justify-center text-teal">{s.icon}</div>
-              <div>
-                <h3 className="text-lg font-semibold text-navy mb-1">{s.title}</h3>
-                <p className="text-text-secondary leading-relaxed">{s.desc}</p>
-              </div>
+    <section id="why" className="py-24 md:py-32">
+      <div className="wrap">
+        <div className="mb-14 max-w-[760px]" data-reveal>
+          <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]">Why your Shopify payouts never match your bank, and where to look.</h2>
+          <p className="mt-4 text-muted-foreground">One source of truth, checked against every place the money actually moves.</p>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.25fr]">
+          <div className="flex min-h-[320px] flex-col justify-between gap-10 rounded-[14px] bg-foreground p-9 text-background" data-reveal>
+            <span className="flex items-center gap-2 font-mono text-xs opacity-75"><GatewayLogo icon={siShopify} size={28} />Source of truth</span>
+            <div>
+              <h3 className="text-2xl font-semibold tracking-[-0.03em] text-background">Shopify Master Orders</h3>
+              <p className="mt-3 max-w-[42ch] opacity-75">We use it to verify that every order processed was actually captured.</p>
             </div>
-          ))}
+          </div>
+          <div className="panel" data-reveal>
+            <p className="flex items-center gap-2.5 border-b border-border px-7 py-3.5 font-mono text-[0.76rem] text-muted-foreground">
+              <ArrowLeftRight size={15} aria-hidden="true" />Matched line by line against
+            </p>
+            <ul>
+              {sources.map((s) => (
+                <li key={s.title} className="grid grid-cols-[44px_1fr] gap-4 border-t border-border px-7 py-6 first:border-t-0">
+                  <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-secondary"><GatewayLogo icon={s.icon} size={20} /></span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{s.title}</h3>
+                    <p className="mt-1 text-[0.95rem] text-muted-foreground">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
