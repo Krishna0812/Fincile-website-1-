@@ -40,14 +40,19 @@ jobs:
       - name: Write production wrangler.toml from live project settings
         run: |
           npx wrangler pages download config fincile-website-1 --force
+          # Pages does not inherit bindings into env.production, so bind D1 at both levels.
           grep -q 'binding = "DB"' wrangler.toml || cat >> wrangler.toml <<'TOML'
 
           [[d1_databases]]
           binding = "DB"
           database_name = "fincile-website"
           database_id = "1476b70e-5c95-42fa-b7e3-d9a0d322a3b7"
+
+          [[env.production.d1_databases]]
+          binding = "DB"
+          database_name = "fincile-website"
+          database_id = "1476b70e-5c95-42fa-b7e3-d9a0d322a3b7"
           TOML
-          grep -q '^keep_vars' wrangler.toml || sed -i '1i keep_vars = true' wrangler.toml
           cat wrangler.toml | grep -v -i -E 'key|secret|token|password'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
