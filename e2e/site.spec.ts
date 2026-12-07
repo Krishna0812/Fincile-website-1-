@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-const PAGES = ['/', '/pricing', '/blog', '/about', '/login', '/signup'];
+const PAGES = ['/', '/pricing', '/blog', '/about', '/login', '/signup', '/privacy', '/terms'];
 
 async function noOverflow(page: Page) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

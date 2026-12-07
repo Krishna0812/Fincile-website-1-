@@ -168,13 +168,14 @@ export default function BlogStripeShopify() {
               <div className="text-xs font-semibold tracking-[0.16em] uppercase text-teal mb-3">Automate this entirely</div>
               <h3 className="text-xl font-bold text-primary-foreground mb-3">Fincile does this in minutes, not hours</h3>
               <p className="text-sm text-primary-foreground/85 leading-relaxed mb-6 max-w-md mx-auto">
-                Connect Shopify + Stripe via OAuth. Fincile pulls every order, every charge, every refund and dispute, and cross-references them automatically using cent-safe arithmetic. Discrepancies surface immediately with the exact order ID and variance amount.
+                Upload your Shopify orders and your Stripe export. Fincile cross-references every order, charge and refund using cent-safe arithmetic. Discrepancies surface immediately with the exact order ID and variance amount.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="https://apps.shopify.com/fincile" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all">
-                  Try Free — Up to 100 Orders →
-                </a>
+                <Link to="/signup"
+                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all"
+>
+                  Start free audit
+                </Link>
                 <Link to="/" className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 transition-all">
                   How Fincile works
                 </Link>

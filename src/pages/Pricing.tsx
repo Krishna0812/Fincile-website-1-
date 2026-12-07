@@ -127,7 +127,6 @@ export default function Pricing() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">Using the Fincile Shopify app instead? It is billed through Shopify at the prices shown in the app.</p>
           </div>
         </section>
       </main>

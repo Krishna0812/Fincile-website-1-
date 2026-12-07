@@ -15,6 +15,8 @@ const BlogBNPLReconciliation = lazy(() => import("./pages/BlogBNPLReconciliation
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
+const Privacy = lazy(() => import("./pages/Privacy.tsx"));
+const Terms = lazy(() => import("./pages/Terms.tsx"));
 const WebAuth = lazy(() => import("./pages/web/WebAuth.tsx").then((m) => ({ default: m.WebAuth })));
 const WebDashboard = lazy(() => import("./pages/web/WebDashboard.tsx").then((m) => ({ default: m.WebDashboard })));
 const WebRun = lazy(() => import("./pages/web/WebRun.tsx").then((m) => ({ default: m.WebRun })));
@@ -27,6 +29,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/ghost-orders-shopify" element={<BlogGhostOrders />} />
           <Route path="/blog/shopify-stripe-reconciliation" element={<BlogStripeShopify />} />

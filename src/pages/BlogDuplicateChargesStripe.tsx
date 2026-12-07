@@ -144,17 +144,15 @@ export default function BlogDuplicateChargesStripe() {
                 Fincile flags every duplicate charge automatically
               </h3>
               <p className="text-sm text-primary-foreground/85 leading-relaxed mb-6 max-w-md mx-auto">
-                Connect Shopify and Stripe, and Fincile matches every order to its charges — surfacing duplicates, missing payments, and refund mismatches with the order ID and variance amount attached.
+                Upload your Shopify orders and Stripe export, and Fincile matches every order to its charges — surfacing duplicates, missing payments, and refund mismatches with the order ID and variance amount attached.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a
-                  href="https://apps.shopify.com/fincile"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/signup"
                   className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all"
-                >
-                  Try Free — Up to 100 Orders →
-                </a>
+>
+                  Start free audit
+                </Link>
                 <Link
                   to="/"
                   className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 transition-all"
@@ -162,7 +160,7 @@ export default function BlogDuplicateChargesStripe() {
                   How Fincile works
                 </Link>
               </div>
-              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Read-only access · Results in minutes</p>
+              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Free up to 100 orders · Results in minutes</p>
             </div>
 
           </article>

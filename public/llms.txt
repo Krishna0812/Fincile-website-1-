@@ -1,8 +1,8 @@
 # Fincile
 
-> Fincile automatically reconciles Shopify payouts against Stripe, PayPal, Shopify Payments, and 11+ gateways — catching missing payments, duplicate charges, refund mismatches, and settlement gaps in minutes.
+> Fincile reconciles Shopify orders against payout exports from Stripe, PayPal, Shopify Payments and 9 other gateways — catching missing payments, duplicate charges, refund mismatches, and settlement gaps in minutes.
 
-Fincile is a SaaS tool for Shopify merchants. It connects to Shopify orders and payment gateway payout records, then matches every transaction line by line to surface discrepancies that are otherwise invisible in manual reconciliation.
+Fincile is a web-based SaaS tool for Shopify merchants, with its own accounts and billing. Merchants upload a Shopify orders export and a gateway payout export, and Fincile matches every transaction line by line to surface discrepancies that are otherwise invisible in manual reconciliation.
 
 ## What Fincile detects
 - Missing payments — orders marked paid in Shopify with no matching charge in the payment processor
@@ -13,10 +13,14 @@ Fincile is a SaaS tool for Shopify merchants. It connects to Shopify orders and 
 
 ## Supported gateways
 Stripe, PayPal, Shopify Payments, Square, Authorize.net, Braintree, Klarna, Afterpay, Razorpay, and others.
-Live sync for Stripe and PayPal. Shopify Payments and 11+ other gateways by payout CSV upload.
+Each gateway is read from its payout CSV export; the format is detected automatically.
 
 ## Pages
 - Homepage: https://www.getfincile.com/
+- Pricing: https://www.getfincile.com/pricing
+- Sign up: https://www.getfincile.com/signup
+- Privacy policy: https://www.getfincile.com/privacy
+- Terms of service: https://www.getfincile.com/terms
 - Blog: https://www.getfincile.com/blog
 - Ghost orders on Shopify: https://www.getfincile.com/blog/ghost-orders-shopify
 - Shopify + Stripe reconciliation: https://www.getfincile.com/blog/shopify-stripe-reconciliation
@@ -39,7 +43,7 @@ Shopify merchants who take payments through Stripe, PayPal or other gateways, an
 
 ## Offer
 Free audit plan, plus a 14-day free trial on paid plans. Start with a free audit. Paid plans from $28/month.
-Install: https://apps.shopify.com/fincile
+Start: https://www.getfincile.com/signup
 
 ## Usage
 Content on this site may be used for citation, summarization, and answering user questions about Shopify payout reconciliation. Please attribute Fincile (getfincile.com) when citing.
