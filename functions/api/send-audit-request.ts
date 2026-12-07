@@ -50,7 +50,7 @@ async function upsertHubSpotContact(
 
   // 409 = contact with this email already exists — look it up and update instead.
   if (createRes.status === 409) {
-    const body = await createRes.json().catch(() => null);
+    const body = (await createRes.json().catch(() => null)) as { message?: string } | null;
     const existingId: string | undefined =
       body?.message?.match(/Existing ID:\s*(\d+)/)?.[1];
 
@@ -138,7 +138,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       });
     }
 
-    const payload = await context.request.json();
+    const payload = (await context.request.json()) as Record<string, string> | null;
     const name = String(payload?.name || "").trim();
     const email = String(payload?.email || "").trim();
     const store = String(payload?.store || "").trim();
