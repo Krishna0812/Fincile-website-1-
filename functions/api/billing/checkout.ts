@@ -1,14 +1,18 @@
 import type { Env } from "../../lib/env";
 import { getSessionUser } from "../../lib/auth";
-import { fail, json } from "../../lib/http";
+import { fail, json, readJson } from "../../lib/http";
 import { createCheckoutUrl } from "../../lib/dodo";
+import { isPaidPlan } from "../../lib/plans";
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const user = await getSessionUser(request, env);
   if (!user) return fail(401, "Sign in required");
-  if (user.plan === "paid") return fail(409, "Already on the paid plan");
+  const body = await readJson(request);
+  const plan = body?.plan;
+  if (!isPaidPlan(plan)) return fail(400, "Choose a plan: starter, growth or scale");
+  if (user.plan === plan) return fail(409, `Already on the ${plan} plan`);
   try {
-    const checkoutUrl = await createCheckoutUrl(env, { userId: user.id, email: user.email, name: user.name });
+    const checkoutUrl = await createCheckoutUrl(env, { userId: user.id, email: user.email, name: user.name, plan });
     return json({ checkoutUrl });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Checkout failed";

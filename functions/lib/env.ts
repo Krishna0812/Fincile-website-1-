@@ -4,7 +4,10 @@ export interface Env {
   DODO_PAYMENTS_API_KEY?: string;
   DODO_PAYMENTS_WEBHOOK_KEY?: string;
   DODO_PAYMENTS_ENVIRONMENT?: "test_mode" | "live_mode";
-  DODO_PRODUCT_ID_PAID?: string;
+  // Dodo product ids, one subscription product per plan.
+  DODO_PRODUCT_STARTER?: string;
+  DODO_PRODUCT_GROWTH?: string;
+  DODO_PRODUCT_SCALE?: string;
   // Public site URL, no trailing slash. Used for Dodo return_url.
   WEBSITE_URL?: string;
   // Admin role is granted in the DB (users.role). This env is not used for authz.

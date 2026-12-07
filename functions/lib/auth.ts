@@ -4,7 +4,7 @@ export const SESSION_COOKIE = "fincile_web_session";
 const SESSION_DAYS = 30;
 const PBKDF2_ITERATIONS = 100_000; // Workers WebCrypto maximum
 
-export type WebUser = { id: string; email: string; name: string; role: "user" | "admin"; plan: "free" | "paid"; plan_status: string };
+export type WebUser = { id: string; email: string; name: string; role: "user" | "admin"; plan: "free" | "starter" | "growth" | "scale"; plan_status: string };
 
 const encoder = new TextEncoder();
 

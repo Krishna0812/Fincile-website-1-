@@ -1,9 +1,12 @@
 import type { Env } from "../../lib/env";
 import { fail, json } from "../../lib/http";
 import { verifyDodoWebhook } from "../../lib/dodo";
+import { isPaidPlan } from "../../lib/plans";
 
-const GRANT_EVENTS = new Set(["payment.succeeded", "subscription.active", "subscription.renewed"]);
-const REVOKE_EVENTS = new Set(["subscription.cancelled", "subscription.expired", "subscription.failed"]);
+const GRANT_EVENTS = new Set(["subscription.active", "subscription.renewed", "subscription.plan_changed"]);
+const REVOKE_EVENTS = new Set([
+  "subscription.cancelled", "subscription.expired", "subscription.failed", "subscription.on_hold", "subscription.paused",
+]);
 
 // Dodo sends webhook-id, webhook-timestamp, webhook-signature (Standard Webhooks).
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -16,7 +19,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   };
   if (!(await verifyDodoWebhook(env.DODO_PAYMENTS_WEBHOOK_KEY, rawBody, headers))) return fail(401, "Invalid signature");
 
-  let event: { type?: string; data?: { customer?: { email?: string }; metadata?: { website_user_id?: string } } };
+  let event: { type?: string; data?: { customer?: { email?: string }; metadata?: { website_user_id?: string; plan?: string } } };
   try {
     event = JSON.parse(rawBody);
   } catch {
@@ -31,10 +34,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const email = event.data?.customer?.email?.toLowerCase();
   const userId = event.data?.metadata?.website_user_id;
   if (GRANT_EVENTS.has(type) || REVOKE_EVENTS.has(type)) {
-    const plan = GRANT_EVENTS.has(type) ? "paid" : "free";
-    if (userId) {
+    const granted = event.data?.metadata?.plan;
+    // A grant without a known plan cannot be mapped to limits; record it and leave the user unchanged.
+    const plan = REVOKE_EVENTS.has(type) ? "free" : isPaidPlan(granted) ? granted : null;
+    if (plan && userId) {
       await env.DB.prepare("UPDATE users SET plan = ?, plan_status = ? WHERE id = ?").bind(plan, type, userId).run();
-    } else if (email) {
+    } else if (plan && email) {
       await env.DB.prepare("UPDATE users SET plan = ?, plan_status = ? WHERE email = ?").bind(plan, type, email).run();
     }
   }

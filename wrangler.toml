@@ -6,5 +6,5 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "fincile-website"
-# Replace with the id printed by: npx wrangler d1 create fincile-website
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+# Created 2026-12-07 via Cloudflare API.
+database_id = "1476b70e-5c95-42fa-b7e3-d9a0d322a3b7"

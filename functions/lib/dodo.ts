@@ -1,22 +1,24 @@
 import type { Env } from "./env";
+import type { PaidPlan } from "./plans";
 
 // Dodo Payments REST (website only). Credentials come from env; nothing is hardcoded.
 export function dodoBaseUrl(env: Env): string {
   return env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
 }
 
-export async function createCheckoutUrl(env: Env, input: { userId: string; email: string; name: string }): Promise<string> {
-  if (!env.DODO_PAYMENTS_API_KEY || !env.DODO_PRODUCT_ID_PAID || !env.WEBSITE_URL) {
+export async function createCheckoutUrl(env: Env, input: { userId: string; email: string; name: string; plan: PaidPlan }): Promise<string> {
+  const productId = { starter: env.DODO_PRODUCT_STARTER, growth: env.DODO_PRODUCT_GROWTH, scale: env.DODO_PRODUCT_SCALE }[input.plan];
+  if (!env.DODO_PAYMENTS_API_KEY || !productId || !env.WEBSITE_URL) {
     throw new Error("Billing is not configured");
   }
   const res = await fetch(`${dodoBaseUrl(env)}/checkouts`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      product_cart: [{ product_id: env.DODO_PRODUCT_ID_PAID, quantity: 1 }],
+      product_cart: [{ product_id: productId, quantity: 1 }],
       customer: { email: input.email, name: input.name || input.email },
       return_url: `${env.WEBSITE_URL}/app?billing=return`,
-      metadata: { website_user_id: input.userId },
+      metadata: { website_user_id: input.userId, plan: input.plan },
     }),
   });
   if (!res.ok) throw new Error(`Dodo checkout failed: ${res.status}`);

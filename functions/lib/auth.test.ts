@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { hashPassword, verifyPassword } from "./auth";
 import { verifyDodoWebhook } from "./dodo";
-import { maxRowsFor, monthStartIso, FREE_MAX_ROWS, PAID_MAX_ROWS } from "./plans";
+import { maxRowsFor, monthStartIso, isPaidPlan } from "./plans";
 
 describe("password hashing", () => {
   it("verifies the right password and rejects a wrong one", async () => {
@@ -66,8 +66,16 @@ describe("Dodo webhook signature", () => {
 
 describe("plan rules", () => {
   it("caps rows per plan", () => {
-    expect(maxRowsFor("free")).toBe(FREE_MAX_ROWS);
-    expect(maxRowsFor("paid")).toBe(PAID_MAX_ROWS);
+    expect(maxRowsFor("free")).toBe(100);
+    expect(maxRowsFor("starter")).toBe(500);
+    expect(maxRowsFor("growth")).toBe(2_000);
+    expect(maxRowsFor("scale")).toBe(8_000);
+  });
+
+  it("only accepts known paid plans", () => {
+    expect(isPaidPlan("growth")).toBe(true);
+    expect(isPaidPlan("free")).toBe(false);
+    expect(isPaidPlan("paid")).toBe(false);
   });
 
   it("month start is the first day at 00:00 UTC", () => {
