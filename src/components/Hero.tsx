@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, Rows3 } from 'lucide-react';
 import { siAdyen, siAfterpay, siBraintree, siKlarna, siPaypal, siRazorpay, siShopify, siSquare, siStripe } from 'simple-icons';
-import { SHOPIFY_APP_STORE_URL } from '@/lib/site';
 
 export function GatewayLogo({ icon, size = 24 }: { icon: { title: string; path: string }; size?: number }) {
   return (
@@ -90,7 +89,7 @@ export default function Hero() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/signup" className="btn btn-primary">Start free audit <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
-              <a href={SHOPIFY_APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">Install on Shopify</a>
+              <Link to="/pricing" className="btn btn-ghost">See pricing</Link>
             </div>
           </div>
           <Report />

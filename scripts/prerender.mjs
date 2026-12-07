@@ -13,6 +13,8 @@ const routes = [
   "/",
   "/about",
   "/pricing",
+  "/privacy",
+  "/terms",
   "/blog",
   "/blog/ghost-orders-shopify",
   "/blog/shopify-stripe-reconciliation",

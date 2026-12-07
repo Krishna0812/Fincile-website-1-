@@ -125,18 +125,19 @@ export default function BlogPayoutDiscrepancy() {
               <div className="text-xs font-semibold tracking-[0.16em] uppercase text-teal mb-3">Run your first audit free</div>
               <h3 className="text-xl font-bold text-primary-foreground mb-3">Find out in 5 minutes if your payouts are accurate</h3>
               <p className="text-sm text-primary-foreground/85 leading-relaxed mb-6 max-w-md mx-auto">
-                Fincile connects to your Shopify store and payment gateways, cross-references every order, and shows you exactly where the numbers don't match — including the order ID, the variance amount, and the likely cause.
+                Upload your Shopify orders and payout exports and Fincile cross-references every order, and shows you exactly where the numbers don't match — including the order ID, the variance amount, and the likely cause.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a href="https://apps.shopify.com/fincile" target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all">
-                  Try Free — Up to 100 Orders →
-                </a>
+                <Link to="/signup"
+                  className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all"
+>
+                  Start free audit
+                </Link>
                 <Link to="/" className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 transition-all">
                   How Fincile works
                 </Link>
               </div>
-              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Read-only access · Results in minutes</p>
+              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Free up to 100 orders · Results in minutes</p>
             </div>
           </article>
         </div>

@@ -30,18 +30,23 @@ beforeAll(() => {
   }
 });
 
-const STORE = 'https://apps.shopify.com/fincile';
 const show = (el: ReactElement) => render(<MemoryRouter>{el}</MemoryRouter>).container;
 const text = (c: HTMLElement) => (c.textContent || '').replace(/\s+/g, ' ');
 const links = (c: HTMLElement) => Array.from(c.querySelectorAll('a')).map((a) => ({ text: (a.textContent || '').trim(), href: a.getAttribute('href') }));
 
 describe('install and log in links', () => {
-  it('every Shopify install link goes to the App Store listing', () => {
-    for (const el of [<Hero />, <Footer />]) {
-      const installs = links(show(el)).filter((l) => /install on shopify|shopify app/i.test(l.text));
-      expect(installs.length).toBeGreaterThan(0);
-      for (const l of installs) expect(l.href).toBe(STORE);
+  it('the site stands alone: no link to the Shopify app, its listing or its domain', () => {
+    const root = path.resolve(__dirname, '../..');
+    const dirs = ['src/components', 'src/pages', 'src/pages/web', 'src/lib', 'content/blog', 'public'];
+    for (const d of dirs) {
+      for (const f of readdirSync(path.join(root, d)).filter((x) => /\.(tsx?|md|txt|xml|html)$|^_redirects$/.test(x))) {
+        const src = readFileSync(path.join(root, d, f), 'utf8');
+        expect(src, `${d}/${f}`).not.toMatch(/apps\.shopify\.com|app\.getfincile\.com/);
+      }
     }
+    const foot = links(show(<Footer />));
+    expect(foot).toContainEqual({ text: 'Privacy policy', href: '/privacy' });
+    expect(foot).toContainEqual({ text: 'Terms of service', href: '/terms' });
   });
 
   it('start buttons go to the website signup; Log in goes to the website login', () => {

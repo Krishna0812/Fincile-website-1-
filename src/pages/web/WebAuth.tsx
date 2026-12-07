@@ -81,6 +81,12 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
             {!busy && <ArrowRight size={18} className="arrow" aria-hidden="true" />}
           </button>
         </form>
+        {mode === 'signup' && (
+          <p className="mt-4 text-sm text-muted-foreground">
+            By creating an account you agree to the <Link to="/terms" className="link">Terms of service</Link> and{' '}
+            <Link to="/privacy" className="link">Privacy policy</Link>.
+          </p>
+        )}
         <p className="mt-6 text-sm text-muted-foreground">
           {mode === 'login' ? 'No account? ' : 'Already have an account? '}
           <Link to={`${other}${q}`} className="link">{mode === 'login' ? 'Start free audit' : 'Log in'}</Link>

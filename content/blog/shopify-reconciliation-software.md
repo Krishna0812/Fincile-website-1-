@@ -27,7 +27,7 @@ These are not rivals in every case. A store can use one of each. See the full co
 
 ## How Fincile fits
 
-Fincile is a Shopify app that checks the payments behind your orders. It compares orders marked paid against Stripe, PayPal or a payout CSV and lists missing payments, duplicate charges, chargebacks and failed refunds. It has live sync for Stripe and PayPal, and handles Shopify Payments and 11+ other gateways by payout CSV upload.
+Fincile is a web app that checks the payments behind your Shopify orders. It compares orders marked paid against Stripe, PayPal or a payout CSV and lists missing payments, duplicate charges, chargebacks and failed refunds. It has live sync for Stripe and PayPal, and handles Shopify Payments and 11+ other gateways by payout CSV upload.
 
 It does not post entries to QuickBooks or Xero and does not change your books. Use it before you post, so the entries you record are based on payments that exist. You can start with a free audit of up to 100 orders by uploading a payout CSV, then export a CSV or PDF report for your accountant.
 
@@ -38,6 +38,6 @@ It does not post entries to QuickBooks or Xero and does not change your books. U
 - You have both problems: use both.
 - You are small and just starting: a spreadsheet and our [month-end checklist](/blog/shopify-reconciliation-checklist) may be enough. See also [how to reconcile Shopify payouts, step by step](/blog/reconcile-shopify-payouts).
 
-[Try the free audit](https://apps.shopify.com/fincile?utm_source=blog&utm_medium=article&utm_campaign=shopify_reconciliation_software)
+[Try the free audit](/signup)
 
 *This is general information, not accounting or tax advice. Confirm your treatment with your accountant.*

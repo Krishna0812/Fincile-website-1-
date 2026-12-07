@@ -143,14 +143,12 @@ export default function BlogBNPLReconciliation() {
                 Fincile reconciles Shopify orders across Klarna, Afterpay, Stripe, PayPal, and Shopify Payments — one audit, every gateway, exceptions flagged automatically.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a
-                  href="https://apps.shopify.com/fincile"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/signup"
                   className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all"
-                >
-                  Try Free — Up to 100 Orders →
-                </a>
+>
+                  Start free audit
+                </Link>
                 <Link
                   to="/"
                   className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 transition-all"
@@ -158,7 +156,7 @@ export default function BlogBNPLReconciliation() {
                   How Fincile works
                 </Link>
               </div>
-              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Read-only access · Results in minutes</p>
+              <p className="text-xs text-primary-foreground/80 mt-4">No credit card required · Free up to 100 orders · Results in minutes</p>
             </div>
 
           </article>

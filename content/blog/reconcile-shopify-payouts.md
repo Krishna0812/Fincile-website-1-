@@ -103,10 +103,10 @@ Once the payout ties, post it so your accounts show gross sales, fees, refunds a
 
 Doing this every month? Keep our [Shopify reconciliation checklist](/blog/shopify-reconciliation-checklist) open as a month-end routine.
 
-Reconciling by hand works, but it's repetitive. Fincile is a Shopify app that does the order-to-payout matching for you and flags what doesn't tie: orders marked paid that never settled, duplicate charges, chargebacks and failed refunds. You can start with a free audit of up to 100 orders by uploading a payout CSV, and export a CSV or PDF report for your accountant.
+Reconciling by hand works, but it's repetitive. Fincile is a web app that does the order-to-payout matching for you and flags what doesn't tie: orders marked paid that never settled, duplicate charges, chargebacks and failed refunds. You can start with a free audit of up to 100 orders by uploading a payout CSV, and export a CSV or PDF report for your accountant.
 
 For stores on Shopify Payments, there is also a payout monitor in beta (invite only) that checks each charge reaches a payout on time and flags payouts that fail or arrive late.
 
-[Try the free audit](https://apps.shopify.com/fincile?utm_source=blog&utm_medium=article&utm_campaign=reconcile_shopify_payouts)
+[Try the free audit](/signup)
 
 *This guide is general information, not accounting or tax advice. Check labels in your own Shopify admin, and confirm your treatment with your accountant.*

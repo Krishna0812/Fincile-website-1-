@@ -60,7 +60,7 @@ export default function About() {
             </p>
 
             <p className="text-base leading-relaxed text-text-secondary mb-6">
-              Fincile exists to close that gap automatically. It connects to your Shopify orders and your payment gateways — Stripe, PayPal, Shopify Payments, and 11+ others — and matches every transaction line by line, so discrepancies surface within minutes instead of getting discovered three months later during tax prep.
+              Fincile exists to close that gap automatically. You upload your Shopify orders and a payout export from Stripe, PayPal, Shopify Payments or 9 other gateways, and it matches every transaction line by line, so discrepancies surface within minutes instead of getting discovered three months later during tax prep.
             </p>
 
             <h2 className="text-xl font-bold text-navy mt-10 mb-4">What Fincile checks</h2>
@@ -94,17 +94,15 @@ export default function About() {
                 Run a free audit in under 5 minutes
               </h3>
               <p className="text-sm text-primary-foreground/85 leading-relaxed mb-6 max-w-md mx-auto">
-                Connect your Shopify store and payment gateways — read-only access, no credit card required.
+                Upload your Shopify orders and a payout export. No credit card required.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <a
-                  href="https://apps.shopify.com/fincile"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  to="/signup"
                   className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all"
-                >
-                  Try Free — Up to 100 Orders →
-                </a>
+>
+                  Start free audit
+                </Link>
                 <Link
                   to="/"
                   className="inline-flex items-center justify-center h-11 px-7 rounded-md text-sm font-semibold border border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 transition-all"

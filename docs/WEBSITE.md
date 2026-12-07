@@ -4,7 +4,8 @@ This repo is two things: the marketing site (Vite + React, `src/`) and a standal
 
 ## Routes
 
-- Marketing: `/`, `/about`, `/blog/*` (unchanged)
+- Marketing: `/`, `/about`, `/pricing`, `/blog/*`
+- Legal: `/privacy`, `/terms` (served by this site)
 - Product UI: `/signup`, `/login`, `/app`, `/app/runs/:id`, `/admin`
 - API: `/api/auth/{signup,login,logout,me}`, `/api/runs` (GET, POST), `/api/runs/:id`, `/api/billing/checkout`, `/api/billing/webhook`, `/api/admin/users`, `/api/send-audit-request` (marketing lead form, unchanged apart from typing)
 
@@ -61,5 +62,5 @@ project (Settings, Variables and Secrets, type Secret) before paid checkout will
 - No password reset, email verification, or rate limiting on login.
 - Signup reveals whether an email has an account (409).
 - Dodo checkout is not tested against a live account. No product id is configured in the repo.
-- Only the reconciliation core is ported. See `docs/FEATURE_PARITY.md` for what is missing.
-- Copied engine in `functions/lib/` must be re-copied by hand from the app repo when it changes. See `functions/lib/SOURCE.md`.
+- Product scope and what is not built yet: `docs/FEATURES.md`.
+- The reconciliation engine in `functions/lib/` is owned and maintained here. See `functions/lib/ENGINE.md`.
