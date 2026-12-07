@@ -21,7 +21,7 @@ Local: `npx wrangler d1 execute DB --local --persist-to .wrangler/state --file=d
 | `DODO_PAYMENTS_API_KEY` | Checkout | Dodo dashboard, Developer → API Keys. Secret |
 | `DODO_PAYMENTS_WEBHOOK_KEY` | Webhook | Dodo dashboard, Developer → Webhooks, signing secret. Secret |
 | `DODO_PAYMENTS_ENVIRONMENT` | Checkout | `test_mode` (default) or `live_mode` |
-| `DODO_PRODUCT_ID_PAID` | Checkout | Product id of the paid plan, created in Dodo dashboard |
+| `DODO_PRODUCT_STARTER`, `DODO_PRODUCT_GROWTH`, `DODO_PRODUCT_SCALE` | Checkout | Subscription product ids from the Dodo dashboard: $28.00, $44.80, $89.60 per month |
 | `WEBSITE_URL` | Checkout | Public site URL, no trailing slash. Used as return_url base |
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Marketing lead form | Existing |
 
@@ -31,8 +31,8 @@ Not yet verified against a live Dodo account. `live.dodopayments.com` is assumed
 
 ## Webhook events handled
 
-- Grant paid: `payment.succeeded`, `subscription.active`, `subscription.renewed`
-- Revoke to free: `subscription.cancelled`, `subscription.expired`, `subscription.failed`
+- Grant the plan in `metadata.plan`: `subscription.active`, `subscription.renewed`, `subscription.plan_changed`
+- Revoke to free: `subscription.cancelled`, `subscription.expired`, `subscription.failed`, `subscription.on_hold`, `subscription.paused`
 
 Users are matched by `metadata.website_user_id` when present, otherwise by `customer.email`. Each `webhook-id` is processed once.
 
@@ -42,10 +42,10 @@ Admin is a database flag: `UPDATE users SET role = 'admin' WHERE email = '...';`
 
 ## Deploy
 
-1. `npx wrangler d1 create fincile-website`, put the id in `wrangler.toml` (replace `REPLACE_WITH_D1_DATABASE_ID`).
-2. Apply `db/schema.sql` to the remote database.
-3. Set the secrets above.
-4. `npm run build` then deploy the `dist` folder with Pages (`npx wrangler pages deploy dist`).
+D1 database `fincile-website` (id `1476b70e-5c95-42fa-b7e3-d9a0d322a3b7`) exists and has the schema applied.
+A push to `main` runs `.github/workflows/deploy.yml`: unit tests, build, prerender, then it downloads the live
+Pages project settings into `wrangler.toml`, adds the D1 binding and deploys. Set the secrets above in the Pages
+project (Settings, Variables and Secrets, type Secret) before paid checkout will work.
 
 ## Checks run
 

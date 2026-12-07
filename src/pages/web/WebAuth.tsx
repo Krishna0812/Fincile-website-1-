@@ -1,84 +1,91 @@
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { api, ApiError } from "@/lib/webApi";
-import { useSeoMeta } from "@/lib/seo";
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Loader2 } from 'lucide-react';
+import { Brand } from '@/components/Navbar';
+import { api, ApiError } from '@/lib/webApi';
+import { useSeoMeta } from '@/lib/seo';
+import { ErrorNote } from './AppShell';
 
-export function WebAuth({ mode }: { mode: "login" | "signup" }) {
+// Only same-site paths are allowed as a post-login destination (no open redirects).
+const safeNext = (n: string | null) => (n && /^\/(?![/\\])/.test(n) ? n : '/app');
+
+export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
   const navigate = useNavigate();
-  useSeoMeta({ title: "Account | Fincile", description: "Log in or create a Fincile account.", path: "/login", noindex: true });
+  const [params] = useSearchParams();
+  const next = safeNext(params.get('next'));
+  useSeoMeta({ title: mode === 'login' ? 'Log in | Fincile' : 'Start free audit | Fincile', description: 'Log in or create a Fincile account.', path: `/${mode}`, noindex: true });
 
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     setBusy(true);
-    setError("");
+    setError('');
     try {
       await api(`/api/auth/${mode}`, {
-        method: "POST",
-        body: JSON.stringify({
-          email: form.get("email"),
-          password: form.get("password"),
-          name: form.get("name") || "",
-        }),
+        method: 'POST',
+        body: JSON.stringify({ email: form.get('email'), password: form.get('password'), name: form.get('name') || '' }),
       });
-      navigate("/app");
+      navigate(next);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong. Try again.");
+      setError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.');
     } finally {
       setBusy(false);
     }
   };
 
+  const other = mode === 'login' ? '/signup' : '/login';
+  const q = next !== '/app' ? `?next=${encodeURIComponent(next)}` : '';
+
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <Card>
-        <CardHeader>
-          <CardTitle>{mode === "login" ? "Log in to Fincile" : "Create your Fincile account"}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={submit} className="space-y-4">
-            {mode === "signup" && (
-              <div className="space-y-1">
-                <Label htmlFor="name">Name</Label>
-                <Input id="name" name="name" autoComplete="name" maxLength={120} />
-              </div>
-            )}
-            <div className="space-y-1">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" required />
+    <div className="grid min-h-screen place-items-center px-5 py-12">
+      <div className="w-full max-w-[420px]">
+        <Brand />
+        <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">
+          {mode === 'login' ? 'Log in to Fincile' : 'Start your free audit'}
+        </h1>
+        <p className="mt-2 text-muted-foreground">
+          {mode === 'login' ? 'Welcome back.' : 'Free for up to 100 orders. No card needed.'}
+        </p>
+        <form onSubmit={submit} className="mt-8 grid gap-5">
+          {mode === 'signup' && (
+            <div className="grid gap-2">
+              <label htmlFor="name" className="text-sm font-medium">Name <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <input id="name" name="name" className="field-input" autoComplete="name" maxLength={120} />
             </div>
-            <div className="space-y-1">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                required
-                minLength={10}
-                autoComplete={mode === "login" ? "current-password" : "new-password"}
-              />
-            </div>
-            {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-            <Button type="submit" className="w-full" disabled={busy}>
-              {mode === "login" ? "Log in" : "Create account"}
-            </Button>
-          </form>
-          <p className="mt-4 text-sm">
-            {mode === "login" ? (
-              <>No account? <Link to="/signup" className="underline">Sign up</Link></>
-            ) : (
-              <>Already have an account? <Link to="/login" className="underline">Log in</Link></>
-            )}
-          </p>
-        </CardContent>
-      </Card>
+          )}
+          <div className="grid gap-2">
+            <label htmlFor="email" className="text-sm font-medium">Email</label>
+            <input id="email" name="email" type="email" className="field-input" autoComplete="email" required />
+          </div>
+          <div className="grid gap-2">
+            <label htmlFor="password" className="text-sm font-medium">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              className="field-input"
+              required
+              minLength={10}
+              aria-describedby="pw-help"
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+            />
+            <p id="pw-help" className="text-sm text-muted-foreground">At least 10 characters.</p>
+          </div>
+          {error && <ErrorNote>{error}</ErrorNote>}
+          <button type="submit" className="btn btn-primary w-full" disabled={busy} aria-busy={busy}>
+            {busy ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : null}
+            {mode === 'login' ? 'Log in' : 'Create account'}
+            {!busy && <ArrowRight size={18} className="arrow" aria-hidden="true" />}
+          </button>
+        </form>
+        <p className="mt-6 text-sm text-muted-foreground">
+          {mode === 'login' ? 'No account? ' : 'Already have an account? '}
+          <Link to={`${other}${q}`} className="link">{mode === 'login' ? 'Start free audit' : 'Log in'}</Link>
+        </p>
+      </div>
     </div>
   );
 }

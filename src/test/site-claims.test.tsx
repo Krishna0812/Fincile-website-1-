@@ -1,8 +1,8 @@
 /**
- * Site claims match what the app does: install buttons go to the live App
- * Store listing (apps.shopify.com/fincile), "Log in" goes to the app, prices
- * and trial wording match the app's plans, Shopify Payments is CSV upload, not
- * live sync, and example figures are labelled as examples.
+ * Site claims match what the product does: Shopify install links go to the live
+ * App Store listing, start and log in go to the website's own account pages,
+ * prices and trial wording match the website plans, and example figures are
+ * labelled as examples.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { render } from '@testing-library/react';
@@ -36,21 +36,26 @@ const text = (c: HTMLElement) => (c.textContent || '').replace(/\s+/g, ' ');
 const links = (c: HTMLElement) => Array.from(c.querySelectorAll('a')).map((a) => ({ text: (a.textContent || '').trim(), href: a.getAttribute('href') }));
 
 describe('install and log in links', () => {
-  it('every install / start button goes to the App Store listing', () => {
-    for (const el of [<Hero />, <EarlyAccess />, <HowItWorks />]) {
-      const cta = links(show(el)).filter((l) => /install|start|try/i.test(l.text));
-      expect(cta.length).toBeGreaterThan(0);
-      for (const l of cta) expect(l.href).toBe(STORE);
+  it('every Shopify install link goes to the App Store listing', () => {
+    for (const el of [<Hero />, <Footer />]) {
+      const installs = links(show(el)).filter((l) => /install on shopify|shopify app/i.test(l.text));
+      expect(installs.length).toBeGreaterThan(0);
+      for (const l of installs) expect(l.href).toBe(STORE);
     }
   });
 
-  it('navbar: Install App -> listing, Log in -> app', () => {
+  it('start buttons go to the website signup; Log in goes to the website login', () => {
+    for (const el of [<Hero />, <EarlyAccess />, <HowItWorks />]) {
+      const starts = links(show(el)).filter((l) => /start/i.test(l.text));
+      expect(starts.length).toBeGreaterThan(0);
+      for (const l of starts) expect(l.href).toBe('/signup');
+    }
     const nav = links(show(<Navbar />));
-    expect(nav).toContainEqual({ text: 'Install App', href: STORE });
-    expect(nav).toContainEqual({ text: 'Log in', href: 'https://app.getfincile.com' });
+    expect(nav).toContainEqual({ text: 'Log in', href: '/login' });
+    expect(nav).toContainEqual({ text: 'Start free audit', href: '/signup' });
   });
 
-  it('no page links to the old 404 listing, and app.getfincile.com is only the Log in link', () => {
+  it('no page links to the old 404 listing, and app.getfincile.com is not linked', () => {
     const root = path.resolve(__dirname, '..');
     const files = [...readdirSync(path.join(root, 'components')).map((f) => path.join(root, 'components', f)), ...readdirSync(path.join(root, 'pages')).map((f) => path.join(root, 'pages', f))]
       .filter((f) => /\.tsx?$/.test(f));
@@ -62,50 +67,45 @@ describe('install and log in links', () => {
   });
 });
 
-describe('prices, trial, sync and example claims', () => {
-  it('no founding / old prices; paid plans from $29/month; Free audit plus trial on paid plans', () => {
-    const hero = text(show(<Hero />));
+describe('prices, trial and example claims', () => {
+  it('no old prices; paid plans from $28/month; Free audit plus trial on paid plans', () => {
     const footer = text(show(<Footer />));
-    for (const t of [hero, footer]) {
-      expect(t).not.toMatch(/founding|\$39|\$49|\$99|\$249/i);
-    }
-    expect(hero).toContain('Start with a free audit. Paid plans from $29/month. 14-day free trial on paid plans.');
+    const start = text(show(<EarlyAccess />));
+    for (const t of [footer, start]) expect(t).not.toMatch(/founding|\$29\/month|\$39|\$49|\$99|\$249/i);
     expect(footer).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(footer).toContain('Start with a free audit. Paid plans from $29/month.');
+    expect(footer).toContain('Start with a free audit. Paid plans from $28/month.');
     expect(footer).not.toContain('free trial on all plans');
   });
 
   it('headline finds, not fixes; no "recover lost revenue"', () => {
     const hero = text(show(<Hero />));
-    expect(hero).toContain('Shopify Payout Reconciliation — Find Missing & Mismatched Payouts');
+    expect(hero).toContain('Find the Shopify payouts that never arrived.');
     expect(hero).not.toMatch(/automatically fix|recover lost revenue/i);
-  });
-
-  it('Shopify Payments is CSV upload, not live sync', () => {
-    const how = text(show(<HowItWorks />));
-    expect(how).toContain('Live sync for Stripe and PayPal. Shopify Payments and 11+ other gateways by payout CSV upload.');
-    expect(how).not.toMatch(/Shopify Payments, live sync/);
-    expect(how).toContain('OAuth connects your store automatically — no manual exports needed for Stripe and PayPal. Live sync for Stripe and PayPal.');
   });
 
   it('Get Started: first audit free, up to 100 orders', () => {
     const start = text(show(<EarlyAccess />));
-    expect(start).toContain('Install Fincile from the Shopify App Store and run your first audit free (up to 100 orders). See exactly what your store might be missing before you pay anything.');
-    expect(start).not.toContain('full reconciliation audit at no cost');
+    expect(start).toContain('Run your first audit free (up to 100 orders). See exactly what your store might be missing before you pay anything.');
   });
 
-  it('privacy wording names the service providers on the privacy page', () => {
+  it('privacy wording names the service providers', () => {
     const sec = text(show(<Security />));
     expect(sec).toContain('Your data is never sold and is only used to run Fincile. We use a few trusted service providers (Cloudflare for hosting, Resend for email) to run the service.');
-    expect(sec).not.toContain('No Third-Party Sharing');
+    expect(sec).toContain('We keep audit results, not your uploaded files.');
   });
 
   it('example figures are labelled', () => {
     const hero = text(show(<Hero />));
-    expect(hero).toContain('Example audit using test data — 30-day dataset: $21,117');
+    expect(hero).toContain('Example audit using test data.');
     const outcomes = text(show(<BusinessOutcomes />));
-    expect(outcomes).toContain('Illustration');
+    expect(outcomes).toContain('Illustration, not a result.');
     expect(outcomes).toContain("For example, if 1% of payments don't match on a $500K/month store, that's $5,000 a month to look into.");
+  });
+
+  it('no em dashes in marketing copy', () => {
+    for (const el of [<Hero />, <Footer />, <EarlyAccess />, <HowItWorks />, <Security />, <BusinessOutcomes />]) {
+      expect(text(show(el))).not.toMatch(/—/);
+    }
   });
 
   it('SEO copy: no "fix automatically", trial wording on paid plans only', () => {
@@ -116,6 +116,6 @@ describe('prices, trial, sync and example claims', () => {
       expect(s).not.toMatch(/Fix Your Shopify Payout Mismatches Automatically|14-day free trial, no credit card required|14-day free trial\."/);
     }
     expect(html).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(llms).toContain('Live sync for Stripe and PayPal. Shopify Payments and 11+ other gateways by payout CSV upload.');
+    expect(html).toContain('Paid plans from $28/month.');
   });
 });

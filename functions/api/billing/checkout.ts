@@ -10,7 +10,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const body = await readJson(request);
   const plan = body?.plan;
   if (!isPaidPlan(plan)) return fail(400, "Choose a plan: starter, growth or scale");
-  if (user.plan === plan) return fail(409, `Already on the ${plan} plan`);
+  // A second checkout would start a second subscription and bill twice; plan changes go through support for now.
+  // shortcut: manual plan changes, upgrade to Dodo's change-plan API once it is verified on a live account.
+  if (user.plan !== "free") return fail(409, "You already have a subscription. Email support@getfincile.com to change plans.");
   try {
     const checkoutUrl = await createCheckoutUrl(env, { userId: user.id, email: user.email, name: user.name, plan });
     return json({ checkoutUrl });

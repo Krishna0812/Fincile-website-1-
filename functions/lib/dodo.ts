@@ -18,6 +18,9 @@ export async function createCheckoutUrl(env: Env, input: { userId: string; email
       product_cart: [{ product_id: productId, quantity: 1 }],
       customer: { email: input.email, name: input.name || input.email },
       return_url: `${env.WEBSITE_URL}/app?billing=return`,
+      cancel_url: `${env.WEBSITE_URL}/pricing`,
+      // The site promises a 14-day trial on paid plans; set it here so it holds whatever the product says.
+      subscription_data: { trial_period_days: 14 },
       metadata: { website_user_id: input.userId, plan: input.plan },
     }),
   });

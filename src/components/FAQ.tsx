@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 const faqs = [
   {
@@ -8,22 +7,22 @@ const faqs = [
   },
   {
     q: "How do I reconcile Shopify payouts with Stripe?",
-    a: "To reconcile Shopify with Stripe manually, you export your Shopify payouts report and your Stripe balance transactions, then match each Shopify order ID to a corresponding Stripe charge. Refunds, fees, and currency conversions must all be accounted for separately. Fincile automates this entire process — it connects to both platforms, matches every transaction automatically, and flags any lines that don't add up, saving hours of spreadsheet work every month."
+    a: "To reconcile Shopify with Stripe manually, you export your Shopify payouts report and your Stripe balance transactions, then match each Shopify order ID to a corresponding Stripe charge. Refunds, fees, and currency conversions must all be accounted for separately. Fincile automates this entire process, it connects to both platforms, matches every transaction automatically, and flags any lines that don't add up, saving hours of spreadsheet work every month."
   },
   {
     q: "Why is my Shopify payout less than my sales total?",
-    a: "Your Shopify payout is always less than your total sales because Shopify deducts: (1) Shopify Payments transaction fees, (2) refunds and returns issued during the payout period, (3) chargebacks and disputes, (4) Shopify balance adjustments, and (5) currency conversion fees if you sell in multiple currencies. If your payout is unexpectedly low, you may also have a missing payment — an order that shows as paid in Shopify but was never actually captured in your processor."
+    a: "Your Shopify payout is always less than your total sales because Shopify deducts: (1) Shopify Payments transaction fees, (2) refunds and returns issued during the payout period, (3) chargebacks and disputes, (4) Shopify balance adjustments, and (5) currency conversion fees if you sell in multiple currencies. If your payout is unexpectedly low, you may also have a missing payment, an order that shows as paid in Shopify but was never actually captured in your processor."
   },
   {
     q: "What causes Shopify payout discrepancies?",
-    a: "The most common causes of Shopify payout discrepancies are: missing payments (orders settled in Shopify but not captured in Stripe/PayPal), duplicate charges from payment retry logic or webhook failures, refund mismatches where refunds are recorded in one platform but not the other, processor fee calculation errors, and settlement timing gaps where orders fall between payout cycles. Fincile detects all six categories automatically."
+    a: "The most common causes of Shopify payout discrepancies are: missing payments (orders settled in Shopify but not captured in Stripe/PayPal), duplicate charges from payment retry logic or webhook failures, refund mismatches where refunds are recorded in one platform but not the other, processor fee calculation errors, and settlement timing gaps where orders fall between payout cycles. Fincile detects all of these automatically."
   },
   {
     q: "How do I find missing payments in Shopify?",
     a: "To find missing payments in Shopify, compare your list of 'Paid' orders in Shopify against the charges list in your payment processor (Stripe or PayPal). Any order ID present in Shopify but absent in your processor export is a missing payment. This is tedious to do manually for high-volume stores. Fincile automates this comparison and surfaces missing payments with the exact order ID, amount, and date."
   },
   {
-    q: "Shopify says order is paid but money never arrived — what do I do?",
+    q: "Shopify says order is paid but money never arrived, what do I do?",
     a: "If Shopify shows an order as paid but the money never arrived in your bank, check: (1) Has the payout been initiated? Payouts can take 1-3 business days to arrive. (2) Is there a hold on your Shopify Payments account? New accounts sometimes have a reserve. (3) Did the charge actually succeed in Stripe? Log into Stripe and search for the order amount and date. (4) Was the payment made through a processor not connected to your bank (e.g., PayPal balance not auto-transferred)? If none of these explain it, you likely have a missing payment that Fincile's audit will surface."
   },
   {
@@ -36,52 +35,35 @@ const faqs = [
   },
   {
     q: "How often should I reconcile Shopify payouts?",
-    a: "For most Shopify stores, monthly reconciliation is the minimum. High-volume stores ($100k+/month revenue) should reconcile weekly because payment errors compound quickly at scale. Monthly reconciliation misses errors that fall across payout cycles. Fincile runs continuously and flags discrepancies as soon as they occur, so you catch issues in hours rather than months."
+    a: "For most Shopify stores, monthly reconciliation is the minimum. High-volume stores ($100k+/month revenue) should reconcile weekly because payment errors compound quickly at scale. Monthly reconciliation misses errors that fall across payout cycles. With Fincile you can rerun an audit for any date range whenever you need, so issues surface in minutes instead of at month end."
   },
   {
     q: "Can I reconcile Shopify with QuickBooks or Xero?",
-    a: "Fincile focuses on payment-level reconciliation between Shopify, Stripe, and PayPal — verifying that every order that shows as paid actually has a corresponding charge. For accounting integration with QuickBooks or Xero, you would use Fincile's reconciled data as a clean source of truth, then import verified transaction records into your accounting software."
+    a: "Fincile focuses on payment-level reconciliation between Shopify, Stripe, and PayPal, verifying that every order that shows as paid actually has a corresponding charge. For accounting integration with QuickBooks or Xero, you would use Fincile's reconciled data as a clean source of truth, then import verified transaction records into your accounting software."
   },
   {
     q: "Is this instead of A2X, Synder, or my accounting software?",
-    a: "No. Fincile isn't a bookkeeping sync tool — it doesn't replace Xero, QuickBooks, or the app that posts your Shopify sales to your books. It's the audit layer that sits on top: it checks whether the underlying gateway data those tools rely on is actually correct in the first place. Most Fincile customers run it alongside their existing accounting stack."
+    a: "No. Fincile isn't a bookkeeping sync tool, it doesn't replace Xero, QuickBooks, or the app that posts your Shopify sales to your books. It's the audit layer that sits on top: it checks whether the underlying gateway data those tools rely on is actually correct in the first place. Most Fincile customers run it alongside their existing accounting stack."
   },
 ];
 
 export default function FAQ() {
-  const [open, setOpen] = useState<number | null>(null);
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-white">
-      <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-        <div className="text-center mb-14">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-teal mb-3 block">FAQ</span>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-navy">
-            Shopify Payout Reconciliation — Common Questions
-          </h2>
-          <p className="mt-4 text-text-secondary text-base">
-            Everything Shopify merchants ask about fixing payout mismatches, missing payments, and reconciliation errors.
-          </p>
+    <section id="faq" className="py-24 md:py-32">
+      <div className="wrap grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[72px]">
+        <div className="lg:sticky lg:top-28">
+          <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.6rem]">Shopify payout reconciliation, common questions.</h2>
+          <p className="mt-4 max-w-[52ch] text-muted-foreground">What Shopify merchants ask about payout mismatches, missing payments and reconciliation errors.</p>
         </div>
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <div key={i} className="border border-border rounded-xl overflow-hidden">
-              <button
-                className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 bg-card hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-                onClick={() => setOpen(open === i ? null : i)}
-                aria-expanded={open === i}
-              >
-                <span className="font-semibold text-navy text-sm md:text-base">{faq.q}</span>
-                <ChevronDown
-                  size={18}
-                  className={`shrink-0 text-teal transition-transform duration-200 ${open === i ? 'rotate-180' : ''}`}
-                />
-              </button>
-              {open === i && (
-                <div className="animate-fade-up-sm px-6 py-4 bg-surface border-t border-border">
-                  <p className="text-sm md:text-base text-text-secondary leading-relaxed">{faq.a}</p>
-                </div>
-              )}
-            </div>
+        <div>
+          {faqs.map((f, i) => (
+            <details key={f.q} className="group border-b border-border first:border-t" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[1.04rem] font-medium transition-colors duration-200 hover:text-accent-foreground [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <Plus size={18} aria-hidden="true" className="mt-1 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45 group-open:text-primary" />
+              </summary>
+              <p className="max-w-[68ch] pb-6 pr-10 leading-relaxed text-muted-foreground">{f.a}</p>
+            </details>
           ))}
         </div>
       </div>

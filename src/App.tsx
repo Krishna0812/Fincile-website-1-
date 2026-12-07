@@ -1,38 +1,32 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
-import About from "./pages/About.tsx";
-import Blog from "./pages/Blog.tsx";
-import BlogGhostOrders from "./pages/BlogGhostOrders.tsx";
-import BlogStripeShopify from "./pages/BlogStripeShopify.tsx";
-import BlogPayoutDiscrepancy from "./pages/BlogPayoutDiscrepancy.tsx";
-import BlogFincileVsA2X from "./pages/BlogFincileVsA2X.tsx";
-import BlogFincileVsSynder from "./pages/BlogFincileVsSynder.tsx";
-import BlogDuplicateChargesStripe from "./pages/BlogDuplicateChargesStripe.tsx";
-import BlogRefundNotInStripe from "./pages/BlogRefundNotInStripe.tsx";
-import BlogPayPalReconciliation from "./pages/BlogPayPalReconciliation.tsx";
-import BlogBNPLReconciliation from "./pages/BlogBNPLReconciliation.tsx";
-import BlogPost from "./pages/BlogPost.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import { WebAuth } from "./pages/web/WebAuth.tsx";
-import { WebDashboard } from "./pages/web/WebDashboard.tsx";
-import { WebRun } from "./pages/web/WebRun.tsx";
-import { WebAdmin } from "./pages/web/WebAdmin.tsx";
-
-const queryClient = new QueryClient();
+const About = lazy(() => import("./pages/About.tsx"));
+const Blog = lazy(() => import("./pages/Blog.tsx"));
+const BlogGhostOrders = lazy(() => import("./pages/BlogGhostOrders.tsx"));
+const BlogStripeShopify = lazy(() => import("./pages/BlogStripeShopify.tsx"));
+const BlogPayoutDiscrepancy = lazy(() => import("./pages/BlogPayoutDiscrepancy.tsx"));
+const BlogFincileVsA2X = lazy(() => import("./pages/BlogFincileVsA2X.tsx"));
+const BlogFincileVsSynder = lazy(() => import("./pages/BlogFincileVsSynder.tsx"));
+const BlogDuplicateChargesStripe = lazy(() => import("./pages/BlogDuplicateChargesStripe.tsx"));
+const BlogRefundNotInStripe = lazy(() => import("./pages/BlogRefundNotInStripe.tsx"));
+const BlogPayPalReconciliation = lazy(() => import("./pages/BlogPayPalReconciliation.tsx"));
+const BlogBNPLReconciliation = lazy(() => import("./pages/BlogBNPLReconciliation.tsx"));
+const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const Pricing = lazy(() => import("./pages/Pricing.tsx"));
+const WebAuth = lazy(() => import("./pages/web/WebAuth.tsx").then((m) => ({ default: m.WebAuth })));
+const WebDashboard = lazy(() => import("./pages/web/WebDashboard.tsx").then((m) => ({ default: m.WebDashboard })));
+const WebRun = lazy(() => import("./pages/web/WebRun.tsx").then((m) => ({ default: m.WebRun })));
+const WebAdmin = lazy(() => import("./pages/web/WebAdmin.tsx").then((m) => ({ default: m.WebAdmin })));
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
+  <BrowserRouter>
+        <Suspense fallback={<div className="min-h-screen" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
+          <Route path="/pricing" element={<Pricing />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/ghost-orders-shopify" element={<BlogGhostOrders />} />
           <Route path="/blog/shopify-stripe-reconciliation" element={<BlogStripeShopify />} />
@@ -52,9 +46,8 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+        </Suspense>
+  </BrowserRouter>
 );
 
 export default App;

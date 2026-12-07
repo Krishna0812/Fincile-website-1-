@@ -1,56 +1,46 @@
-import { useInView } from '@/hooks/use-animations';
-import { ShieldAlert, Percent, Copy, Workflow, BookOpenText } from 'lucide-react';
+import { useRef } from 'react';
+import { BookOpenText, ChevronLeft, ChevronRight, Copy, Percent, ShieldAlert, Workflow } from 'lucide-react';
 
 const upcoming = [
-  {
-    icon: <ShieldAlert size={22} />,
-    title: 'Chargeback Defense',
-    desc: 'Automatically assemble evidence from your real transaction data and submit it directly to Stripe, PayPal, Braintree, Razorpay, Afterpay, and Shopify Payments — no manual dispute paperwork.',
-  },
-  {
-    icon: <Percent size={22} />,
-    title: 'Gateway Fee Audits',
-    desc: "Catch processor fees that drift from your contracted rate before they quietly eat into your margin, order after order.",
-  },
-  {
-    icon: <Copy size={22} />,
-    title: 'Duplicate & Fraud Interception',
-    desc: 'Flag suspicious duplicate charges as they happen, using your own store’s transaction patterns — not a one-size-fits-all rule.',
-  },
-  {
-    icon: <Workflow size={22} />,
-    title: 'Revenue Recovery Engine',
-    desc: 'Review and approve a fix once — a duplicate refund, an order correction — and Fincile executes it safely, then confirms it actually went through with the gateway itself.',
-  },
-  {
-    icon: <BookOpenText size={22} />,
-    title: 'No-Ledger UX',
-    desc: 'See money earned, money missing, and money cleared in plain English — no spreadsheet, no accounting background required.',
-  },
+  { icon: ShieldAlert, title: 'Chargeback defense', desc: 'Assemble evidence from your real transaction data and submit it to Stripe, PayPal, Braintree, Razorpay, Afterpay and Shopify Payments.' },
+  { icon: Percent, title: 'Gateway fee audits', desc: 'Catch processor fees that drift from your contracted rate before they eat into your margin.' },
+  { icon: Copy, title: 'Duplicate and fraud interception', desc: "Flag suspicious duplicate charges as they happen, using your own store's transaction patterns." },
+  { icon: Workflow, title: 'Revenue recovery engine', desc: 'Approve a fix once. Fincile runs it safely, then confirms with the gateway that it went through.' },
+  { icon: BookOpenText, title: 'No-Ledger view', desc: 'Money earned, missing and cleared, in plain English. No spreadsheet or accounting background needed.' },
 ];
 
 export default function ComingSoon() {
-  const { ref, inView } = useInView();
+  const track = useRef<HTMLDivElement>(null);
+  const page = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' });
+
   return (
-    <section id="coming-soon" className="py-20 lg:py-28 bg-surface">
-      <div ref={ref} className={`container mx-auto px-4 lg:px-8 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <div className="text-center mb-14">
-          <span className="text-xs font-semibold tracking-[0.2em] uppercase text-teal mb-3 block">What&apos;s Next</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight mb-4">Beyond Reconciliation — In Active Development</h2>
-          <p className="text-text-secondary max-w-2xl mx-auto leading-relaxed">
-            These features are being built right now and are not yet available in the live app. We&apos;re listing them here so you know where Fincile is headed — not as a claim about what it does today.
-          </p>
+    <section id="coming-soon" className="py-24 md:py-32">
+      <div className="wrap">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div className="max-w-[640px]">
+            <p className="mb-5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent-foreground">In development</p>
+            <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]">Beyond reconciliation.</h2>
+            <p className="mt-4 text-muted-foreground">These are being built now and are not in the live product yet. This is where Fincile is headed, not a claim about what it does today.</p>
+          </div>
+          <div className="flex gap-2 xl:hidden">
+            <button type="button" className="btn btn-ghost btn-sm w-10 px-0" onClick={() => page(-1)} aria-label="Previous features"><ChevronLeft size={18} aria-hidden="true" /></button>
+            <button type="button" className="btn btn-ghost btn-sm w-10 px-0" onClick={() => page(1)} aria-label="Next features"><ChevronRight size={18} aria-hidden="true" /></button>
+          </div>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {upcoming.map(f => (
-            <div key={f.title} className="relative bg-card rounded-xl border border-border p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-              <span className="absolute top-4 right-4 text-[10px] font-semibold tracking-wide uppercase text-teal-dark bg-teal-light px-2 py-1 rounded-full">
-                Coming Soon
-              </span>
-              <div className="w-10 h-10 rounded-lg bg-teal-light flex items-center justify-center text-teal mb-4">{f.icon}</div>
-              <h3 className="text-base font-semibold text-navy mb-2 pr-20">{f.title}</h3>
-              <p className="text-sm text-text-secondary leading-relaxed">{f.desc}</p>
-            </div>
+        <div
+          ref={track}
+          tabIndex={0}
+          role="region"
+          aria-label="Upcoming features"
+          className="grid snap-x snap-mandatory auto-cols-[minmax(280px,1fr)] grid-flow-col gap-4 overflow-x-auto pb-4 xl:grid-flow-row xl:grid-cols-5 xl:overflow-visible"
+        >
+          {upcoming.map((u) => (
+            <article key={u.title} className="flex min-h-[240px] min-w-0 snap-start flex-col gap-3 rounded-[14px] border border-dashed border-input p-7">
+              <u.icon className="text-muted-foreground" aria-hidden="true" />
+              <h3 className="text-lg font-semibold">{u.title}</h3>
+              <p className="text-[0.94rem] text-muted-foreground">{u.desc}</p>
+              <span className="chip mt-auto self-start">Coming soon</span>
+            </article>
           ))}
         </div>
       </div>

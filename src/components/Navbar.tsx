@@ -1,133 +1,91 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import logo from '@/assets/fincile-logo.png';
-import { APP_LOGIN_URL, SHOPIFY_APP_STORE_URL } from '@/lib/site';
+import mark from '@/assets/fincile-mark.webp';
 
-const navLinks = [
-  { label: 'How It Works', href: '/#how-it-works', internal: false },
-  { label: 'What We Detect', href: '/#what-we-detect', internal: false },
-  { label: "What's Next", href: '/#coming-soon', internal: false },
-  { label: 'Security', href: '/#security', internal: false },
-  { label: 'Blog', href: '/blog', internal: true },
-  { label: 'Contact', href: '/#contact', internal: false },
+const links = [
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'What we detect', href: '/#what-we-detect' },
+  { label: 'Pricing', href: '/pricing', route: true },
+  { label: 'Security', href: '/#security' },
+  { label: 'Blog', href: '/blog', route: true },
 ];
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+export function Brand() {
+  return (
+    <Link to="/" className="flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]" aria-label="Fincile home">
+      <img src={mark} alt="" width={49} height={24} className="h-6 w-auto" />
+      Fincile
+    </Link>
+  );
+}
 
+const item = 'rounded-lg px-3 py-2 text-[0.92rem] text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground';
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  // Border appears once the page scrolls; an observer, not a scroll listener.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const el = sentinel.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setScrolled(!e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
-  const linkClass = "text-sm font-medium text-text-secondary hover:text-navy transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
-  const mobileLinkClass = "text-lg font-medium text-navy rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const close = () => setOpen(false);
+  const render = (l: (typeof links)[number], cls: string) =>
+    l.route ? (
+      <Link key={l.href} to={l.href} className={cls} onClick={close}>{l.label}</Link>
+    ) : (
+      <a key={l.href} href={l.href} className={cls} onClick={close}>{l.label}</a>
+    );
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 bg-card transition-all duration-300 ${
-        scrolled ? 'backdrop-blur-lg shadow-sm' : ''
-      }`}
-    >
-      <div className="container mx-auto flex min-h-[92px] items-center justify-between px-4 lg:px-8">
-        <Link to="/" className="flex items-center">
-          <img src={logo} alt="Fincile" className="h-12 w-auto object-contain" />
-        </Link>
-
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((l) =>
-            l.internal ? (
-              <Link key={l.href} to={l.href} className={linkClass}>
-                {l.label}
-              </Link>
-            ) : (
-              <a key={l.href} href={l.href} className={linkClass}>
-                {l.label}
-              </a>
-            )
-          )}
-          <a
-            href={APP_LOGIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
+    <>
+      <a href="#main" className="sr-only z-50 rounded-lg bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-3">Skip to content</a>
+      <div ref={sentinel} className="absolute top-0 h-px w-full" aria-hidden="true" />
+      <header
+        className={`sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md transition-colors duration-300 supports-[backdrop-filter]:bg-background/75 ${
+          scrolled ? 'border-border' : 'border-transparent'
+        }`}
+      >
+        <nav className="wrap flex h-16 items-center gap-6" aria-label="Main">
+          <Brand />
+          <div className="hidden items-center gap-1 md:flex">{links.map((l) => render(l, item))}</div>
+          <div className="ml-auto hidden items-center gap-1.5 md:flex">
+            <Link to="/login" className={item}>Log in</Link>
+            <Link to="/signup" className="btn btn-primary btn-sm">Start free audit</Link>
+          </div>
+          <button
+            type="button"
+            className="ml-auto grid h-11 w-11 place-items-center rounded-lg border border-input md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((o) => !o)}
           >
-            Log in
-          </a>
-          <a
-            href={SHOPIFY_APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center h-11 px-6 rounded-md text-sm font-semibold gradient-cta text-primary-foreground hover:opacity-90 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Install App
-          </a>
-          <a
-            href="/#contact"
-            className="inline-flex items-center justify-center h-11 px-5 rounded-md text-sm font-semibold border border-border text-navy hover:bg-surface transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Request Free Audit
-          </a>
-        </div>
-
-        <button onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} className="md:hidden p-2 text-navy rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <div className="animate-fade-up-sm md:hidden bg-card flex flex-col items-center justify-center gap-8 py-8 shadow-sm">
-          {navLinks.map((l) =>
-            l.internal ? (
-              <Link
-                key={l.href}
-                to={l.href}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass}
-              >
-                {l.label}
-              </Link>
-            ) : (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass}
-              >
-                {l.label}
-              </a>
-            )
-          )}
-          <a
-            href={APP_LOGIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass}
-          >
-            Log in
-          </a>
-          <a
-            href={SHOPIFY_APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center justify-center h-11 px-8 rounded-md text-base font-semibold gradient-cta text-primary-foreground active:scale-[0.98] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Install App
-          </a>
-          <a
-            href="/#contact"
-            onClick={() => setMobileOpen(false)}
-            className="inline-flex items-center justify-center h-11 px-8 rounded-md text-base font-semibold border border-border text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Request Free Audit
-          </a>
-        </div>
-      )}
-    </nav>
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </nav>
+        {open && (
+          <div id="mobile-menu" className="wrap border-t border-border pb-6 pt-2 md:hidden">
+            {links.map((l) => render(l, 'block border-b border-border py-3.5 text-base'))}
+            <Link to="/login" className="block border-b border-border py-3.5 text-base" onClick={close}>Log in</Link>
+            <Link to="/signup" className="btn btn-primary mt-5 w-full" onClick={close}>Start free audit</Link>
+          </div>
+        )}
+      </header>
+    </>
   );
 }
