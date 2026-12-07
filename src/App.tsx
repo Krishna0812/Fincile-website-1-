@@ -16,6 +16,8 @@ import BlogRefundNotInStripe from "./pages/BlogRefundNotInStripe.tsx";
 import BlogPayPalReconciliation from "./pages/BlogPayPalReconciliation.tsx";
 import BlogBNPLReconciliation from "./pages/BlogBNPLReconciliation.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
+import Pricing from "./pages/Pricing.tsx";
+import CheckoutSuccess from "./pages/CheckoutSuccess.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -41,6 +43,8 @@ const App = () => (
           <Route path="/blog/shopify-bnpl-reconciliation" element={<BlogBNPLReconciliation />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/checkout/success" element={<CheckoutSuccess />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
