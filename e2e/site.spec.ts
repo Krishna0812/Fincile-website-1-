@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -148,6 +150,22 @@ test('SaaS flow: sign up, empty state, upgrade prompt, audit run, results', asyn
   await expect(page.getByRole('table')).toContainText('1002');
   await noOverflow(page);
   await axe(page);
+
+  // QuickBooks/Xero export: locked behind the add-on, checkout fails clearly without Dodo ids.
+  await page.getByRole('button', { name: 'Add export' }).click();
+  await expect(page.getByRole('alert')).toContainText(/Billing is not configured|unavailable/);
+  // Grant the add-on the way the Dodo webhook would, then export a Xero file.
+  execSync(`npx wrangler d1 execute DB --local --persist-to .wrangler/state --command "UPDATE users SET accounting_export = 1 WHERE email = '${email}'"`, { stdio: 'ignore' });
+  await page.reload();
+  await page.getByLabel('Accounting software').selectOption('xero');
+  await page.getByLabel('No-tax rate name').fill('No VAT');
+  await axe(page);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download journals' }).click()]);
+  const csv = await readFile((await dl.path())!, 'utf8');
+  expect(csv.split('\n')[0]).toBe('*Narration,*Date,Description,*AccountCode,*TaxRate,*Amount');
+  expect(csv).toContain('"No VAT"');
+  const total = csv.split('\n').slice(1).reduce((n, l) => n + Number(l.split(',').at(-1)), 0);
+  expect(Math.abs(total)).toBeLessThan(0.001);
 
   // Free plan allows one audit a month: the second is refused with a clear message.
   await page.goto('/app');

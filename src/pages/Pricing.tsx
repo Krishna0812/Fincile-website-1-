@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useSeoMeta } from '@/lib/seo';
 import { useReveal } from '@/hooks/use-animations';
-import { COMPETITORS, PLANS, TRIAL_LINE, money } from '@/lib/site';
+import { ACCOUNTING_EXPORT, COMPETITORS, PLANS, TRIAL_LINE, money } from '@/lib/site';
 
 const STEPS = [100, 250, 500, 1000, 2000, 4000, 8000];
 
@@ -88,6 +88,27 @@ export default function Pricing() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        <section className="pb-24" aria-labelledby="addon-h">
+          <div className="wrap">
+            <div className="panel grid gap-6 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+              <div>
+                <p className="chip">Add-on, works with any plan</p>
+                <h2 id="addon-h" className="mt-3 text-xl font-semibold">{ACCOUNTING_EXPORT.name}</h2>
+                <p className="mt-2 max-w-[60ch] text-muted-foreground">
+                  Turn each audit into balanced payout journals: gross sales, refunds, fees and chargebacks per payout day. Import the file into QuickBooks Online or Xero. You pick the account names or codes.
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  20% below {ACCOUNTING_EXPORT.competitor.name} at {ACCOUNTING_EXPORT.competitor.orders} orders (${ACCOUNTING_EXPORT.competitor.monthly}/month billed yearly, ${ACCOUNTING_EXPORT.competitor.monthlyBilledMonthly} billed monthly; checked {ACCOUNTING_EXPORT.competitor.checked}). Ours has no order cap beyond your plan.
+                </p>
+              </div>
+              <div className="md:text-right">
+                <p><span className="num text-[2.2rem] font-medium tracking-[-0.03em]">{money(ACCOUNTING_EXPORT.monthly)}</span><span className="text-muted-foreground"> /month</span></p>
+                <Link to="/app" className="btn btn-ghost mt-4">Add to my account <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
+              </div>
+            </div>
           </div>
         </section>
 

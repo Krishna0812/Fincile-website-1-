@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle2, Download } from 'lucide-react';
 import { api, formatCents, type WebUser } from '@/lib/webApi';
 import { useSeoMeta } from '@/lib/seo';
 import { AppShell, ErrorNote } from './AppShell';
+import { AccountingExport } from './AccountingExport';
 
 type Exception = { id: string; category: string; issueType: string; orderId: string; gateway: string; orderDate: string; varianceCents: number; riskLevel: string; notes: string };
 type RunDetail = { id: string; createdAt: string; gateway: string; report: { totalTransactions: number; totalIssues: number; totalLossCents: number; healthScore: number; summary: string; recommendations: string[] }; exceptions: Exception[] };
@@ -102,6 +103,8 @@ export function WebRun() {
               </div>
             )}
           </section>
+
+          <AccountingExport runId={run.id} user={user} />
         </>
       )}
     </AppShell>

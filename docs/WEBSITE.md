@@ -23,6 +23,7 @@ Local: `npx wrangler d1 execute DB --local --persist-to .wrangler/state --file=d
 | `DODO_PAYMENTS_WEBHOOK_KEY` | Webhook | Dodo dashboard, Developer → Webhooks, signing secret. Secret |
 | `DODO_PAYMENTS_ENVIRONMENT` | Checkout | `test_mode` (default) or `live_mode` |
 | `DODO_PRODUCT_STARTER`, `DODO_PRODUCT_GROWTH`, `DODO_PRODUCT_SCALE` | Checkout | Subscription product ids from the Dodo dashboard: $28.00, $44.80, $89.60 per month |
+| `DODO_PRODUCT_ACCOUNTING_EXPORT` | Checkout | Add-on product id: QuickBooks and Xero export, $12.80 per month. Its webhook events set `users.accounting_export` and never change the core plan. |
 | `WEBSITE_URL` | Checkout | Public site URL, no trailing slash. Used as return_url base |
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | Marketing lead form | Existing |
 
@@ -64,3 +65,7 @@ project (Settings, Variables and Secrets, type Secret) before paid checkout will
 - Dodo checkout is not tested against a live account. No product id is configured in the repo.
 - Product scope and what is not built yet: `docs/FEATURES.md`.
 - The reconciliation engine in `functions/lib/` is owned and maintained here. See `functions/lib/ENGINE.md`.
+
+## Migrations
+
+`db/migrations/0002_accounting_export.sql` adds `users.accounting_export` and `runs.payouts_json`. Applied to the remote D1 on 2026-12-08. `db/schema.sql` already includes both for new databases.

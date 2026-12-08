@@ -11,6 +11,9 @@ export const PLAN_LIMITS: Record<Plan, { maxRows: number; runsPerMonth: number }
   scale: { maxRows: 8_000, runsPerMonth: Infinity },
 };
 
+// Add-on sold as its own Dodo subscription, on top of any plan (free included).
+export const ACCOUNTING_EXPORT = "accounting_export" as const;
+
 export const isPaidPlan = (p: unknown): p is PaidPlan => PAID_PLANS.includes(p as PaidPlan);
 
 export function maxRowsFor(plan: Plan): number {

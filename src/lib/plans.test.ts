@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPETITORS, PLANS } from './site';
+import { ACCOUNTING_EXPORT, COMPETITORS, PLANS } from './site';
 
 // The pricing rule: every paid plan is exactly 20% below the cheapest competitor at the same order volume.
 describe('pricing rule', () => {
@@ -11,4 +11,11 @@ describe('pricing rule', () => {
       expect(plan.orders).toBe(row.orders);
     });
   }
+});
+
+describe('add-on pricing rule', () => {
+  it('QuickBooks and Xero export is 20% below the lowest competitor price', () => {
+    const c = ACCOUNTING_EXPORT.competitor;
+    expect(ACCOUNTING_EXPORT.monthly).toBeCloseTo(Math.min(c.monthly, c.monthlyBilledMonthly) * 0.8, 2);
+  });
 });
