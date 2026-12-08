@@ -21,6 +21,15 @@ export const COMPETITORS = {
     { plan: 'scale', orders: 8000, a2x: 169, synder: 299, linkMyBooks: 112 },
   ],
 } as const;
+// Add-on: QuickBooks and Xero payout journal export. Priced 20% below the lowest
+// price Taxomate lists for its 200-order Starter plan ($16/month billed yearly;
+// $19 billed monthly), checked on 2026-12-08. Billed by its own Dodo product.
+export const ACCOUNTING_EXPORT = {
+  id: 'accounting_export',
+  name: 'QuickBooks and Xero export',
+  monthly: 12.8,
+  competitor: { name: 'Taxomate Starter', orders: 200, monthly: 16, monthlyBilledMonthly: 19, checked: '8 December 2026' },
+} as const;
 export const PRICING_LINE = `Start with a free audit. Paid plans from ${PAID_PLANS_FROM}.`;
 export const TRIAL_LINE = 'Free audit plan, plus a 14-day free trial on paid plans.';
 

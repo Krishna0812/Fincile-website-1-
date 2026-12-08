@@ -5,6 +5,7 @@ import { PLAN_LIMITS, maxRowsFor, monthStartIso } from "../../lib/plans";
 import { countCsvRows, parseCsvHeaders } from "../../lib/csv";
 import { detectGateway, validateGatewayCsvSchema } from "../../lib/gateway-adapters";
 import { reconcileCsvs } from "../../lib/reconciliation";
+import { summarizePayouts } from "../../lib/accounting-export";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const user = await getSessionUser(request, env);
@@ -48,7 +49,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!schema.ok) return fail(422, schema.error);
 
   const runId = crypto.randomUUID();
-  const { report, exceptions } = reconcileCsvs({
+  const { report, exceptions, gatewayTransactions } = reconcileCsvs({
     merchantId: user.id,
     runId,
     merchantName,
@@ -60,8 +61,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const createdAt = new Date().toISOString();
   await env.DB.prepare(
-    `INSERT INTO runs (id, user_id, created_at, gateway, total_transactions, total_issues, total_loss_cents, health_score, report_json, exceptions_json)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO runs (id, user_id, created_at, gateway, total_transactions, total_issues, total_loss_cents, health_score, report_json, exceptions_json, payouts_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   )
     .bind(
       runId,
@@ -73,7 +74,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       report.totalLossCents,
       report.healthScore,
       JSON.stringify(report),
-      JSON.stringify(exceptions)
+      JSON.stringify(exceptions),
+      JSON.stringify(summarizePayouts(gatewayTransactions))
     )
     .run();
 

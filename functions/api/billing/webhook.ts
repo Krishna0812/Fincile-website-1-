@@ -1,7 +1,7 @@
 import type { Env } from "../../lib/env";
 import { fail, json } from "../../lib/http";
 import { verifyDodoWebhook } from "../../lib/dodo";
-import { isPaidPlan } from "../../lib/plans";
+import { ACCOUNTING_EXPORT, isPaidPlan } from "../../lib/plans";
 
 const GRANT_EVENTS = new Set(["subscription.active", "subscription.renewed", "subscription.plan_changed"]);
 const REVOKE_EVENTS = new Set([
@@ -33,8 +33,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const type = String(event.type || "");
   const email = event.data?.customer?.email?.toLowerCase();
   const userId = event.data?.metadata?.website_user_id;
-  if (GRANT_EVENTS.has(type) || REVOKE_EVENTS.has(type)) {
-    const granted = event.data?.metadata?.plan;
+  const granted = event.data?.metadata?.plan;
+  if ((GRANT_EVENTS.has(type) || REVOKE_EVENTS.has(type)) && granted === ACCOUNTING_EXPORT) {
+    // The add-on has its own subscription; its events never touch the core plan.
+    const on = GRANT_EVENTS.has(type) ? 1 : 0;
+    if (userId) await env.DB.prepare("UPDATE users SET accounting_export = ? WHERE id = ?").bind(on, userId).run();
+    else if (email) await env.DB.prepare("UPDATE users SET accounting_export = ? WHERE email = ?").bind(on, email).run();
+  } else if (GRANT_EVENTS.has(type) || REVOKE_EVENTS.has(type)) {
     // A grant without a known plan cannot be mapped to limits; record it and leave the user unchanged.
     const plan = REVOKE_EVENTS.has(type) ? "free" : isPaidPlan(granted) ? granted : null;
     if (plan && userId) {

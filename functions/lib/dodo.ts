@@ -1,13 +1,13 @@
 import type { Env } from "./env";
-import type { PaidPlan } from "./plans";
+import type { ACCOUNTING_EXPORT, PaidPlan } from "./plans";
 
 // Dodo Payments REST (website only). Credentials come from env; nothing is hardcoded.
 export function dodoBaseUrl(env: Env): string {
   return env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
 }
 
-export async function createCheckoutUrl(env: Env, input: { userId: string; email: string; name: string; plan: PaidPlan }): Promise<string> {
-  const productId = { starter: env.DODO_PRODUCT_STARTER, growth: env.DODO_PRODUCT_GROWTH, scale: env.DODO_PRODUCT_SCALE }[input.plan];
+export async function createCheckoutUrl(env: Env, input: { userId: string; email: string; name: string; plan: PaidPlan | typeof ACCOUNTING_EXPORT }): Promise<string> {
+  const productId = { starter: env.DODO_PRODUCT_STARTER, growth: env.DODO_PRODUCT_GROWTH, scale: env.DODO_PRODUCT_SCALE, accounting_export: env.DODO_PRODUCT_ACCOUNTING_EXPORT }[input.plan];
   if (!env.DODO_PAYMENTS_API_KEY || !productId || !env.WEBSITE_URL) {
     throw new Error("Billing is not configured");
   }

@@ -33,6 +33,13 @@ Each paid Fincile plan = cheapest competitor at the same order volume x 0.8.
 
 `src/lib/plans.test.ts` fails the build if a price drifts from this rule. Limits live in `functions/lib/plans.ts`.
 
+## Add-on: QuickBooks and Xero export
+
+Checked 8 December 2026 on taxomate.com/pricing. Taxomate Starter, up to 200 orders a month, QuickBooks Online or Xero: $16/month billed yearly, $19 billed monthly.
+Fincile price: $12.80/month = $16 x 0.8 (20% below the lowest number they show). Fincile does not cap orders beyond the core plan.
+An earlier note had Taxomate at $14; the live page no longer shows that, so the price moved from $11.20 to $12.80.
+Link My Books' pricing page did not show numbers to a page fetch on this date, so it is not used.
+
 ## Caveats
 
 - The match is close, not exact: these tools post sales to accounting software; Fincile audits payouts for errors.

@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   plan TEXT NOT NULL DEFAULT 'free' CHECK (plan IN ('free', 'starter', 'growth', 'scale')),
   plan_status TEXT NOT NULL DEFAULT 'none',
+  accounting_export INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
 
@@ -27,7 +28,8 @@ CREATE TABLE IF NOT EXISTS runs (
   total_loss_cents INTEGER NOT NULL,
   health_score INTEGER NOT NULL,
   report_json TEXT NOT NULL,
-  exceptions_json TEXT NOT NULL
+  exceptions_json TEXT NOT NULL,
+  payouts_json TEXT
 );
 CREATE INDEX IF NOT EXISTS runs_user_created ON runs (user_id, created_at);
 
