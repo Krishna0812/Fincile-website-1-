@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, FileUp, Loader2 } from 'lucide-react';
-import { api, ApiError, formatCents, type WebUser } from '@/lib/webApi';
+import { api, ApiError, formatCents, type Me, type WebUser } from '@/lib/webApi';
 import { useSeoMeta } from '@/lib/seo';
 import { PLANS, money } from '@/lib/site';
 import { AppShell, ErrorNote } from './AppShell';
@@ -34,6 +34,7 @@ export function WebDashboard() {
   useSeoMeta({ title: 'Audits | Fincile', description: 'Your Fincile reconciliation dashboard.', path: '/app', noindex: true });
 
   const [user, setUser] = useState<WebUser | null>(null);
+  const [closechase, setClosechase] = useState(false);
   const [runs, setRuns] = useState<RunRow[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [error, setError] = useState('');
@@ -45,8 +46,9 @@ export function WebDashboard() {
   const load = useCallback(async () => {
     setLoadError('');
     try {
-      const me = await api<{ user: WebUser }>('/api/auth/me');
+      const me = await api<Me>('/api/auth/me');
       setUser(me.user);
+      setClosechase(!!me.features?.closechase);
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         const next = `/app${window.location.search}`;
@@ -103,7 +105,7 @@ export function WebDashboard() {
   const returned = params.get('billing') === 'return';
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} closechase={closechase}>
       <h1 className="text-[2rem] font-semibold tracking-[-0.035em]">Audits</h1>
       {loadError && <div className="mt-6 flex flex-wrap items-center gap-3"><ErrorNote>{loadError}</ErrorNote><button type="button" className="btn btn-ghost btn-sm" onClick={load}>Retry</button></div>}
       {returned && <p role="status" className="mt-6 rounded-lg bg-accent px-3.5 py-3 text-sm text-accent-foreground">Thanks. Your plan updates here as soon as Dodo Payments confirms it, usually within a minute.</p>}

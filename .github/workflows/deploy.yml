@@ -55,6 +55,19 @@ jobs:
           database_name = "fincile-website"
           database_id = "1476b70e-5c95-42fa-b7e3-d9a0d322a3b7"
           TOML
+          # CloseChase file storage. Bound only once the private bucket exists, so deploys never fail on a missing bucket.
+          if npx wrangler r2 bucket list | grep -q 'fincile-closechase-docs'; then
+            grep -q 'binding = "DOCS"' wrangler.toml || cat >> wrangler.toml <<'TOML'
+
+          [[r2_buckets]]
+          binding = "DOCS"
+          bucket_name = "fincile-closechase-docs"
+
+          [[env.production.r2_buckets]]
+          binding = "DOCS"
+          bucket_name = "fincile-closechase-docs"
+          TOML
+          fi
           cat wrangler.toml | grep -v -i -E 'key|secret|token|password'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

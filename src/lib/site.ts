@@ -10,6 +10,19 @@ export const PLANS = [
   { id: 'scale', name: 'Scale', monthly: 89.6, orders: 8000, runs: 'Unlimited audits', pitch: 'High volume, where one missed settlement costs thousands.' },
 ] as const;
 export type PlanId = (typeof PLANS)[number]['id'];
+
+// Public marketing switch for CloseChase. Keep false until the product is deployed and verified in production
+// (CLOSECHASE_ENABLED=true on the server). While false, /closechase and its pricing are not routed, prerendered or listed.
+export const CLOSECHASE_LAUNCHED = false;
+
+// CloseChase plans (in-app only while the product is behind its feature flag). Limits: functions/lib/plans.ts CC_LIMITS.
+export const CC_PLANS = [
+  { id: 'free', name: 'Free', monthly: 0, clients: 1, pitch: 'Basic document tracking for one client.' },
+  { id: 'solo', name: 'Solo', monthly: 29, clients: 10, pitch: 'For independent bookkeepers.' },
+  { id: 'pro', name: 'Pro', monthly: 59, clients: 30, pitch: 'Custom document types for growing practices.' },
+  { id: 'firm', name: 'Firm', monthly: 99, clients: 75, pitch: 'For small firms and agencies.' },
+] as const;
+export type CcPlanId = (typeof CC_PLANS)[number]['id'];
 export const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
 export const PAID_PLANS_FROM = '$28/month';
 // Competitor monthly list prices at each plan's order volume, checked in Chrome on 2026-12-07.

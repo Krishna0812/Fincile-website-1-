@@ -124,3 +124,41 @@ describe('prices, trial and example claims', () => {
     expect(html).toContain('Paid plans from $28/month.');
   });
 });
+
+describe('platform pages', () => {
+  const root = path.resolve(__dirname, '../..');
+  it('security page claims no certification and links support', async () => {
+    const { default: SecurityPage } = await import('@/pages/SecurityPage');
+    const t = text(show(<SecurityPage />));
+    expect(t).toContain('Fincile does not hold SOC 2, ISO 27001 or any other security certification.');
+    expect(t).toContain('We keep audit results, not your uploaded files.');
+    expect(t).not.toMatch(/SOC 2 (certified|compliant)|ISO 27001 certified|HIPAA|bank-grade|military-grade/i);
+    expect(t).not.toMatch(/—/);
+  });
+
+  it('CloseChase stays unpublished until launched: no route, prerender or sitemap entry', async () => {
+    const { CLOSECHASE_LAUNCHED } = await import('@/lib/site');
+    if (CLOSECHASE_LAUNCHED) return;
+    const { default: SecurityPage } = await import('@/pages/SecurityPage');
+    expect(text(show(<SecurityPage />))).not.toMatch(/CloseChase|upload link/i);
+    expect(readFileSync(path.join(root, 'scripts/prerender.mjs'), 'utf8')).not.toContain('/closechase');
+    expect(readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8')).not.toContain('/closechase');
+    expect(text(show(<Footer />))).not.toMatch(/CloseChase/);
+  });
+
+  it('CloseChase landing names the virus-scan limit and the agreed prices', async () => {
+    const { default: CloseChaseLanding } = await import('@/pages/CloseChaseLanding');
+    const t = text(show(<CloseChaseLanding />));
+    expect(t).toContain('Files are not scanned for viruses.');
+    for (const p of ['$29', '$59', '$99']) expect(t).toContain(p);
+    expect(t).not.toMatch(/—|certified|bank-grade/i);
+  });
+
+  it('analytics never loads on pages whose URL carries a secret token', () => {
+    const html = readFileSync(path.join(root, 'index.html'), 'utf8');
+    expect(html).toMatch(/upload\\\/\|reset\|join/);
+    expect(html).toContain('!/token/i.test(location.search)');
+    const robots = readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
+    for (const p of ['/upload/', '/reset', '/join']) expect(robots).toContain(`Disallow: ${p}`);
+  });
+});

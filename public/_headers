@@ -11,3 +11,8 @@
 
 /og-image.png
   Cache-Control: public, max-age=86400
+
+/upload/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
