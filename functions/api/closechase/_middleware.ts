@@ -2,7 +2,7 @@ import type { Env } from "../../lib/env";
 import type { CcData } from "../../lib/closechase";
 import { getSessionUser } from "../../lib/auth";
 import { fail } from "../../lib/http";
-import { closechaseEnabled, getEntitlements, getOrgId } from "../../lib/org";
+import { closechaseEnabled, getEntitlements, getMembership } from "../../lib/org";
 
 // Every CloseChase route: feature flag, session, and the caller's org. Handlers read org only from here, never from input.
 export const onRequest: PagesFunction<Env, string, CcData> = async ({ request, env, data, next }) => {
@@ -10,7 +10,9 @@ export const onRequest: PagesFunction<Env, string, CcData> = async ({ request, e
   const user = await getSessionUser(request, env);
   if (!user) return fail(401, "Sign in required");
   data.user = user;
-  data.orgId = await getOrgId(env, user);
+  const m = await getMembership(env, user);
+  data.orgId = m.orgId;
+  data.role = m.role;
   data.plan = (await getEntitlements(env, data.orgId, user)).closechase;
   return next();
 };

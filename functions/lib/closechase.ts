@@ -1,9 +1,10 @@
 import type { Env } from "./env";
 import type { WebUser } from "./auth";
 import type { CcPlan } from "./plans";
+import type { Role } from "./org";
 
 // Set by functions/api/closechase/_middleware.ts for every CloseChase route.
-export type CcData = { user: WebUser; orgId: string; plan: CcPlan };
+export type CcData = { user: WebUser; orgId: string; role: Role; plan: CcPlan };
 
 export const BUILTIN_DOC_TYPES = [
   { id: "bank_statements", name: "Bank statements" },

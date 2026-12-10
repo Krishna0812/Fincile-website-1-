@@ -8,18 +8,29 @@ export const GRACE_DAYS = 7;
 export type SubscriptionRow = { product: Product; plan: string; status: string; grace_until: string | null };
 export type Entitlements = { payments: Plan; closechase: CcPlan };
 
-// Every user has exactly one organization for now. The id is derived from the user id, so creation is idempotent.
-export async function getOrgId(env: Env, user: Pick<WebUser, "id" | "name">): Promise<string> {
-  const row = await env.DB.prepare("SELECT org_id FROM memberships WHERE user_id = ? LIMIT 1").bind(user.id).first<{ org_id: string }>();
-  if (row) return row.org_id;
+export type Role = "owner" | "admin" | "member";
+
+// Each user owns one organization (id derived from the user id, so creation is idempotent).
+// A user who joined a team works in that team's organization instead of their own.
+export async function getMembership(env: Env, user: Pick<WebUser, "id" | "name">): Promise<{ orgId: string; role: Role }> {
+  const row = await env.DB.prepare(
+    "SELECT org_id, role FROM memberships WHERE user_id = ? ORDER BY role = 'owner', created_at DESC LIMIT 1"
+  ).bind(user.id).first<{ org_id: string; role: Role }>();
+  if (row) return { orgId: row.org_id, role: row.role };
   const orgId = `org_${user.id}`;
   const now = new Date().toISOString();
   await env.DB.batch([
     env.DB.prepare("INSERT OR IGNORE INTO organizations (id, name, owner_user_id, created_at) VALUES (?, ?, ?, ?)").bind(orgId, user.name || "", user.id, now),
     env.DB.prepare("INSERT OR IGNORE INTO memberships (org_id, user_id, role, created_at) VALUES (?, ?, 'owner', ?)").bind(orgId, user.id, now),
   ]);
-  return orgId;
+  return { orgId, role: "owner" };
 }
+
+export async function getOrgId(env: Env, user: Pick<WebUser, "id" | "name">): Promise<string> {
+  return (await getMembership(env, user)).orgId;
+}
+
+export const canManage = (role: Role) => role === "owner" || role === "admin";
 
 // Pure: which plan a subscription row grants right now. Exported for tests.
 export function effectivePlan(product: Product, row: SubscriptionRow | null | undefined, now = Date.now()): string {

@@ -1,10 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { LogOut, Settings } from 'lucide-react';
 import { Brand } from '@/components/Navbar';
 import { api, type WebUser } from '@/lib/webApi';
 
 /** Frame for signed-in pages. `user` is null while the session loads. */
-const navLink = 'rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground';
+const navLink = 'rounded-lg px-2 py-2 sm:px-3 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground';
 
 /** `closechase` shows the product switcher (feature flag); `plan` overrides the plan chip for the current product. */
 export function AppShell({ user, children, closechase, plan, product = 'payments' }: {
@@ -29,9 +29,10 @@ export function AppShell({ user, children, closechase, plan, product = 'payments
             <Link to="/app" className="ml-4 hidden rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground sm:block">Audits</Link>
           )}
           {user?.role === 'admin' && <Link to="/admin" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground">Admin</Link>}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
             {user ? <span className="chip hidden capitalize sm:inline-flex">{plan ?? user.plan}</span> : <span className="skeleton hidden h-6 w-14 sm:block" />}
-            <button type="button" onClick={logout} className="btn btn-ghost btn-sm"><LogOut size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Log out</span></button>
+            <Link to="/app/billing" className="btn btn-ghost btn-sm px-2 sm:px-3"><Settings size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Account</span></Link>
+            <button type="button" onClick={logout} className="btn btn-ghost btn-sm px-2 sm:px-3"><LogOut size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Log out</span></button>
           </div>
         </nav>
       </header>

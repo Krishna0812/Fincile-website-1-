@@ -28,7 +28,8 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
         method: 'POST',
         body: JSON.stringify({ email: form.get('email'), password: form.get('password'), name: form.get('name') || '' }),
       });
-      navigate(next);
+      // Full load for token pages so analytics (loaded on other pages) never sees the token in a page view.
+      if (next.startsWith('/join')) window.location.assign(next); else navigate(next);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.');
     } finally {
@@ -49,6 +50,7 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
         <p className="mt-2 text-muted-foreground">
           {mode === 'login' ? 'Welcome back.' : 'Free for up to 100 orders. No card needed.'}
         </p>
+        {params.get('reset') && <p role="status" className="mt-6 text-sm text-primary">Password changed. Log in with your new password.</p>}
         <form onSubmit={submit} className="mt-8 grid gap-5">
           {mode === 'signup' && (
             <div className="grid gap-2">
@@ -72,7 +74,9 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
               aria-describedby="pw-help"
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
             />
-            <p id="pw-help" className="text-sm text-muted-foreground">At least 10 characters.</p>
+            <p id="pw-help" className="text-sm text-muted-foreground">
+              At least 10 characters.{mode === 'login' && <> <Link to="/reset" className="link">Forgot password?</Link></>}
+            </p>
           </div>
           {error && <ErrorNote>{error}</ErrorNote>}
           <button type="submit" className="btn btn-primary w-full" disabled={busy} aria-busy={busy}>

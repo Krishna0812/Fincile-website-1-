@@ -96,16 +96,38 @@ Implemented / Tested / Deployed / Production verified / Blocked by external conf
 
 ## 11. Status, 2026-12-11 (branch `feat/platform-closechase`)
 
+Nothing below is deployed. "Tested" means local `wrangler pages dev` with a fake email server and local R2, plus unit tests.
+
 | Item | Implemented | Tested | Deployed | Production verified |
 |---|---|---|---|---|
-| Organizations (one per user, created on first use) | Yes | Yes, local | No | No |
-| Per-product subscriptions + server-side entitlements | Yes | Yes, unit + local | No | No |
-| Webhook per product, 7-day grace on `on_hold`, idempotency kept | Yes | Yes, signed local webhooks | No | No |
-| CloseChase checkout (Solo, Pro, Firm) | Yes | Local only (503 without Dodo config) | No | Blocked by external configuration |
-| CloseChase clients, checklists, custom types, cycles, statuses, completion, dashboard, audit trail | Yes | Yes, local API + browser | No | No |
-| Feature flag `CLOSECHASE_ENABLED` | Yes | Yes, on and off | No | No |
-| Product switcher in the app header | Yes | Yes, browser at 375 and 1440 px, axe clean | No | No |
+| Organizations, per-product subscriptions, server-side entitlements | Yes | Yes | No | No |
+| Webhook per product, 7-day grace, idempotency, product_id mapping, payment and refund history | Yes | Yes, signed local webhooks | No | No |
+| Checkout, change plan, cancel, resume, customer portal | Yes | Local only: Dodo calls fail without real keys (502/503) | No | Blocked by external configuration |
+| CloseChase clients, checklists, custom types, cycles, statuses, completion, dashboard | Yes | Yes, API + browser | No | No |
+| Signed upload links (revoke, expiry), public upload page | Yes | Yes | No | No |
+| File checks (type by content, size, count), private R2 storage, versions, duplicate skip, authenticated download | Yes | Yes | No | Blocked: bucket not created |
+| Request, confirmation, completion and reminder emails; no duplicates; unsubscribe; bounce suppression | Yes | Yes, fake email server | No | Blocked: Resend domain and webhook |
+| Reminder cron Worker | Yes | Yes, `wrangler dev --test-scheduled` | No | Blocked: Worker not deployed |
+| Monthly report (JSON, CSV), cycle CSV, print to PDF | Yes | Yes | No | No |
+| Team members and invites (Firm, 5 seats), roles | Yes | Yes | No | No |
+| Password reset, login rate limit | Yes | Yes | No | No |
+| Delete archived client with files | Yes | Yes | No | No |
+| /security page, /payments route, footer link | Yes | Yes, claims tests | No | No |
+| /closechase landing and pricing | Yes, hidden by `CLOSECHASE_LAUNCHED=false` | Yes, claims tests | No | No |
+| Analytics off on token pages | Yes | Yes, claims test | No | No |
 
-Differences from section 5, kept smaller on purpose: no `cc_checklists` template tables (a client's checklist is its requirements list), `overdue` is derived from the due date and never stored, `runs` keeps `user_id` (one member per org for now), `billing_events` unchanged.
+Known limits:
+- No malware scan. Files are marked `quarantine=unscanned` and downloaded as attachments only. The UI and /security say so.
+- "PDF export" is the browser's print to PDF, not a generated file.
+- Rate limits are approximate under heavy parallel load (D1 counter).
+- Dodo refund webhook event names are assumed (`refund.succeeded`, `refund.failed`).
+- Invite and reset emails need `UPLOAD_LINK_SECRET`; without it they are not sent.
 
-Section 7 stage 1 skipped items: Overview, Reports, Billing and Settings pages; a CloseChase-only buyer still sees the Payments tab.
+Owner actions, in order (all are needed before turning the flag on):
+1. Apply the schema: `npx wrangler d1 execute fincile-website --remote --file=db/schema.sql` (additive only).
+2. Create the private R2 bucket: `npx wrangler r2 bucket create fincile-closechase-docs`.
+3. Set Pages secrets: `UPLOAD_LINK_SECRET`, `RESEND_WEBHOOK_SECRET`, Dodo keys and the six product ids.
+4. Add the Resend webhook `https://getfincile.com/api/email/webhook` (bounced, complained).
+5. Deploy the reminder Worker and set its secrets (see `docs/WEBSITE.md`).
+6. Merge, then set `CLOSECHASE_ENABLED=true` on Pages and the Worker. Test with one real client.
+7. Only after that, set `CLOSECHASE_LAUNCHED = true` in `src/lib/site.ts` and add `/closechase` to the prerender list and sitemap.

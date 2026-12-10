@@ -5,5 +5,8 @@ Disallow: /app
 Disallow: /admin
 Disallow: /login
 Disallow: /signup
+Disallow: /upload/
+Disallow: /reset
+Disallow: /join
 
 Sitemap: https://www.getfincile.com/sitemap.xml

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Index from "./pages/Index.tsx";
+import { CLOSECHASE_LAUNCHED } from "./lib/site";
 const About = lazy(() => import("./pages/About.tsx"));
 const Blog = lazy(() => import("./pages/Blog.tsx"));
 const BlogGhostOrders = lazy(() => import("./pages/BlogGhostOrders.tsx"));
@@ -14,6 +15,8 @@ const BlogPayPalReconciliation = lazy(() => import("./pages/BlogPayPalReconcilia
 const BlogBNPLReconciliation = lazy(() => import("./pages/BlogBNPLReconciliation.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const SecurityPage = lazy(() => import("./pages/SecurityPage.tsx"));
+const CloseChaseLanding = lazy(() => import("./pages/CloseChaseLanding.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Terms = lazy(() => import("./pages/Terms.tsx"));
@@ -23,6 +26,12 @@ const WebRun = lazy(() => import("./pages/web/WebRun.tsx").then((m) => ({ defaul
 const CcHome = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcHome })));
 const CcClient = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcClient })));
 const CcCycle = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcCycle })));
+const CcReports = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcReports })));
+const BillingPage = lazy(() => import("./pages/web/Account.tsx").then((m) => ({ default: m.BillingPage })));
+const TeamPage = lazy(() => import("./pages/web/Account.tsx").then((m) => ({ default: m.TeamPage })));
+const UploadPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.UploadPage })));
+const ResetPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.ResetPage })));
+const JoinPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.JoinPage })));
 const WebAdmin = lazy(() => import("./pages/web/WebAdmin.tsx").then((m) => ({ default: m.WebAdmin })));
 
 const App = () => (
@@ -31,7 +40,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
+          <Route path="/payments" element={<Index />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/security" element={<SecurityPage />} />
+          {CLOSECHASE_LAUNCHED && <Route path="/closechase" element={<CloseChaseLanding />} />}
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/blog" element={<Blog />} />
@@ -52,6 +64,12 @@ const App = () => (
           <Route path="/app/closechase" element={<CcHome />} />
           <Route path="/app/closechase/clients/:id" element={<CcClient />} />
           <Route path="/app/closechase/cycles/:id" element={<CcCycle />} />
+          <Route path="/app/closechase/reports" element={<CcReports />} />
+          <Route path="/app/billing" element={<BillingPage />} />
+          <Route path="/app/team" element={<TeamPage />} />
+          <Route path="/upload/:token" element={<UploadPage />} />
+          <Route path="/reset" element={<ResetPage />} />
+          <Route path="/join" element={<JoinPage />} />
           <Route path="/admin" element={<WebAdmin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
