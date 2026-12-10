@@ -20,6 +20,9 @@ const Terms = lazy(() => import("./pages/Terms.tsx"));
 const WebAuth = lazy(() => import("./pages/web/WebAuth.tsx").then((m) => ({ default: m.WebAuth })));
 const WebDashboard = lazy(() => import("./pages/web/WebDashboard.tsx").then((m) => ({ default: m.WebDashboard })));
 const WebRun = lazy(() => import("./pages/web/WebRun.tsx").then((m) => ({ default: m.WebRun })));
+const CcHome = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcHome })));
+const CcClient = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcClient })));
+const CcCycle = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcCycle })));
 const WebAdmin = lazy(() => import("./pages/web/WebAdmin.tsx").then((m) => ({ default: m.WebAdmin })));
 
 const App = () => (
@@ -46,6 +49,9 @@ const App = () => (
           <Route path="/signup" element={<WebAuth mode="signup" />} />
           <Route path="/app" element={<WebDashboard />} />
           <Route path="/app/runs/:id" element={<WebRun />} />
+          <Route path="/app/closechase" element={<CcHome />} />
+          <Route path="/app/closechase/clients/:id" element={<CcClient />} />
+          <Route path="/app/closechase/cycles/:id" element={<CcCycle />} />
           <Route path="/admin" element={<WebAdmin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

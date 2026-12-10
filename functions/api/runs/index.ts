@@ -5,6 +5,7 @@ import { PLAN_LIMITS, maxRowsFor, monthStartIso } from "../../lib/plans";
 import { countCsvRows, parseCsvHeaders } from "../../lib/csv";
 import { detectGateway, validateGatewayCsvSchema } from "../../lib/gateway-adapters";
 import { reconcileCsvs } from "../../lib/reconciliation";
+import { getEntitlements, getOrgId } from "../../lib/org";
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const user = await getSessionUser(request, env);
@@ -28,17 +29,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const merchantName = String(body.merchantName || user.name || "My store").trim().slice(0, 120);
   if (!shopifyCsv.trim() || !gatewayCsv.trim()) return fail(400, "Upload both an orders CSV and a payment CSV");
 
-  // Plan limits (server-side).
-  const { runsPerMonth } = PLAN_LIMITS[user.plan];
+  // Plan limits (server-side), from the Payments subscription.
+  const plan = (await getEntitlements(env, await getOrgId(env, user), user)).payments;
+  const { runsPerMonth } = PLAN_LIMITS[plan];
   if (Number.isFinite(runsPerMonth)) {
     const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM runs WHERE user_id = ? AND created_at >= ?")
       .bind(user.id, monthStartIso())
       .first<{ n: number }>();
     if ((used?.n ?? 0) >= runsPerMonth) {
-      return fail(402, `Your ${user.plan} plan includes ${runsPerMonth} run${runsPerMonth === 1 ? "" : "s"} per month. Upgrade to run more.`);
+      return fail(402, `Your ${plan} plan includes ${runsPerMonth} run${runsPerMonth === 1 ? "" : "s"} per month. Upgrade to run more.`);
     }
   }
-  const maxRows = maxRowsFor(user.plan);
+  const maxRows = maxRowsFor(plan);
   if (countCsvRows(shopifyCsv) > maxRows || countCsvRows(gatewayCsv) > maxRows) {
     return fail(413, `Your plan allows up to ${maxRows} rows per file`);
   }
