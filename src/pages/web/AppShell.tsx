@@ -4,7 +4,12 @@ import { Brand } from '@/components/Navbar';
 import { api, type WebUser } from '@/lib/webApi';
 
 /** Frame for signed-in pages. `user` is null while the session loads. */
-export function AppShell({ user, children }: { user: WebUser | null; children: React.ReactNode }) {
+const navLink = 'rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground';
+
+/** `closechase` shows the product switcher (feature flag); `plan` overrides the plan chip for the current product. */
+export function AppShell({ user, children, closechase, plan, product = 'payments' }: {
+  user: WebUser | null; children: React.ReactNode; closechase?: boolean; plan?: string; product?: 'payments' | 'closechase';
+}) {
   const navigate = useNavigate();
   const logout = async () => {
     await api('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
@@ -13,13 +18,20 @@ export function AppShell({ user, children }: { user: WebUser | null; children: R
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-        <nav className="wrap flex h-16 items-center gap-4" aria-label="Account">
+        <nav className="wrap flex h-16 items-center gap-2 sm:gap-4" aria-label="Account">
           <Brand />
-          <Link to="/app" className="ml-4 hidden rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground sm:block">Audits</Link>
+          {closechase ? (
+            <div className="flex gap-1 sm:ml-4" role="group" aria-label="Products">
+              <Link to="/app" className={navLink} aria-current={product === 'payments' ? 'page' : undefined}>Payments</Link>
+              <Link to="/app/closechase" className={navLink} aria-current={product === 'closechase' ? 'page' : undefined}>CloseChase</Link>
+            </div>
+          ) : (
+            <Link to="/app" className="ml-4 hidden rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground sm:block">Audits</Link>
+          )}
           {user?.role === 'admin' && <Link to="/admin" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground">Admin</Link>}
           <div className="ml-auto flex items-center gap-2">
-            {user ? <span className="chip capitalize">{user.plan}</span> : <span className="skeleton h-6 w-14" />}
-            <button type="button" onClick={logout} className="btn btn-ghost btn-sm"><LogOut size={16} aria-hidden="true" />Log out</button>
+            {user ? <span className="chip hidden capitalize sm:inline-flex">{plan ?? user.plan}</span> : <span className="skeleton hidden h-6 w-14 sm:block" />}
+            <button type="button" onClick={logout} className="btn btn-ghost btn-sm"><LogOut size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Log out</span></button>
           </div>
         </nav>
       </header>

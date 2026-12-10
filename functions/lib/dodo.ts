@@ -1,13 +1,23 @@
 import type { Env } from "./env";
-import type { PaidPlan } from "./plans";
+import type { CcPaidPlan, PaidPlan, Product } from "./plans";
 
 // Dodo Payments REST (website only). Credentials come from env; nothing is hardcoded.
 export function dodoBaseUrl(env: Env): string {
   return env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? "https://live.dodopayments.com" : "https://test.dodopayments.com";
 }
 
-export async function createCheckoutUrl(env: Env, input: { userId: string; email: string; name: string; plan: PaidPlan }): Promise<string> {
-  const productId = { starter: env.DODO_PRODUCT_STARTER, growth: env.DODO_PRODUCT_GROWTH, scale: env.DODO_PRODUCT_SCALE }[input.plan];
+export function dodoProductId(env: Env, product: Product, plan: PaidPlan | CcPaidPlan): string | undefined {
+  const ids: Record<string, string | undefined> = product === "payments"
+    ? { starter: env.DODO_PRODUCT_STARTER, growth: env.DODO_PRODUCT_GROWTH, scale: env.DODO_PRODUCT_SCALE }
+    : { solo: env.DODO_PRODUCT_CC_SOLO, pro: env.DODO_PRODUCT_CC_PRO, firm: env.DODO_PRODUCT_CC_FIRM };
+  return ids[plan];
+}
+
+export async function createCheckoutUrl(
+  env: Env,
+  input: { userId: string; orgId: string; email: string; name: string; product: Product; plan: PaidPlan | CcPaidPlan }
+): Promise<string> {
+  const productId = dodoProductId(env, input.product, input.plan);
   if (!env.DODO_PAYMENTS_API_KEY || !productId || !env.WEBSITE_URL) {
     throw new Error("Billing is not configured");
   }
@@ -17,11 +27,11 @@ export async function createCheckoutUrl(env: Env, input: { userId: string; email
     body: JSON.stringify({
       product_cart: [{ product_id: productId, quantity: 1 }],
       customer: { email: input.email, name: input.name || input.email },
-      return_url: `${env.WEBSITE_URL}/app?billing=return`,
+      return_url: `${env.WEBSITE_URL}${input.product === "closechase" ? "/app/closechase" : "/app"}?billing=return`,
       cancel_url: `${env.WEBSITE_URL}/pricing`,
       // The site promises a 14-day trial on paid plans; set it here so it holds whatever the product says.
       subscription_data: { trial_period_days: 14 },
-      metadata: { website_user_id: input.userId, plan: input.plan },
+      metadata: { website_user_id: input.userId, org_id: input.orgId, product: input.product, plan: input.plan },
     }),
   });
   if (!res.ok) throw new Error(`Dodo checkout failed: ${res.status}`);

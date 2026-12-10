@@ -1,6 +1,9 @@
 // Website API client. Calls only /api/* routes served by this website (functions/). Never calls the Shopify app.
 export type WebUser = { id: string; email: string; name: string; role: "user" | "admin"; plan: "free" | "starter" | "growth" | "scale"; plan_status: string };
 
+export type Entitlements = { payments: WebUser['plan']; closechase: 'free' | 'solo' | 'pro' | 'firm' };
+export type Me = { user: WebUser; entitlements: Entitlements; features: { closechase: boolean } };
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {

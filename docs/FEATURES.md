@@ -11,9 +11,15 @@ call or depend on the Fincile Shopify app at runtime.
 | Audit history, results, exceptions CSV export | Built | `functions/api/runs/[id].ts`, `src/pages/web/WebDashboard.tsx`, `WebRun.tsx` |
 | Plans and limits (Free, Starter, Growth, Scale) | Built | `functions/lib/plans.ts` |
 | Subscription billing (Dodo Payments) | Built; needs Dodo secrets set | `functions/lib/dodo.ts`, `functions/api/billing/*` |
+| Organizations and per-product subscriptions (Payments, CloseChase) | Built, tested locally; not deployed | `functions/lib/org.ts`, `functions/lib/plans.ts` |
+| 7-day grace period after a failed renewal | Built, tested locally | `functions/api/billing/webhook.ts` |
+| CloseChase: clients, checklists, custom document types (Pro+), collection cycles, statuses, completion, dashboard, audit trail | Built, tested locally; behind `CLOSECHASE_ENABLED` | `functions/api/closechase/*`, `src/pages/web/CloseChase.tsx` |
 | Admin users list | Built | `functions/api/admin/users.ts`, `src/pages/web/WebAdmin.tsx` |
 | Request-an-audit service form | Built | `functions/api/send-audit-request.ts`, `src/components/Contact.tsx` |
 | Privacy policy and terms | Built | `src/pages/Privacy.tsx`, `src/pages/Terms.tsx` |
+
+CloseChase not built yet: client upload links, file storage, emails and reminders, CSV/PDF reports, team members,
+public `/closechase` page. See `docs/PLATFORM_PLAN.md` stages 3 to 7.
 
 Not built yet: PDF report, live Stripe/PayPal sync, monitoring and alerts, payout monitor, public API and keys,
 white-label, dismissing exceptions, password reset, email verification, self-serve plan change or cancel.
