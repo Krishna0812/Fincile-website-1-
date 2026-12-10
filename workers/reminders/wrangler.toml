@@ -1,0 +1,18 @@
+# CloseChase reminder sender. Secrets (wrangler secret put -c workers/reminders/wrangler.toml):
+# RESEND_API_KEY, UPLOAD_LINK_SECRET (same value as the Pages project). Vars below.
+name = "fincile-closechase-reminders"
+main = "index.ts"
+compatibility_date = "2025-09-01"
+
+[triggers]
+crons = ["17 * * * *"] # hourly
+
+[vars]
+CLOSECHASE_ENABLED = "false"
+WEBSITE_URL = "https://www.getfincile.com"
+RESEND_FROM_EMAIL = "Fincile CloseChase <closechase@getfincile.com>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fincile-website"
+database_id = "1476b70e-5c95-42fa-b7e3-d9a0d322a3b7"

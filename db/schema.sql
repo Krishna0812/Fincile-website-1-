@@ -62,6 +62,8 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   plan TEXT NOT NULL,
   status TEXT NOT NULL,
   dodo_subscription_id TEXT,
+  dodo_customer_id TEXT,
+  cancel_at_period_end INTEGER NOT NULL DEFAULT 0,
   grace_until TEXT,
   updated_at TEXT NOT NULL,
   PRIMARY KEY (org_id, product)
@@ -139,3 +141,107 @@ CREATE TABLE IF NOT EXISTS cc_events (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS cc_events_org ON cc_events (org_id, created_at);
+
+-- Client upload links. The token is never stored: it is id + HMAC(UPLOAD_LINK_SECRET, id), checked on every use.
+CREATE TABLE IF NOT EXISTS cc_upload_links (
+  id TEXT PRIMARY KEY,
+  org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  cycle_id TEXT NOT NULL REFERENCES cc_cycles(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL,
+  revoked_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cc_upload_links_cycle ON cc_upload_links (org_id, cycle_id);
+
+-- Uploaded files live in the private R2 bucket (binding DOCS). Every file starts quarantined: it is not scanned.
+CREATE TABLE IF NOT EXISTS cc_files (
+  id TEXT PRIMARY KEY,
+  org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  cycle_id TEXT NOT NULL REFERENCES cc_cycles(id) ON DELETE CASCADE,
+  request_id TEXT NOT NULL REFERENCES cc_requests(id) ON DELETE CASCADE,
+  r2_key TEXT NOT NULL,
+  filename TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  sha256 TEXT NOT NULL,
+  version INTEGER NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('client', 'staff')),
+  uploaded_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cc_files_request ON cc_files (org_id, request_id);
+
+-- Fixed-window rate limit counters (upload links, login).
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT NOT NULL,
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (key, window_start)
+);
+
+-- Reminder schedule per client. No row means the default schedule.
+CREATE TABLE IF NOT EXISTS cc_reminder_settings (
+  client_id TEXT PRIMARY KEY REFERENCES cc_clients(id) ON DELETE CASCADE,
+  org_id TEXT NOT NULL,
+  days TEXT NOT NULL,
+  paused INTEGER NOT NULL DEFAULT 0
+);
+
+-- One row per email. The unique key is claimed before sending, so a reminder is never sent twice.
+CREATE TABLE IF NOT EXISTS cc_email_log (
+  id TEXT PRIMARY KEY,
+  org_id TEXT NOT NULL,
+  cycle_id TEXT NOT NULL REFERENCES cc_cycles(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  day INTEGER NOT NULL,
+  to_email TEXT NOT NULL,
+  provider_id TEXT,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  UNIQUE (cycle_id, kind, day)
+);
+CREATE INDEX IF NOT EXISTS cc_email_log_provider ON cc_email_log (provider_id);
+
+-- Addresses that bounced, complained or opted out. No CloseChase email goes to them.
+CREATE TABLE IF NOT EXISTS cc_email_suppressions (
+  org_id TEXT NOT NULL,
+  email TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (org_id, email)
+);
+
+-- Payment and refund history from Dodo webhooks.
+CREATE TABLE IF NOT EXISTS billing_payments (
+  id TEXT PRIMARY KEY,
+  org_id TEXT,
+  product TEXT,
+  kind TEXT NOT NULL CHECK (kind IN ('payment', 'refund')),
+  status TEXT NOT NULL,
+  amount_cents INTEGER,
+  currency TEXT,
+  dodo_subscription_id TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS billing_payments_org ON billing_payments (org_id, created_at);
+
+-- Team invites (CloseChase Firm). Token is id + HMAC, same as upload links.
+CREATE TABLE IF NOT EXISTS team_invites (
+  id TEXT PRIMARY KEY,
+  org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  email TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('admin', 'member')),
+  invited_by TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  accepted_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS team_invites_org ON team_invites (org_id);
+
+-- Password reset requests. Token is id + HMAC; one use, one hour.
+CREATE TABLE IF NOT EXISTS password_resets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TEXT NOT NULL
+);

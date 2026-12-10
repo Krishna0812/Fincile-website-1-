@@ -1,0 +1,51 @@
+import type { Env } from "../../lib/env";
+import { getSessionUser } from "../../lib/auth";
+import { fail, json, readJson } from "../../lib/http";
+import { dodo, dodoProductId } from "../../lib/dodo";
+import { canManage, getMembership } from "../../lib/org";
+import { isPaidPlanFor, type CcPaidPlan, type PaidPlan, type Product } from "../../lib/plans";
+
+// Self-serve billing. The webhook, not this endpoint, changes plans in the database once Dodo confirms.
+// Body: { product, action: "portal" | "cancel" | "resume" | "change", plan? }
+export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  const user = await getSessionUser(request, env);
+  if (!user) return fail(401, "Sign in required");
+  const { orgId, role } = await getMembership(env, user);
+  if (!canManage(role)) return fail(403, "Only the account owner or an admin can manage billing");
+  const body = await readJson(request);
+  const product: Product = body?.product === "closechase" ? "closechase" : "payments";
+  const action = String(body?.action || "");
+  const sub = await env.DB.prepare("SELECT dodo_subscription_id, dodo_customer_id, status, plan FROM subscriptions WHERE org_id = ? AND product = ?")
+    .bind(orgId, product).first<{ dodo_subscription_id: string | null; dodo_customer_id: string | null; status: string; plan: string }>();
+  if (!sub?.dodo_subscription_id) return fail(404, "No subscription found for this product");
+
+  try {
+    if (action === "portal") {
+      if (!sub.dodo_customer_id) return fail(404, "No billing account found yet");
+      const back = encodeURIComponent(`${env.WEBSITE_URL}/app/billing`);
+      const r = await dodo<{ link?: string }>(env, "POST", `/customers/${encodeURIComponent(sub.dodo_customer_id)}/customer-portal/session?return_url=${back}`);
+      if (!r.link) return fail(502, "Billing portal is unavailable right now");
+      return json({ url: r.link });
+    }
+    if (action === "cancel" || action === "resume") {
+      // Cancel at the end of the paid period, never immediately, so the customer keeps what they paid for.
+      await dodo(env, "PATCH", `/subscriptions/${encodeURIComponent(sub.dodo_subscription_id)}`, { cancel_at_next_billing_date: action === "cancel" });
+      await env.DB.prepare("UPDATE subscriptions SET cancel_at_period_end = ?, updated_at = ? WHERE org_id = ? AND product = ?")
+        .bind(action === "cancel" ? 1 : 0, new Date().toISOString(), orgId, product).run();
+      return json({ ok: true });
+    }
+    if (action === "change") {
+      if (!isPaidPlanFor(product, body?.plan) || body?.plan === sub.plan) return fail(400, "Choose a different plan");
+      const productId = dodoProductId(env, product, body!.plan as PaidPlan | CcPaidPlan);
+      if (!productId) return fail(503, "Billing is not configured");
+      await dodo(env, "POST", `/subscriptions/${encodeURIComponent(sub.dodo_subscription_id)}/change-plan`, {
+        product_id: productId, quantity: 1, proration_billing_mode: "prorated_immediately",
+      });
+      return json({ ok: true, pending: true });
+    }
+    return fail(400, "Unknown action");
+  } catch (error) {
+    console.error("billing manage failed", error);
+    return fail(error instanceof Error && error.message.startsWith("Billing is not configured") ? 503 : 502, "Billing is unavailable right now. Try again or email support@getfincile.com.");
+  }
+};

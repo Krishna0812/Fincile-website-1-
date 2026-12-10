@@ -3,7 +3,7 @@ import { getSessionUser } from "../../lib/auth";
 import { fail, json, readJson } from "../../lib/http";
 import { createCheckoutUrl } from "../../lib/dodo";
 import { isCcPaidPlan, isPaidPlan, type CcPaidPlan, type PaidPlan } from "../../lib/plans";
-import { closechaseEnabled, getEntitlements, getOrgId } from "../../lib/org";
+import { canManage, closechaseEnabled, getEntitlements, getMembership } from "../../lib/org";
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const user = await getSessionUser(request, env);
@@ -16,7 +16,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (product === "payments" && !isPaidPlan(plan)) return fail(400, "Choose a plan: starter, growth or scale");
   if (product === "closechase" && !isCcPaidPlan(plan)) return fail(400, "Choose a plan: solo, pro or firm");
 
-  const orgId = await getOrgId(env, user);
+  const { orgId, role } = await getMembership(env, user);
+  if (!canManage(role)) return fail(403, "Only the account owner or an admin can manage billing");
   const current = (await getEntitlements(env, orgId, user))[product];
   // A second checkout would start a second subscription and bill twice; plan changes go through support for now.
   // shortcut: manual plan changes, upgrade to Dodo's change-plan API once it is verified on a live account.

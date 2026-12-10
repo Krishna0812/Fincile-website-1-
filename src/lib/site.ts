@@ -11,6 +11,10 @@ export const PLANS = [
 ] as const;
 export type PlanId = (typeof PLANS)[number]['id'];
 
+// Public marketing switch for CloseChase. Keep false until the product is deployed and verified in production
+// (CLOSECHASE_ENABLED=true on the server). While false, /closechase and its pricing are not routed, prerendered or listed.
+export const CLOSECHASE_LAUNCHED = false;
+
 // CloseChase plans (in-app only while the product is behind its feature flag). Limits: functions/lib/plans.ts CC_LIMITS.
 export const CC_PLANS = [
   { id: 'free', name: 'Free', monthly: 0, clients: 1, pitch: 'Basic document tracking for one client.' },

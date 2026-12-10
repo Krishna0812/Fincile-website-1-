@@ -13,6 +13,26 @@ export function dodoProductId(env: Env, product: Product, plan: PaidPlan | CcPai
   return ids[plan];
 }
 
+/** Reverse of dodoProductId: which product and plan a Dodo product id sells. */
+export function planForProductId(env: Env, productId: string | undefined): { product: Product; plan: string } | null {
+  if (!productId) return null;
+  const all: [Product, string][] = [["payments", "starter"], ["payments", "growth"], ["payments", "scale"], ["closechase", "solo"], ["closechase", "pro"], ["closechase", "firm"]];
+  const hit = all.find(([product, plan]) => dodoProductId(env, product, plan as PaidPlan | CcPaidPlan) === productId);
+  return hit ? { product: hit[0], plan: hit[1] } : null;
+}
+
+/** Authenticated Dodo API call. Throws with the status on failure. */
+export async function dodo<T>(env: Env, method: string, path: string, body?: unknown): Promise<T> {
+  if (!env.DODO_PAYMENTS_API_KEY) throw new Error("Billing is not configured");
+  const res = await fetch(`${dodoBaseUrl(env)}${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}`, "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`Dodo ${method} ${path.split("/")[1]} failed: ${res.status}`);
+  return (await res.json().catch(() => ({}))) as T;
+}
+
 export async function createCheckoutUrl(
   env: Env,
   input: { userId: string; orgId: string; email: string; name: string; product: Product; plan: PaidPlan | CcPaidPlan }

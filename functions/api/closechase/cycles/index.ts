@@ -1,6 +1,7 @@
 import type { Env } from "../../../lib/env";
 import { DATE, PERIOD, docTypeNames, eventStmt, str, type CcData } from "../../../lib/closechase";
 import { fail, json, readJson } from "../../../lib/http";
+import { CC_LIMITS, monthStartIso } from "../../../lib/plans";
 
 type Fn = PagesFunction<Env, string, CcData>;
 
@@ -17,6 +18,16 @@ export const onRequestPost: Fn = async ({ request, env, data }) => {
     .bind(str(body.clientId, 64), data.orgId).first<{ id: string; name: string; archived_at: string | null }>();
   if (!client) return fail(404, "Client not found");
   if (client.archived_at) return fail(409, "Restore this client before starting a cycle");
+
+  // Duplicate first: a clearer answer than the plan limit when the period already exists.
+  const dup = await env.DB.prepare("SELECT 1 FROM cc_cycles WHERE client_id = ? AND period = ? AND org_id = ?").bind(client.id, period, data.orgId).first();
+  if (dup) return fail(409, `A cycle for ${period} already exists for this client`);
+
+  const perMonth = CC_LIMITS[data.plan].cyclesPerMonth;
+  if (Number.isFinite(perMonth)) {
+    const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM cc_cycles WHERE org_id = ? AND created_at >= ?").bind(data.orgId, monthStartIso()).first<{ n: number }>();
+    if ((used?.n ?? 0) >= perMonth) return fail(402, `Your ${data.plan} plan includes ${perMonth} collection a month. Upgrade to start more.`);
+  }
 
   const reqs = await env.DB.prepare("SELECT doc_type_id FROM cc_client_requirements WHERE client_id = ? AND org_id = ?").bind(client.id, data.orgId).all<{ doc_type_id: string }>();
   const docs = await docTypeNames(env, data.orgId, reqs.results.map((r) => r.doc_type_id));
