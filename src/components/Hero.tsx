@@ -64,7 +64,7 @@ function Report() {
         </table>
         <div className="flex justify-between gap-3 border-t border-border bg-secondary px-5 py-3.5 text-[0.82rem] text-muted-foreground">
           <span className="flex items-center gap-2"><Rows3 size={15} aria-hidden="true" />15 more findings</span>
-          <span className="flex items-center gap-2"><Download size={15} aria-hidden="true" />CSV and PDF export</span>
+          <span className="flex items-center gap-2"><Download size={15} aria-hidden="true" />CSV export</span>
         </div>
       </div>
       <figcaption className="mt-3 text-[0.8rem] text-muted-foreground">Example audit using test data.</figcaption>
@@ -82,10 +82,10 @@ export default function Hero() {
           <div>
             <p className="mb-5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent-foreground">Shopify payout reconciliation</p>
             <h1 className="text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-5xl lg:text-[4rem]">
-              Find the Shopify payouts that <span className="text-primary">never arrived.</span>
+              Check Shopify orders against <span className="text-primary">all your gateways at once.</span>
             </h1>
             <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
-              Fincile matches every Shopify order against Stripe, PayPal and 11+ gateways, then shows exactly what is missing.
+              Upload your Shopify orders and the payout files from Shopify Payments, PayPal, Stripe, Klarna and 7 more. Fincile shows every order that doesn't match. No app to install, so bookkeepers can check any client's store.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/signup" className="btn btn-primary">Start free audit <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>

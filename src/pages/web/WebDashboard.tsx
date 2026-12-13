@@ -10,8 +10,15 @@ type RunRow = { id: string; created_at: string; gateway: string; total_transacti
 type Paid = 'starter' | 'growth' | 'scale';
 const isPaid = (p: string | null): p is Paid => p === 'starter' || p === 'growth' || p === 'scale';
 
-function FilePick({ id, label, help }: { id: string; label: string; help: string }) {
+// Must match MAX_PAYOUT_FILES in functions/lib/payout-files.ts.
+const MAX_PAYMENT_FILES = 5;
+
+function FilePick({ id, label, help, multiple = false }: { id: string; label: string; help: string; multiple?: boolean }) {
   const [name, setName] = useState('');
+  const pick = (files: FileList | null) => {
+    const list = Array.from(files ?? []);
+    setName(list.length > 1 ? `${list.length} files: ${list.map((f) => f.name).join(', ')}` : list[0]?.name ?? '');
+  };
   return (
     <div className="grid gap-2">
       <span className="text-sm font-medium" id={`${id}-l`}>{label}</span>
@@ -20,8 +27,8 @@ function FilePick({ id, label, help }: { id: string; label: string; help: string
         className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-input px-4 py-4 text-sm transition-colors duration-200 hover:border-primary focus-within:border-primary focus-within:ring-[3px] focus-within:ring-ring/20"
       >
         <FileUp size={20} className="shrink-0 text-primary" aria-hidden="true" />
-        <span className={name ? 'truncate' : 'text-muted-foreground'}>{name || 'Choose a CSV file'}</span>
-        <input id={id} name={id} type="file" accept=".csv,text/csv" required className="sr-only" aria-labelledby={`${id}-l`} aria-describedby={`${id}-h`} onChange={(e) => setName(e.target.files?.[0]?.name ?? '')} />
+        <span className={name ? 'truncate' : 'text-muted-foreground'}>{name || (multiple ? 'Choose one or more CSV files' : 'Choose a CSV file')}</span>
+        <input id={id} name={id} type="file" accept=".csv,text/csv" multiple={multiple} required className="sr-only" aria-labelledby={`${id}-l`} aria-describedby={`${id}-h`} onChange={(e) => pick(e.target.files)} />
       </label>
       <p id={`${id}-h`} className="text-sm text-muted-foreground">{help}</p>
     </div>
@@ -70,14 +77,19 @@ export function WebDashboard() {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const orders = form.get('orders') as File | null;
-    const payments = form.get('payments') as File | null;
-    if (!orders?.size || !payments?.size) return setError('Choose both CSV files.');
+    const payments = (form.getAll('payments') as File[]).filter((f) => f.size > 0);
+    if (!orders?.size || payments.length === 0) return setError('Choose your orders CSV and at least one payment CSV.');
+    if (payments.length > MAX_PAYMENT_FILES) return setError(`Choose up to ${MAX_PAYMENT_FILES} payment files.`);
     setBusy(true);
     setError('');
     try {
       const result = await api<{ id: string }>('/api/runs', {
         method: 'POST',
-        body: JSON.stringify({ shopifyCsv: await orders.text(), gatewayCsv: await payments.text(), merchantName: form.get('merchantName') || '' }),
+        body: JSON.stringify({
+          shopifyCsv: await orders.text(),
+          gatewayCsvs: await Promise.all(payments.map(async (f) => ({ csv: await f.text(), name: f.name }))),
+          merchantName: form.get('merchantName') || '',
+        }),
       });
       navigate(`/app/runs/${result.id}`);
     } catch (err) {
@@ -131,7 +143,7 @@ export function WebDashboard() {
             <input id="merchantName" name="merchantName" className="field-input" maxLength={120} />
           </div>
           <FilePick id="orders" label="Shopify orders CSV" help="Shopify admin: Orders, Export, all orders for the period." />
-          <FilePick id="payments" label="Payment processor CSV" help="Stripe, PayPal or another gateway's payout export for the same period." />
+          <FilePick id="payments" label="Payment CSVs" multiple help="One export per gateway for the same period, up to 5: Shopify Payments, PayPal, Stripe, Klarna and more. Select them together." />
           {error && <ErrorNote>{error}</ErrorNote>}
           <button type="submit" className="btn btn-primary" disabled={busy || !user} aria-busy={busy}>
             {busy ? <><Loader2 size={18} className="animate-spin" aria-hidden="true" />Reconciling</> : <>Run audit <ArrowRight size={18} className="arrow" aria-hidden="true" /></>}

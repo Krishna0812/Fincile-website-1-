@@ -25,7 +25,7 @@ export default function Index() {
     description: 'Find Shopify orders marked paid with no matching payment. Fincile checks Stripe, PayPal and payout CSVs for missing payments, duplicate charges and refund gaps.',
     path: '/',
     ogTitle: 'Fincile – Find Your Shopify Payout Mismatches',
-    ogDescription: 'Shopify payouts never match your bank? Fincile reconciles Shopify, Stripe, PayPal and 11+ gateways and shows every missing payment and duplicate charge.',
+    ogDescription: 'Shopify payouts never match your bank? Fincile checks Shopify orders against Shopify Payments, PayPal, Stripe and 8 more gateways at once, and shows every missing payment and duplicate charge.',
   });
 
   useEffect(() => {

@@ -82,10 +82,18 @@ describe('prices, trial and example claims', () => {
     expect(footer).not.toContain('free trial on all plans');
   });
 
-  it('headline finds, not fixes; no "recover lost revenue"', () => {
+  it('headline checks, not fixes; no "recover lost revenue"', () => {
     const hero = text(show(<Hero />));
-    expect(hero).toContain('Find the Shopify payouts that never arrived.');
+    expect(hero).toContain('Check Shopify orders against all your gateways at once.');
+    expect(hero).toContain('No app to install');
     expect(hero).not.toMatch(/automatically fix|recover lost revenue/i);
+  });
+
+  it('no claims the web app cannot back up: no PDF export, no "connect", no "11+"', () => {
+    for (const el of [<Hero />, <HowItWorks />]) {
+      const t = text(show(el));
+      expect(t).not.toMatch(/PDF export|Upload or connect|11\+/);
+    }
   });
 
   it('Get Started: first audit free, up to 100 orders', () => {

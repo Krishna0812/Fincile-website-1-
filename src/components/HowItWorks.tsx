@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ListChecks, Play, Upload } from 'lucide-react';
 
 const steps = [
-  { icon: Upload, title: 'Upload or connect', chip: '2 minutes', body: 'Sign up and upload your Shopify orders export plus a payout CSV from Stripe, PayPal or 11+ other gateways.' },
+  { icon: Upload, title: 'Upload your files', chip: '2 minutes', body: 'Sign up and upload your Shopify orders export plus the payout CSVs from each gateway you use: Shopify Payments, PayPal, Stripe and 8 more.' },
   { icon: Play, title: 'Run an audit', body: 'Fincile checks every order against every payout using cent-safe integer math.' },
   { icon: ListChecks, title: 'Review findings', body: 'Every exception shows the order ID, amount and variance. Export CSV or a PDF report.' },
 ];
