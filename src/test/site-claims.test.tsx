@@ -17,6 +17,7 @@ import EarlyAccess from '@/components/EarlyAccess';
 import HowItWorks from '@/components/HowItWorks';
 import Security from '@/components/Security';
 import BusinessOutcomes from '@/components/BusinessOutcomes';
+import { homeStructuredData } from '@/lib/home-seo';
 
 beforeAll(() => {
   // jsdom has no IntersectionObserver / matchMedia; the animation hooks need them.
@@ -128,7 +129,9 @@ describe('prices, trial and example claims', () => {
     for (const s of [html, llms]) {
       expect(s).not.toMatch(/Fix Your Shopify Payout Mismatches Automatically|14-day free trial, no credit card required|14-day free trial\."/);
     }
-    expect(html).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(html).toContain('Paid plans from $28/month.');
+    // The offer lives in the homepage's own structured data, not the shared shell.
+    const offer = JSON.stringify(homeStructuredData());
+    expect(offer).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
+    expect(offer).toContain('Paid plans from $28/month.');
   });
 });

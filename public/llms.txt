@@ -1,8 +1,8 @@
 # Fincile
 
-> Fincile reconciles Shopify orders against payout exports from Stripe, PayPal, Shopify Payments and 9 other gateways — catching missing payments, duplicate charges, refund mismatches, and settlement gaps in minutes.
+> Fincile checks Shopify orders against payout exports from Shopify Payments, PayPal, Stripe and 8 other gateways in one audit, and lists missing payments, duplicate charges, refund mismatches and settlement gaps.
 
-Fincile is a web-based SaaS tool for Shopify merchants, with its own accounts and billing. Merchants upload a Shopify orders export and a gateway payout export, and Fincile matches every transaction line by line to surface discrepancies that are otherwise invisible in manual reconciliation.
+Fincile is a web-based SaaS tool for Shopify merchants, with its own accounts and billing. Merchants or their bookkeepers upload a Shopify orders export and up to 5 gateway payout exports (one per gateway) in a single audit, and Fincile matches every transaction line by line to surface discrepancies that are otherwise invisible in manual reconciliation.
 
 ## What Fincile detects
 - Missing payments — orders marked paid in Shopify with no matching charge in the payment processor
@@ -18,6 +18,7 @@ Each gateway is read from its payout CSV export; the format is detected automati
 ## Pages
 - Homepage: https://www.getfincile.com/
 - Pricing: https://www.getfincile.com/pricing
+- About: https://www.getfincile.com/about
 - Sign up: https://www.getfincile.com/signup
 - Privacy policy: https://www.getfincile.com/privacy
 - Terms of service: https://www.getfincile.com/terms
@@ -34,6 +35,9 @@ Each gateway is read from its payout CSV export; the format is detected automati
 - How to reconcile Shopify payouts: https://www.getfincile.com/blog/reconcile-shopify-payouts
 - Shopify order paid but no payment in Stripe: https://www.getfincile.com/blog/shopify-order-paid-no-payment-stripe
 - Shopify reconciliation checklist: https://www.getfincile.com/blog/shopify-reconciliation-checklist
+- Shopify reconciliation software, how to choose: https://www.getfincile.com/blog/shopify-reconciliation-software
+- Reconciling Shopify with more than one payment gateway: https://www.getfincile.com/blog/shopify-multiple-payment-gateways-reconciliation
+- Shopify reconciliation for bookkeepers: https://www.getfincile.com/blog/shopify-reconciliation-for-bookkeepers
 
 ## What Fincile is for, and what it is not
 Fincile is an audit tool. It checks whether the payments behind your Shopify orders exist and add up, and reports exceptions for review. It does not change your books or release held payouts. It does not sync to accounting software; merchants who need payouts posted to QuickBooks or Xero use an accounting sync tool alongside it.

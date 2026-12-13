@@ -72,6 +72,7 @@ export function useSeoMeta(options: SeoMetaOptions) {
     setMetaByProperty("og:description", options.ogDescription ?? options.description);
     setMetaByProperty("og:url", url);
     if (options.ogType) setMetaByProperty("og:type", options.ogType);
+    setMetaByName("twitter:url", url);
     setMetaByName("twitter:title", options.ogTitle ?? options.title);
     setMetaByName("twitter:description", options.ogDescription ?? options.description);
     setStructuredData(options.structuredData);

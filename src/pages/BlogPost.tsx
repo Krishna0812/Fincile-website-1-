@@ -14,8 +14,14 @@ function articleSchema(post: MarkdownPost, path: string) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { '@type': 'Organization', name: 'Fincile', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'Fincile' },
+    dateModified: post.updated ?? post.date,
+    image: `${SITE_URL}/og-image.png`,
+    author: { '@type': 'Person', name: 'Krishna Mandala', url: `${SITE_URL}/about` },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Fincile',
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` },
+    },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
   };
 }

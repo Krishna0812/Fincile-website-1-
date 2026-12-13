@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSeoMeta } from '@/lib/seo';
+import { HOME_DESCRIPTION, HOME_TITLE, homeStructuredData } from '@/lib/home-seo';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import WhyMatters from '@/components/WhyMatters';
@@ -21,11 +22,12 @@ export default function Index() {
   useReveal();
 
   useSeoMeta({
-    title: 'Fincile – Shopify Payout Reconciliation Tool',
-    description: 'Find Shopify orders marked paid with no matching payment. Fincile checks Stripe, PayPal and payout CSVs for missing payments, duplicate charges and refund gaps.',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     path: '/',
     ogTitle: 'Fincile – Find Your Shopify Payout Mismatches',
     ogDescription: 'Shopify payouts never match your bank? Fincile checks Shopify orders against Shopify Payments, PayPal, Stripe and 8 more gateways at once, and shows every missing payment and duplicate charge.',
+    structuredData: homeStructuredData(),
   });
 
   useEffect(() => {

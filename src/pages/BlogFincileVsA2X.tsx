@@ -81,7 +81,7 @@ export default function BlogFincileVsA2X() {
             <h2 className="text-xl font-bold text-navy mt-10 mb-4">What Fincile is built for</h2>
 
             <p className="text-base leading-relaxed text-text-secondary mb-6">
-              Fincile's focus is narrower and different: catching discrepancies in the payout itself — missing payments, duplicate charges, refund mismatches, settlement gaps, and processor fee errors — across Shopify Payments and 11+ other gateways, as they happen. It's less about formatting your books for your accountant and more about verifying that the money that should have arrived actually did.
+              Fincile's focus is narrower and different: catching discrepancies in the payout itself — missing payments, duplicate charges, refund mismatches, settlement gaps, and processor fee errors — across Shopify Payments and 10 other gateways, in one audit. It's less about formatting your books for your accountant and more about verifying that the money that should have arrived actually did.
             </p>
 
             <h2 className="text-xl font-bold text-navy mt-10 mb-4">The practical difference</h2>

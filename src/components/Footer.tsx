@@ -5,7 +5,7 @@ import { PRICING_LINE, TRIAL_LINE } from '@/lib/site';
 
 const cols = [
   { h: 'Product', links: [['How it works', '/#how-it-works'], ['What we detect', '/#what-we-detect'], ['Pricing', '/pricing'], ['Security', '/#security'], ['Log in', '/login']] },
-  { h: 'Resources', links: [['About', '/about'], ['Blog', '/blog'], ['Shopify reconciliation software', '/blog/shopify-reconciliation-software'], ['Payout reconciliation guide', '/blog/reconcile-shopify-payouts']] },
+  { h: 'Resources', links: [['About', '/about'], ['Blog', '/blog'], ['Shopify reconciliation software', '/blog/shopify-reconciliation-software'], ['Payout reconciliation guide', '/blog/reconcile-shopify-payouts'], ['Multiple payment gateways', '/blog/shopify-multiple-payment-gateways-reconciliation'], ['For bookkeepers', '/blog/shopify-reconciliation-for-bookkeepers']] },
   { h: 'Contact', links: [['support@getfincile.com', 'mailto:support@getfincile.com'], ['Request an audit', '/#contact']] },
   { h: 'Legal', links: [['Privacy policy', '/privacy'], ['Terms of service', '/terms']] },
 ];

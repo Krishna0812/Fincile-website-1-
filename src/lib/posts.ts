@@ -1,7 +1,8 @@
 // Markdown blog posts live in /content/blog, one file per post. They are
 // bundled at build time (Vite raw imports), so nothing is read from disk at
 // runtime. Frontmatter: title, description, date (YYYY-MM-DD), slug, and an
-// optional seoTitle for the HTML <title>.
+// optional seoTitle for the HTML <title> and an optional updated date
+// (YYYY-MM-DD) for dateModified.
 const files = import.meta.glob('../../content/blog/*.md', {
   query: '?raw',
   import: 'default',
@@ -14,6 +15,7 @@ export interface MarkdownPost {
   seoTitle: string;
   description: string;
   date: string;
+  updated?: string;
   body: string;
 }
 
@@ -32,6 +34,7 @@ function parse(raw: string): MarkdownPost | null {
     seoTitle: meta.seoTitle || meta.title,
     description: meta.description,
     date: meta.date,
+    ...(meta.updated ? { updated: meta.updated } : {}),
     body: match[2].trim(),
   };
 }

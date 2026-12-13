@@ -3,6 +3,7 @@ title: Shopify Reconciliation Software: How to Choose
 seoTitle: Shopify Reconciliation Software: How to Choose (2026)
 slug: shopify-reconciliation-software
 date: 2026-12-03
+updated: 2026-12-13
 description: Shopify reconciliation software falls into two groups: tools that post sales to your books and tools that check every payment exists. Learn which one you need.
 ---
 
@@ -27,9 +28,9 @@ These are not rivals in every case. A store can use one of each. See the full co
 
 ## How Fincile fits
 
-Fincile is a web app that checks the payments behind your Shopify orders. It compares orders marked paid against Stripe, PayPal or a payout CSV and lists missing payments, duplicate charges, chargebacks and failed refunds. It has live sync for Stripe and PayPal, and handles Shopify Payments and 11+ other gateways by payout CSV upload.
+Fincile is a web app that checks the payments behind your Shopify orders. You upload your Shopify orders export and the payout CSVs from each gateway you use, such as Shopify Payments, PayPal, Stripe and Klarna, up to 5 files in one audit. It lists missing payments, duplicate charges, chargebacks and failed refunds. Nothing connects to your store, so it holds no store or gateway passwords.
 
-It does not post entries to QuickBooks or Xero and does not change your books. Use it before you post, so the entries you record are based on payments that exist. You can start with a free audit of up to 100 orders by uploading a payout CSV, then export a CSV or PDF report for your accountant.
+It does not post entries to QuickBooks or Xero and does not change your books. Use it before you post, so the entries you record are based on payments that exist. You can start with a free audit of up to 100 orders and export a CSV report for your accountant.
 
 ## Which should you choose?
 
