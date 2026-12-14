@@ -59,7 +59,9 @@ export function WebDashboard() {
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         const next = `/app${window.location.search}`;
-        return navigate(`/login?next=${encodeURIComponent(next)}`, { replace: true });
+        // Coming from a "Choose plan" button: new visitors need an account first, so open Sign up (it links to Log in).
+        const page = wanted ? 'signup' : 'login';
+        return navigate(`/${page}?next=${encodeURIComponent(next)}`, { replace: true });
       }
       return setLoadError('We could not load your account. Check your connection and try again.');
     }
@@ -69,7 +71,7 @@ export function WebDashboard() {
       setLoadError('We could not load your past audits. Try again.');
       setRuns([]);
     }
-  }, [navigate]);
+  }, [navigate, wanted]);
 
   useEffect(() => {
     load();
