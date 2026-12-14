@@ -39,7 +39,10 @@ def mails():
     try: return [json.loads(l) for l in open("/tmp/smoke/mail.jsonl")]
     except FileNotFoundError: return []
 def signup(email, pw="password-123"):
-    c=Client(); s,_=call(c,"POST","/api/auth/signup",{"email":email,"password":pw,"name":email.split("@")[0]}); return c
+    # Sign-up gives no session; the emailed link confirms the address and signs in.
+    c=Client(); call(c,"POST","/api/auth/signup",{"email":email,"password":pw,"name":email.split("@")[0]})
+    tok=re.search(r"/verify\?token=(\S+)", [x for x in mails() if x["to"]==[email]][-1]["text"]).group(1)
+    call(c,"POST","/api/auth/verify",{"token":tok}); return c
 # Start clean: empty fake mailbox and rate-limit counters left by earlier runs (local database only).
 open("/tmp/smoke/mail.jsonl","w").close()
 subprocess.run(["npx","wrangler","d1","execute","DB","--local","--persist-to",".wrangler/state","--command","DELETE FROM rate_limits"],capture_output=True)

@@ -247,3 +247,29 @@ CREATE TABLE IF NOT EXISTS password_resets (
   used_at TEXT,
   created_at TEXT NOT NULL
 );
+
+-- Sign-ups waiting for their email link. A user with a row here can't sign in. Accounts made before
+-- this table existed have no row, so they stay confirmed.
+CREATE TABLE IF NOT EXISTS unconfirmed_users (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL
+);
+
+-- One-time "confirm your email" links. password_hash is the one chosen with this link.
+CREATE TABLE IF NOT EXISTS email_checks (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  password_hash TEXT NOT NULL,
+  next_path TEXT NOT NULL DEFAULT '/app',
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_email_checks_user ON email_checks(user_id);
+
+-- Google accounts linked to users (sub is Google's stable account id).
+CREATE TABLE IF NOT EXISTS google_logins (
+  sub TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL
+);

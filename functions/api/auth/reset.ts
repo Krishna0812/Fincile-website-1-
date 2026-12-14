@@ -18,6 +18,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ? WHERE id = ?").bind(await hashPassword(password), claim.user_id),
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(claim.user_id),
+    // The reset link reached their inbox, so the email is confirmed too.
+    env.DB.prepare("DELETE FROM unconfirmed_users WHERE user_id = ?").bind(claim.user_id),
+    env.DB.prepare("DELETE FROM email_checks WHERE user_id = ?").bind(claim.user_id),
   ]);
   return json({ ok: true });
 };

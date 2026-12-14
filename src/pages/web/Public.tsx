@@ -212,3 +212,32 @@ export function JoinPage() {
     </Frame>
   );
 }
+
+// ---------- /verify ----------
+export function VerifyPage() {
+  useSeoMeta({ title: 'Confirm email | Fincile', description: 'Confirm your email for Fincile.', path: '/verify', noindex: true });
+  const [params] = useSearchParams();
+  const token = params.get('token') || '';
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api<{ next: string }>('/api/auth/verify', { method: 'POST', body: JSON.stringify({ token }) })
+      // Full load so the token page is gone from history and the new session is picked up everywhere.
+      .then((r) => window.location.replace(r.next || '/app'))
+      .catch((e) => setError(e instanceof ApiError ? e.message : 'Something went wrong. Try the link again.'));
+  }, [token]);
+
+  return (
+    <Frame>
+      <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">Confirming your email</h1>
+      {error ? (
+        <>
+          <div className="mt-6"><ErrorNote>{error}</ErrorNote></div>
+          <p className="mt-6 text-sm text-muted-foreground"><Link to="/signup" className="link">Sign up</Link> or <Link to="/login" className="link">Log in</Link></p>
+        </>
+      ) : (
+        <p role="status" className="mt-6 flex items-center gap-2 text-muted-foreground"><Loader2 size={18} className="animate-spin" aria-hidden="true" /> One moment…</p>
+      )}
+    </Frame>
+  );
+}

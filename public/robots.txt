@@ -8,5 +8,6 @@ Disallow: /signup
 Disallow: /upload/
 Disallow: /reset
 Disallow: /join
+Disallow: /verify
 
 Sitemap: https://www.getfincile.com/sitemap.xml

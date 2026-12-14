@@ -170,6 +170,6 @@ describe('platform pages', () => {
     expect(html).toMatch(/upload\\\/\|reset\|join/);
     expect(html).toContain('!/token/i.test(location.search)');
     const robots = readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
-    for (const p of ['/upload/', '/reset', '/join']) expect(robots).toContain(`Disallow: ${p}`);
+    for (const p of ['/upload/', '/reset', '/join', '/verify']) expect(robots).toContain(`Disallow: ${p}`);
   });
 });

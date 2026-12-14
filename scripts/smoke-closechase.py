@@ -1,7 +1,8 @@
 # API smoke test for the platform + CloseChase. Run against `wrangler pages dev` on :8788 with
-# CLOSECHASE_ENABLED=true and DODO_PAYMENTS_WEBHOOK_KEY=whsec_<base64 of local-test-secret-0123456789abcd> in .dev.vars.
+# CLOSECHASE_ENABLED=true and DODO_PAYMENTS_WEBHOOK_KEY=whsec_<base64 of local-test-secret-0123456789abcd> in .dev.vars,
+# plus the email settings and fake email server described in scripts/smoke-stages.py (sign-up needs the emailed link).
 # Usage: python3 scripts/smoke-closechase.py
-import json, time, hmac, hashlib, base64, urllib.request, http.cookiejar, sys
+import json, time, hmac, hashlib, base64, urllib.request, http.cookiejar, sys, re
 B="http://localhost:8788"
 SECRET=base64.b64encode(b"local-test-secret-0123456789abcd")
 fails=0
@@ -31,9 +32,12 @@ def hook(evt_id, payload):
     sig=base64.b64encode(hmac.new(base64.b64decode(SECRET), f"{evt_id}.{ts}.".encode()+raw, hashlib.sha256).digest()).decode()
     return call(client(),"POST","/api/billing/webhook",raw,{"webhook-id":evt_id,"webhook-timestamp":ts,"webhook-signature":"v1,"+sig})
 
+def confirm(c, email):
+    mail=[json.loads(l) for l in open("/tmp/smoke/mail.jsonl") if json.loads(l)["to"]==[email]][-1]
+    return call(c,"POST","/api/auth/verify",{"token":re.search(r"/verify\?token=(\S+)", mail["text"]).group(1)})[0]
 a,b=client(),client(); t=str(int(time.time()))
-s,_=call(a,"POST","/api/auth/signup",{"email":f"a{t}@x.com","password":"password-123","name":"A"}); check("signup A",s==201)
-s,_=call(b,"POST","/api/auth/signup",{"email":f"b{t}@x.com","password":"password-123","name":"B"}); check("signup B",s==201)
+s,_=call(a,"POST","/api/auth/signup",{"email":f"a{t}@x.com","password":"password-123","name":"A"}); check("signup A",s==202 and confirm(a,f"a{t}@x.com")==200)
+s,_=call(b,"POST","/api/auth/signup",{"email":f"b{t}@x.com","password":"password-123","name":"B"}); check("signup B",s==202 and confirm(b,f"b{t}@x.com")==200)
 s,me=call(a,"GET","/api/auth/me"); check("me entitlements", me.get("entitlements")=={"payments":"free","closechase":"free"} and me["features"]["closechase"] is True, me)
 aid=me["user"]["id"]
 s,dt=call(a,"GET","/api/closechase/doc-types"); check("builtin doc types", len(dt["docTypes"])==9 and dt["canAddCustom"] is False)

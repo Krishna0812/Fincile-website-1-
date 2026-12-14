@@ -32,6 +32,7 @@ const TeamPage = lazy(() => import("./pages/web/Account.tsx").then((m) => ({ def
 const UploadPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.UploadPage })));
 const ResetPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.ResetPage })));
 const JoinPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.JoinPage })));
+const VerifyPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.VerifyPage })));
 const WebAdmin = lazy(() => import("./pages/web/WebAdmin.tsx").then((m) => ({ default: m.WebAdmin })));
 
 const App = () => (
@@ -70,6 +71,7 @@ const App = () => (
           <Route path="/upload/:token" element={<UploadPage />} />
           <Route path="/reset" element={<ResetPage />} />
           <Route path="/join" element={<JoinPage />} />
+          <Route path="/verify" element={<VerifyPage />} />
           <Route path="/admin" element={<WebAdmin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

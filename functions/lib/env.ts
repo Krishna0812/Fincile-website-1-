@@ -27,5 +27,10 @@ export interface Env {
   WEBSITE_URL?: string;
   // Admin role is granted in the DB (users.role). This env is not used for authz.
   RESEND_API_KEY?: string;
+  // Google sign-in (OAuth web client). The button shows only when both are set.
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  // Test only: overrides Google's token endpoint. Never set in production.
+  GOOGLE_TOKEN_URL?: string;
   RESEND_FROM_EMAIL?: string;
 }
