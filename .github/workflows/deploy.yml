@@ -73,6 +73,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      # The new code reads organizations and subscriptions. Create any missing table before the deploy,
+      # so a merge can never ship code ahead of its tables. Every statement is CREATE ... IF NOT EXISTS.
+      - name: Add any new database tables (additive only)
+        run: |
+          if grep -i -E '^\s*(DROP|DELETE|ALTER|UPDATE|INSERT|REPLACE)\b' db/schema.sql; then
+            echo "db/schema.sql must stay additive"; exit 1
+          fi
+          npx wrangler d1 execute fincile-website --remote --file=db/schema.sql --yes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Deploy to Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name=fincile-website-1 --branch=main --commit-dirty=true
         env:

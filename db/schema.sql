@@ -66,6 +66,8 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   cancel_at_period_end INTEGER NOT NULL DEFAULT 0,
   grace_until TEXT,
   updated_at TEXT NOT NULL,
+  -- Time of the last Dodo event applied, so a late, older event cannot undo a newer one.
+  last_event_at TEXT,
   PRIMARY KEY (org_id, product)
 );
 

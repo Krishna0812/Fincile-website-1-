@@ -22,6 +22,7 @@ Each gateway is read from its payout CSV export; the format is detected automati
 - Sign up: https://www.getfincile.com/signup
 - Privacy policy: https://www.getfincile.com/privacy
 - Terms of service: https://www.getfincile.com/terms
+- Security: https://www.getfincile.com/security
 - Blog: https://www.getfincile.com/blog
 - Ghost orders on Shopify: https://www.getfincile.com/blog/ghost-orders-shopify
 - Shopify + Stripe reconciliation: https://www.getfincile.com/blog/shopify-stripe-reconciliation

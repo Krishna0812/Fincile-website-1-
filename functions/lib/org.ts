@@ -36,7 +36,8 @@ export const canManage = (role: Role) => role === "owner" || role === "admin";
 export function effectivePlan(product: Product, row: SubscriptionRow | null | undefined, now = Date.now()): string {
   if (!row || !isPaidPlanFor(product, row.plan)) return "free";
   if (row.status === "active") return row.plan;
-  if (row.status === "past_due" && row.grace_until && Date.parse(row.grace_until) > now) return row.plan;
+  // past_due: payment failed, inside the grace period. cancelled: keeps the time already paid for.
+  if ((row.status === "past_due" || row.status === "cancelled") && row.grace_until && Date.parse(row.grace_until) > now) return row.plan;
   return "free";
 }
 
