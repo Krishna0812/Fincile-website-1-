@@ -10,10 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
+      # pages.dev, not www: Cloudflare bot protection on getfincile.com returns 403 to GitHub runners.
       - name: Send due reminders
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           curl -fsS --max-time 60 -X POST \
             -H "Authorization: Bearer $CRON_SECRET" \
-            https://www.getfincile.com/api/cron/reminders
+            https://fincile-website-1.pages.dev/api/cron/reminders
