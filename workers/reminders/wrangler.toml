@@ -4,8 +4,8 @@ name = "fincile-closechase-reminders"
 main = "index.ts"
 compatibility_date = "2025-09-01"
 
-[triggers]
-crons = ["17 * * * *"] # hourly
+# No cron here: the free plan allows 5 per account and they are used. Reminders now run from
+# functions/api/cron/reminders.ts, called hourly by .github/workflows/reminders.yml.
 
 [vars]
 CLOSECHASE_ENABLED = "true"

@@ -13,6 +13,8 @@ export interface Env {
   DODO_PRODUCT_CC_FIRM?: string;
   // Feature flag. CloseChase API and UI are off unless this is exactly "true".
   CLOSECHASE_ENABLED?: string;
+  // Shared with the GitHub Actions reminders workflow (Authorization: Bearer).
+  CRON_SECRET?: string;
   // Private R2 bucket for CloseChase documents. Never public.
   DOCS?: R2Bucket;
   // HMAC key for upload-link and invite tokens. Changing it invalidates every link.
