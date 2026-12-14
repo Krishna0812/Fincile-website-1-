@@ -80,7 +80,11 @@ jobs:
           if grep -i -E '^\s*(DROP|DELETE|ALTER|UPDATE|INSERT|REPLACE)\b' db/schema.sql; then
             echo "db/schema.sql must stay additive"; exit 1
           fi
-          npx wrangler d1 execute fincile-website --remote --file=db/schema.sql --yes
+          # The Cloudflare token may not be allowed to change D1. Then warn and deploy anyway:
+          # the tables were added by hand on 2026-12-14. Any new table must be added the same way first.
+          if ! npx wrangler d1 execute fincile-website --remote --file=db/schema.sql --yes; then
+            echo "::warning::Could not apply db/schema.sql (token lacks D1 edit). Add any new tables by hand before relying on them."
+          fi
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
