@@ -1,6 +1,6 @@
 # Fincile
 
-> Fincile checks Shopify orders against payout exports from Shopify Payments, PayPal, Stripe and 8 other gateways in one audit, and lists missing payments, duplicate charges, refund mismatches and settlement gaps.
+> Fincile checks Shopify orders against payout exports from Shopify Payments, PayPal, Stripe and 8 more gateways in one audit, and lists missing payments, duplicate charges, refund mismatches and settlement gaps.
 
 Fincile is a web-based SaaS tool for Shopify merchants, with its own accounts and billing. Merchants or their bookkeepers upload a Shopify orders export and up to 5 gateway payout exports (one per gateway) in a single audit, and Fincile matches every transaction line by line to surface discrepancies that are otherwise invisible in manual reconciliation.
 

@@ -60,7 +60,7 @@ export default function About() {
             </p>
 
             <p className="text-base leading-relaxed text-text-secondary mb-6">
-              Fincile exists to close that gap. You upload your Shopify orders and the payout exports from Shopify Payments, PayPal, Stripe or any of 8 other gateways, and it matches every transaction line by line, so discrepancies surface within minutes instead of getting discovered three months later during tax prep.
+              Fincile exists to close that gap. You upload your Shopify orders and the payout exports from Shopify Payments, PayPal, Stripe and 8 more gateways, and it matches every transaction line by line, so discrepancies surface within minutes instead of getting discovered three months later during tax prep.
             </p>
 
             <h2 className="text-xl font-bold text-navy mt-10 mb-4">What Fincile checks</h2>

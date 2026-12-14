@@ -81,7 +81,7 @@ export default function BlogFincileVsSynder() {
             <h2 className="text-xl font-bold text-navy mt-10 mb-4">What Fincile is built for</h2>
 
             <p className="text-base leading-relaxed text-text-secondary mb-6">
-              Fincile is deliberately narrower: it's focused specifically on Shopify payout reconciliation — detecting missing payments, duplicate charges, refund mismatches, settlement gaps, and processor fee errors across Shopify Payments and 10 other payment gateways. It doesn't try to be a multi-channel sync platform; it tries to be very good at one specific job.
+              Fincile is deliberately narrower: it's focused specifically on Shopify payout reconciliation — detecting missing payments, duplicate charges, refund mismatches, settlement gaps, and processor fee errors across Shopify Payments, PayPal, Stripe and 8 more gateways. It doesn't try to be a multi-channel sync platform; it tries to be very good at one specific job.
             </p>
 
             <h2 className="text-xl font-bold text-navy mt-10 mb-4">The practical difference</h2>

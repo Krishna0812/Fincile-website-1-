@@ -33,7 +33,7 @@ Shopify's Paid status means the order was recorded as paid. It does not prove th
 
 One order is quick. A month of orders is not. The manual version is to export your paid orders from Shopify, export the charges from your processor for the same period, and match them by order reference, amount and date. Refunds, partial refunds and fees make this slow, and a spreadsheet will not tell you which differences are timing and which are real.
 
-Fincile does this comparison for you. It checks Shopify orders marked paid against your Stripe or PayPal records, or against a payout CSV from Shopify Payments, Square, Klarna, Afterpay or Razorpay, and lists orders marked paid with no matching payment. It also flags duplicate charges, chargebacks and failed refunds. You can export the findings as a CSV or PDF for your accountant.
+Fincile does this comparison for you. It checks Shopify orders marked paid against your Stripe or PayPal records, or against a payout CSV from Shopify Payments, Square, Klarna, Afterpay or Razorpay, and lists orders marked paid with no matching payment. It also flags duplicate charges, chargebacks and failed refunds. You can export the findings as a CSV for your accountant.
 
 Fincile finds differences. It does not change your books or release held payouts, and it does not decide for you which differences are errors. You still review each one.
 

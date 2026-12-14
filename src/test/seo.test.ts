@@ -5,7 +5,7 @@
  * markup must match the FAQ that visitors can read.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { markdownPosts } from '@/lib/posts';
 import { faqs } from '@/lib/faqs';
@@ -94,5 +94,42 @@ describe('structured data', () => {
 
   it('page shell makes no "11+" gateway claim', () => {
     expect(html).not.toContain('11+');
+  });
+});
+
+describe('site copy matches what the product supports', () => {
+  const files = [
+    'index.html',
+    'public/llms.txt',
+    ...['src/components', 'src/pages', 'src/lib', 'content/blog'].flatMap((dir) =>
+      readdirSync(path.join(root, dir), { recursive: true })
+        .map(String)
+        .filter((f) => /\.(tsx?|md)$/.test(f) && !f.includes('.test.'))
+        .map((f) => `${dir}/${f}`),
+    ),
+  ];
+  const copy = files.map((f) => ({ f, text: read(f) }));
+
+  it('names the gateway count the code really detects', () => {
+    const union = read('functions/lib/types.ts').match(/export type GatewayType =([\s\S]*?);/)![1];
+    const gateways = [...union.matchAll(/"([a-z_]+)"/g)].map((m) => m[1]).filter((g) => g !== 'generic_csv' && g !== 'unknown');
+    // Copy names Shopify Payments, PayPal and Stripe, then "and N more".
+    const more = gateways.length - 3;
+    expect(more).toBe(8);
+    for (const { f, text } of copy) {
+      for (const m of text.matchAll(/and (\d+) more gateways|Stripe and (\d+) more\b/g)) {
+        expect(Number(m[1] ?? m[2]), f).toBe(more);
+      }
+      expect(text, f).not.toMatch(/\d+\+ (payment )?gateways|\d+ other (payment )?gateways|Klarna and \d+ more/);
+    }
+  });
+
+  it('never offers a PDF report, since the app exports CSV only', () => {
+    for (const { f, text } of copy) {
+      for (const line of text.split('\n').filter((l) => /PDF/.test(l))) {
+        // Generic buying advice about report formats is fine; a Fincile export claim is not.
+        expect(line, f).toMatch(/You need a file you can hand over, such as a CSV or PDF\./);
+      }
+    }
   });
 });

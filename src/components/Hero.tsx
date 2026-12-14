@@ -85,7 +85,7 @@ export default function Hero() {
               Check Shopify orders against <span className="text-primary">all your gateways at once.</span>
             </h1>
             <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
-              Upload your Shopify orders and the payout files from Shopify Payments, PayPal, Stripe, Klarna and 7 more. Fincile shows every order that doesn't match. No app to install, so bookkeepers can check any client's store.
+              Upload your Shopify orders and the payout files from Shopify Payments, PayPal, Stripe and 8 more. Fincile shows every order that doesn't match. No app to install, so bookkeepers can check any client's store.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/signup" className="btn btn-primary">Start free audit <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>

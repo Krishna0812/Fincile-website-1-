@@ -4,7 +4,7 @@ import { faqs } from '@/lib/faqs';
 
 export const HOME_TITLE = 'Shopify Payout Reconciliation for Every Gateway | Fincile';
 export const HOME_DESCRIPTION =
-  'Check Shopify orders against Shopify Payments, PayPal, Stripe, Klarna and 7 more gateways in one audit. Find missing payments and duplicate charges.';
+  'Check Shopify orders against Shopify Payments, PayPal, Stripe and 8 more gateways in one audit. Find missing payments and duplicate charges.';
 
 /** Homepage-only schema. The FAQPage is built from the FAQ section's own
  * questions, so the markup always matches what visitors can read. */

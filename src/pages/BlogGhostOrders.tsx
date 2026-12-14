@@ -196,7 +196,7 @@ export default function BlogGhostOrders() {
                 Fincile automates everything above
               </h3>
               <p className="text-sm text-primary-foreground/85 leading-relaxed mb-6 max-w-md mx-auto">
-                Upload your Shopify orders export and a payout file from Stripe, PayPal, Shopify Payments or 9 other gateways. Results in minutes.
+                Upload your Shopify orders export and the payout files from Shopify Payments, PayPal, Stripe and 8 more gateways. Results in minutes.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
