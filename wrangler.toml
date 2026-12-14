@@ -8,3 +8,7 @@ binding = "DB"
 database_name = "fincile-website"
 # Created 2026-12-07 via Cloudflare API.
 database_id = "1476b70e-5c95-42fa-b7e3-d9a0d322a3b7"
+
+[vars]
+# Turns on CloseChase routes and billing (functions/lib/org.ts).
+CLOSECHASE_ENABLED = "true"

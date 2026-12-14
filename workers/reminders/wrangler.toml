@@ -8,7 +8,7 @@ compatibility_date = "2025-09-01"
 crons = ["17 * * * *"] # hourly
 
 [vars]
-CLOSECHASE_ENABLED = "false"
+CLOSECHASE_ENABLED = "true"
 WEBSITE_URL = "https://www.getfincile.com"
 RESEND_FROM_EMAIL = "Fincile CloseChase <closechase@getfincile.com>"
 
