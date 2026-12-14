@@ -19,7 +19,7 @@ export function AppShell({ user, children, closechase, plan, product = 'payments
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
         <nav className="wrap flex h-16 items-center gap-2 sm:gap-4" aria-label="Account">
-          <Brand />
+          <Brand to="/app" />
           {closechase ? (
             <div className="flex gap-1 sm:ml-4" role="group" aria-label="Products">
               <Link to="/app" className={navLink} aria-current={product === 'payments' ? 'page' : undefined}>Payments</Link>

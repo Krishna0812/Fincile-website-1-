@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { Brand } from '@/components/Navbar';
@@ -17,6 +17,14 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
 
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  // Already signed in: skip the form and go where they were headed.
+  useEffect(() => {
+    api('/api/auth/me').then(
+      () => (next.startsWith('/join') ? window.location.assign(next) : navigate(next, { replace: true })),
+      () => {},
+    );
+  }, [navigate, next]);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

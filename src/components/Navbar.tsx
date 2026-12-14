@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import mark from '@/assets/fincile-mark.webp';
+import { api } from '@/lib/webApi';
 
 const links = [
   { label: 'How it works', href: '/#how-it-works' },
@@ -11,9 +12,9 @@ const links = [
   { label: 'Blog', href: '/blog', route: true },
 ];
 
-export function Brand() {
+export function Brand({ to = '/' }: { to?: string }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]" aria-label="Fincile home">
+    <Link to={to} className="flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]" aria-label="Fincile home">
       <img src={mark} alt="" width={49} height={24} className="h-6 w-auto" />
       Fincile
     </Link>
@@ -26,6 +27,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
+  // Signed-in visitors see "Dashboard" instead of "Log in". A 401 just means signed out.
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    api('/api/auth/me').then(() => setSignedIn(true), () => {});
+  }, []);
 
   // Border appears once the page scrolls; an observer, not a scroll listener.
   useEffect(() => {
@@ -64,8 +70,14 @@ export default function Navbar() {
           <Brand />
           <div className="hidden items-center gap-1 md:flex">{links.map((l) => render(l, item))}</div>
           <div className="ml-auto hidden items-center gap-1.5 md:flex">
-            <Link to="/login" className={item}>Log in</Link>
-            <Link to="/signup" className="btn btn-primary btn-sm">Start free audit</Link>
+            {signedIn ? (
+              <Link to="/app" className="btn btn-primary btn-sm">Dashboard</Link>
+            ) : (
+              <>
+                <Link to="/login" className={item}>Log in</Link>
+                <Link to="/signup" className="btn btn-primary btn-sm">Start free audit</Link>
+              </>
+            )}
           </div>
           <button
             type="button"
@@ -81,8 +93,14 @@ export default function Navbar() {
         {open && (
           <div id="mobile-menu" className="wrap border-t border-border pb-6 pt-2 md:hidden">
             {links.map((l) => render(l, 'block border-b border-border py-3.5 text-base'))}
-            <Link to="/login" className="block border-b border-border py-3.5 text-base" onClick={close}>Log in</Link>
-            <Link to="/signup" className="btn btn-primary mt-5 w-full" onClick={close}>Start free audit</Link>
+            {signedIn ? (
+              <Link to="/app" className="btn btn-primary mt-5 w-full" onClick={close}>Dashboard</Link>
+            ) : (
+              <>
+                <Link to="/login" className="block border-b border-border py-3.5 text-base" onClick={close}>Log in</Link>
+                <Link to="/signup" className="btn btn-primary mt-5 w-full" onClick={close}>Start free audit</Link>
+              </>
+            )}
           </div>
         )}
       </header>
