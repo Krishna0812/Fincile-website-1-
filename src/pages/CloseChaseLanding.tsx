@@ -15,7 +15,7 @@ const STEPS = [
 const PLAN_FEATURES: Record<string, string[]> = {
   free: ['1 client', '1 collection a month', 'Secure upload link'],
   solo: ['10 clients', 'Email reminders', 'Monthly completion report'],
-  pro: ['30 clients', 'Custom reminder days', 'Custom document types', 'CSV and PDF exports'],
+  pro: ['30 clients', 'Custom reminder days', 'Custom document types', 'CSV exports and printable reports'],
   firm: ['75 clients', 'Everything in Pro', 'Up to 5 team members with roles'],
 };
 
