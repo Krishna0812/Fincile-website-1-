@@ -15,8 +15,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const body = await readJson(request);
   const product: Product = body?.product === "closechase" ? "closechase" : "payments";
   const action = String(body?.action || "");
-  const sub = await env.DB.prepare("SELECT dodo_subscription_id, dodo_customer_id, status, plan FROM subscriptions WHERE org_id = ? AND product = ?")
-    .bind(orgId, product).first<{ dodo_subscription_id: string | null; dodo_customer_id: string | null; status: string; plan: string }>();
+  const sub = await env.DB.prepare("SELECT dodo_subscription_id, dodo_customer_id, status, plan, cancel_at_period_end FROM subscriptions WHERE org_id = ? AND product = ?")
+    .bind(orgId, product).first<{ dodo_subscription_id: string | null; dodo_customer_id: string | null; status: string; plan: string; cancel_at_period_end: number | null }>();
   if (!sub?.dodo_subscription_id) return fail(404, "No subscription found for this product");
 
   try {
@@ -38,9 +38,26 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (!isPaidPlanFor(product, body?.plan) || body?.plan === sub.plan) return fail(400, "Choose a different plan");
       const productId = dodoProductId(env, product, body!.plan as PaidPlan | CcPaidPlan);
       if (!productId) return fail(503, "Billing is not configured");
-      await dodo(env, "POST", `/subscriptions/${encodeURIComponent(sub.dodo_subscription_id)}/change-plan`, {
-        product_id: productId, quantity: 1, proration_billing_mode: "prorated_immediately",
-      });
+      // Dodo refuses a plan change while a cancel is scheduled. Picking a new paid plan means "keep paying",
+      // so lift the scheduled cancel first.
+      if (sub.cancel_at_period_end) {
+        await dodo(env, "PATCH", `/subscriptions/${encodeURIComponent(sub.dodo_subscription_id)}`, { cancel_at_next_billing_date: false });
+        await env.DB.prepare("UPDATE subscriptions SET cancel_at_period_end = 0, updated_at = ? WHERE org_id = ? AND product = ?")
+          .bind(new Date().toISOString(), orgId, product).run();
+      }
+      try {
+        await dodo(env, "POST", `/subscriptions/${encodeURIComponent(sub.dodo_subscription_id)}/change-plan`, {
+          product_id: productId, quantity: 1, proration_billing_mode: "prorated_immediately",
+        });
+      } catch (error) {
+        // The change failed: put the scheduled cancel back so the customer's plan still ends as they chose.
+        if (sub.cancel_at_period_end) {
+          await dodo(env, "PATCH", `/subscriptions/${encodeURIComponent(sub.dodo_subscription_id)}`, { cancel_at_next_billing_date: true }).catch(() => {});
+          await env.DB.prepare("UPDATE subscriptions SET cancel_at_period_end = 1, updated_at = ? WHERE org_id = ? AND product = ?")
+            .bind(new Date().toISOString(), orgId, product).run();
+        }
+        throw error;
+      }
       return json({ ok: true, pending: true });
     }
     return fail(400, "Unknown action");
@@ -57,6 +74,7 @@ const REJECTED: Record<string, string> = {
   INACTIVE_SUBSCRIPTION_PLAN_CHANGE_NOT_SUPPORTED: "Your plan can't be changed while it isn't active. Update your card first.",
   PENDING_PLAN_CHANGE_EXISTS: "A plan change is already in progress. Refresh this page in a minute.",
   PLAN_CHANGE_PAYMENT_IN_PROGRESS: "A plan change payment is in progress. Refresh this page in a minute.",
+  PLAN_CHANGE_NOT_ALLOWED_FOR_SCHEDULED_CANCELLATION: "Your plan is set to end. Press Keep my plan, then pick the new plan.",
   PREVIOUS_PAYMENT_PENDING: "Your last payment is still processing. Try again in a few minutes.",
 };
 

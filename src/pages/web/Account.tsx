@@ -151,7 +151,8 @@ export function BillingPage() {
     }
     const p = PLANS.find((x) => x.id === plan)!;
     const word = RANK[plan] > RANK[current] ? 'Upgrade' : 'Downgrade';
-    if (window.confirm(`${word} to ${p.name} at ${money(p.monthly)}/month? The price difference is charged or credited now.`)) {
+    const keep = summary?.state === 'cancelling' ? ' Your plan will keep renewing instead of ending.' : '';
+    if (window.confirm(`${word} to ${p.name} at ${money(p.monthly)}/month? The price difference is charged or credited now.${keep}`)) {
       act(`change-${plan}`, 'payments', 'change', plan, `Plan change sent. It shows here as soon as Dodo Payments confirms it.`);
     }
   };
