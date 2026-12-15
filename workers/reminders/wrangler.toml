@@ -10,7 +10,7 @@ compatibility_date = "2025-09-01"
 [vars]
 CLOSECHASE_ENABLED = "true"
 WEBSITE_URL = "https://www.getfincile.com"
-RESEND_FROM_EMAIL = "Fincile CloseChase <closechase@getfincile.com>"
+RESEND_FROM_EMAIL = "Fincile Tieout <closechase@getfincile.com>"
 
 [[d1_databases]]
 binding = "DB"

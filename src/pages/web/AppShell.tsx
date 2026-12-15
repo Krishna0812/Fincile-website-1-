@@ -23,7 +23,7 @@ export function AppShell({ user, children, closechase, plan, product = 'payments
           {closechase ? (
             <div className="flex gap-1 sm:ml-4" role="group" aria-label="Products">
               <Link to="/app" className={navLink} aria-current={product === 'payments' ? 'page' : undefined}>Payments</Link>
-              <Link to="/app/closechase" className={navLink} aria-current={product === 'closechase' ? 'page' : undefined}>CloseChase</Link>
+              <Link to="/app/closechase" className={navLink} aria-current={product === 'closechase' ? 'page' : undefined}>Tieout</Link>
             </div>
           ) : (
             <Link to="/app" className="ml-4 hidden rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground sm:block">Audits</Link>

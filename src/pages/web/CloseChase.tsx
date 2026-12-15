@@ -37,7 +37,7 @@ const kb = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024)
 function Shell({ me, children }: { me: Me | null; children: React.ReactNode }) {
   return (
     <AppShell user={me?.user ?? null} closechase product="closechase" plan={me?.entitlements.closechase}>
-      {me && !me.features.closechase ? <p className="text-muted-foreground">CloseChase is not available yet.</p> : children}
+      {me && !me.features.closechase ? <p className="text-muted-foreground">Tieout is not available yet.</p> : children}
     </AppShell>
   );
 }
@@ -92,7 +92,7 @@ function useCheckout() {
 
 // ---------- Dashboard: /app/closechase ----------
 export function CcHome() {
-  useSeoMeta({ title: 'CloseChase | Fincile', description: 'Your CloseChase dashboard.', path: '/app/closechase', noindex: true });
+  useSeoMeta({ title: 'Tieout | Fincile', description: 'Your Tieout dashboard.', path: '/app/closechase', noindex: true });
   const { me, error: meError } = useMe();
   const [params] = useSearchParams();
   const [from, setFrom] = useState(thisMonth());
@@ -116,7 +116,7 @@ export function CcHome() {
       setClients(c.clients);
       setDocTypes(t.docTypes);
     } catch {
-      setError('We could not load CloseChase. Try again.');
+      setError('We could not load Tieout. Try again.');
     }
   }, [from, to]);
 
@@ -156,7 +156,7 @@ export function CcHome() {
     <Shell me={me}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">CloseChase</h1>
+          <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Tieout</h1>
           <p className="mt-1 text-sm"><Link to="/app/closechase/reports" className="link">Monthly reports</Link></p>
         </div>
         <div className="flex flex-wrap items-end gap-3 text-sm">
@@ -282,7 +282,7 @@ type ClientDetail = {
 export function CcClient() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
-  useSeoMeta({ title: 'Client | CloseChase', description: 'Client document collection.', path: `/app/closechase/clients/${id}`, noindex: true });
+  useSeoMeta({ title: 'Client | Tieout', description: 'Client document collection.', path: `/app/closechase/clients/${id}`, noindex: true });
   const { me, error: meError } = useMe();
   const [data, setData] = useState<ClientDetail | null>(null);
   const [docTypes, setDocTypes] = useState<DocType[]>([]);
@@ -371,7 +371,7 @@ export function CcClient() {
   const c = data?.client;
   return (
     <Shell me={me}>
-      <p className="text-sm"><Link to="/app/closechase" className="link">CloseChase</Link></p>
+      <p className="text-sm"><Link to="/app/closechase" className="link">Tieout</Link></p>
       <h1 className="display mt-2 text-[2.5rem] font-semibold tracking-[-0.035em]">{c?.name ?? <span className="skeleton inline-block h-8 w-48" />}</h1>
       {c?.archived_at && <p className="chip mt-3">Archived</p>}
       {(meError || error) && <div className="mt-6"><ErrorNote>{meError || error}</ErrorNote></div>}
@@ -472,7 +472,7 @@ type CycleDetail = {
 
 export function CcCycle() {
   const { id = '' } = useParams();
-  useSeoMeta({ title: 'Collection | CloseChase', description: 'Document collection for one period.', path: `/app/closechase/cycles/${id}`, noindex: true });
+  useSeoMeta({ title: 'Collection | Tieout', description: 'Document collection for one period.', path: `/app/closechase/cycles/${id}`, noindex: true });
   const { me, error: meError } = useMe();
   const [data, setData] = useState<CycleDetail | null>(null);
   const [error, setError] = useState('');
@@ -529,7 +529,7 @@ export function CcCycle() {
   const canExport = EXPORT_PLANS.includes(me?.entitlements.closechase ?? 'free');
   return (
     <Shell me={me}>
-      <p className="text-sm"><Link to="/app/closechase" className="link">CloseChase</Link>{y && <> / <Link to={`/app/closechase/clients/${y.client_id}`} className="link">{y.client_name}</Link></>}</p>
+      <p className="text-sm"><Link to="/app/closechase" className="link">Tieout</Link>{y && <> / <Link to={`/app/closechase/clients/${y.client_id}`} className="link">{y.client_name}</Link></>}</p>
       <h1 className="display mt-2 text-[2.5rem] font-semibold tracking-[-0.035em]">{y ? <>{y.client_name}, <span className="num">{y.period}</span></> : <span className="skeleton inline-block h-8 w-64" />}</h1>
       {(meError || error) && <div className="mt-6"><ErrorNote>{meError || error}</ErrorNote></div>}
       {notice && <p role="status" className="mt-6 text-sm text-primary">{notice}</p>}
@@ -644,7 +644,7 @@ type Report = {
 };
 
 export function CcReports() {
-  useSeoMeta({ title: 'Reports | CloseChase', description: 'Monthly completion report.', path: '/app/closechase/reports', noindex: true });
+  useSeoMeta({ title: 'Reports | Tieout', description: 'Monthly completion report.', path: '/app/closechase/reports', noindex: true });
   const { me, error: meError } = useMe();
   const [period, setPeriod] = useState(thisMonth());
   const [data, setData] = useState<Report | null>(null);
@@ -661,7 +661,7 @@ export function CcReports() {
 
   return (
     <Shell me={me}>
-      <p className="text-sm print:hidden"><Link to="/app/closechase" className="link">CloseChase</Link></p>
+      <p className="text-sm print:hidden"><Link to="/app/closechase" className="link">Tieout</Link></p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Monthly report</h1>
         <div className="flex flex-wrap items-end gap-2 print:hidden">

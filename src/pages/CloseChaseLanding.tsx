@@ -21,9 +21,9 @@ const PLAN_FEATURES: Record<string, string[]> = {
 
 export default function CloseChaseLanding() {
   useSeoMeta({
-    title: 'CloseChase: Collect Client Documents for Month-End Close | Fincile',
-    description: 'CloseChase gives bookkeepers a secure upload link, automatic reminders and a checklist per client, so month-end documents arrive without the chasing.',
-    path: '/closechase',
+    title: 'Tieout: Collect Client Documents for Month-End Close | Fincile',
+    description: 'Tieout gives bookkeepers a secure upload link, automatic reminders and a checklist per client, so month-end documents arrive without the chasing.',
+    path: '/tieout',
   });
   return (
     <div className="min-h-screen">
@@ -32,7 +32,7 @@ export default function CloseChaseLanding() {
         <section className="pb-16 pt-14 md:pt-20">
           <div className="wrap">
             <h1 className="display max-w-[18ch] text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.6rem]">Stop chasing clients for month-end documents.</h1>
-            <p className="mt-5 max-w-[56ch] text-lg text-muted-foreground">CloseChase sends each client a checklist and a secure upload link, reminds them for you, and shows what is still missing.</p>
+            <p className="mt-5 max-w-[56ch] text-lg text-muted-foreground">Tieout sends each client a checklist and a secure upload link, reminds them for you, and shows what is still missing.</p>
             <Link to="/signup?next=/app/closechase" className="btn btn-primary mt-8">Start free <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
           </div>
         </section>

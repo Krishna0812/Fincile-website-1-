@@ -18,7 +18,7 @@ Each gateway is read from its payout CSV export; the format is detected automati
 ## Pages
 - Homepage: https://www.getfincile.com/
 - Pricing: https://www.getfincile.com/pricing
-- CloseChase (document collection for bookkeepers): https://www.getfincile.com/closechase
+- Tieout (document collection for bookkeepers): https://www.getfincile.com/tieout
 - About: https://www.getfincile.com/about
 - Sign up: https://www.getfincile.com/signup
 - Privacy policy: https://www.getfincile.com/privacy

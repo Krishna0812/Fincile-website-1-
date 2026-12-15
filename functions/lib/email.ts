@@ -49,7 +49,7 @@ export function requestEmail(m: CycleMail, kind: "request" | "reminder" | "overd
   }[kind];
   return {
     subject,
-    text: `${hi}\n\n${lead}\n\n${list}\n\nUpload them here, no account needed:\n${m.url}\n\nQuestions? Reply to this email.\n\nSent by CloseChase on behalf of ${m.orgName}. To stop these emails: ${m.url}?unsubscribe=1`,
+    text: `${hi}\n\n${lead}\n\n${list}\n\nUpload them here, no account needed:\n${m.url}\n\nQuestions? Reply to this email.\n\nSent by Tieout on behalf of ${m.orgName}. To stop these emails: ${m.url}?unsubscribe=1`,
   };
 }
 
@@ -57,6 +57,6 @@ export function confirmationEmail(m: Omit<CycleMail, "dueDate">, received: strin
   const still = m.outstanding.length ? `\n\nStill needed:\n${m.outstanding.map((d) => `- ${d}`).join("\n")}\n\nUpload the rest here: ${m.url}` : "\n\nNothing else is outstanding right now.";
   return {
     subject: `Received: your documents for ${m.period}`,
-    text: `Hi ${m.contactName || m.clientName},\n\n${m.orgName} received:\n${received.map((d) => `- ${d}`).join("\n")}${still}\n\nSent by CloseChase on behalf of ${m.orgName}.`,
+    text: `Hi ${m.contactName || m.clientName},\n\n${m.orgName} received:\n${received.map((d) => `- ${d}`).join("\n")}${still}\n\nSent by Tieout on behalf of ${m.orgName}.`,
   };
 }

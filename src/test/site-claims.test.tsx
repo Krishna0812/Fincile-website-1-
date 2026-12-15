@@ -152,26 +152,26 @@ describe('platform pages', () => {
     expect(t).not.toMatch(/—/);
   });
 
-  it('CloseChase stays unpublished until launched: no route, prerender or sitemap entry', async () => {
+  it('Tieout (CloseChase) stays unpublished until launched: no route, prerender or sitemap entry', async () => {
     const { CLOSECHASE_LAUNCHED } = await import('@/lib/site');
     if (CLOSECHASE_LAUNCHED) return;
     const { default: SecurityPage } = await import('@/pages/SecurityPage');
-    expect(text(show(<SecurityPage />))).not.toMatch(/CloseChase|upload link/i);
-    expect(readFileSync(path.join(root, 'scripts/prerender.mjs'), 'utf8')).not.toContain('/closechase');
-    expect(readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8')).not.toContain('/closechase');
-    expect(text(show(<Footer />))).not.toMatch(/CloseChase/);
+    expect(text(show(<SecurityPage />))).not.toMatch(/CloseChase|Tieout|upload link/i);
+    expect(readFileSync(path.join(root, 'scripts/prerender.mjs'), 'utf8')).not.toMatch(/\/closechase|\/tieout/);
+    expect(readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8')).not.toMatch(/\/closechase|\/tieout/);
+    expect(text(show(<Footer />))).not.toMatch(/CloseChase|Tieout/);
   });
 
-  it('once launched, CloseChase is one click from the nav, footer and pricing page', async () => {
+  it('once launched, Tieout is one click from the nav, footer and pricing page', async () => {
     const { CLOSECHASE_LAUNCHED } = await import('@/lib/site');
     if (!CLOSECHASE_LAUNCHED) return;
-    expect(links(show(<Navbar />))).toContainEqual({ text: 'For bookkeepers', href: '/closechase' });
-    expect(links(show(<Footer />))).toContainEqual({ text: 'CloseChase for bookkeepers', href: '/closechase' });
+    expect(links(show(<Navbar />))).toContainEqual({ text: 'For bookkeepers', href: '/tieout' });
+    expect(links(show(<Footer />))).toContainEqual({ text: 'Tieout for bookkeepers', href: '/tieout' });
     const { default: Pricing } = await import('@/pages/Pricing');
-    expect(links(show(<Pricing />)).some((l) => l.href === '/closechase')).toBe(true);
+    expect(links(show(<Pricing />)).some((l) => l.href === '/tieout')).toBe(true);
   });
 
-  it('CloseChase landing names the virus-scan limit and the agreed prices', async () => {
+  it('Tieout landing names the virus-scan limit and the agreed prices', async () => {
     const { default: CloseChaseLanding } = await import('@/pages/CloseChaseLanding');
     const t = text(show(<CloseChaseLanding />));
     expect(t).toContain('Files are not scanned for viruses.');

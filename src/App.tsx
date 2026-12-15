@@ -1,6 +1,6 @@
 import { PageErrorBoundary, PageLoading } from "./components/RouteStates";
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Index from "./pages/Index.tsx";
 import { CLOSECHASE_LAUNCHED } from "./lib/site";
 const About = lazy(() => import("./pages/About.tsx"));
@@ -48,7 +48,8 @@ const App = () => (
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/roadmap" element={<Roadmap />} />
-          {CLOSECHASE_LAUNCHED && <Route path="/closechase" element={<CloseChaseLanding />} />}
+          {CLOSECHASE_LAUNCHED && <Route path="/tieout" element={<CloseChaseLanding />} />}
+          {CLOSECHASE_LAUNCHED && <Route path="/closechase" element={<Navigate to="/tieout" replace />} />}
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/blog" element={<Blog />} />

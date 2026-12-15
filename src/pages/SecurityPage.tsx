@@ -23,7 +23,7 @@ const SECTIONS: { h: string; items: string[]; show?: boolean }[] = [
     ],
   },
   {
-    h: 'CloseChase documents',
+    h: 'Tieout documents',
     show: CLOSECHASE_LAUNCHED,
     items: [
       'Client files are stored in private storage. There are no public file links. Only signed-in members of your firm can download them.',

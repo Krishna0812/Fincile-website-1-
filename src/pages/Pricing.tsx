@@ -96,9 +96,9 @@ export default function Pricing() {
             <div className="wrap flex flex-wrap items-center justify-between gap-6">
               <div className="max-w-[60ch]">
                 <h2 id="bookkeepers-h" className="text-xl font-semibold">Bookkeeper chasing clients for documents?</h2>
-                <p className="mt-2 text-muted-foreground">CloseChase sends each client a checklist and a secure upload link, and reminds them until month-end documents arrive. Free for 1 client.</p>
+                <p className="mt-2 text-muted-foreground">Tieout sends each client a checklist and a secure upload link, and reminds them until month-end documents arrive. Free for 1 client.</p>
               </div>
-              <Link to="/closechase" className="btn btn-ghost">See CloseChase <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
+              <Link to="/tieout" className="btn btn-ghost">See Tieout <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
             </div>
           </section>
         )}

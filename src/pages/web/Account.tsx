@@ -10,7 +10,7 @@ import { AppShell, ErrorNote } from './AppShell';
 
 const PRODUCT_PLANS = {
   payments: { name: 'Payments', plans: PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
-  closechase: { name: 'CloseChase', plans: CC_PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
+  closechase: { name: 'Tieout', plans: CC_PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
 } as const;
 type Product = keyof typeof PRODUCT_PLANS;
 
@@ -238,7 +238,7 @@ export function TeamPage() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <section className="panel p-6" aria-labelledby="mem-h">
             <h2 id="mem-h" className="text-lg font-semibold">Members</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{data.seats > 1 ? `${data.members.length + data.invites.length} of ${data.seats} seats used, including pending invites.` : 'Team members are on the CloseChase Firm plan.'}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{data.seats > 1 ? `${data.members.length + data.invites.length} of ${data.seats} seats used, including pending invites.` : 'Team members are on the Tieout Firm plan.'}</p>
             <ul className="mt-4 grid gap-3 text-sm">
               {data.members.map((m) => (
                 <li key={m.id} className="flex flex-wrap items-center justify-between gap-2">

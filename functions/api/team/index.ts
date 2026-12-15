@@ -41,7 +41,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const used = await env.DB.prepare(
     "SELECT (SELECT COUNT(*) FROM memberships WHERE org_id = ?1) + (SELECT COUNT(*) FROM team_invites WHERE org_id = ?1 AND accepted_at IS NULL AND expires_at > ?2) AS n"
   ).bind(c.orgId, now).first<{ n: number }>();
-  if ((used?.n ?? 0) >= c.seats) return fail(402, c.seats > 1 ? `Your plan includes ${c.seats} people` : "Team members are on the CloseChase Firm plan");
+  if ((used?.n ?? 0) >= c.seats) return fail(402, c.seats > 1 ? `Your plan includes ${c.seats} people` : "Team members are on the Tieout Firm plan");
   const member = await env.DB.prepare("SELECT 1 AS n FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.org_id = ? AND u.email = ?").bind(c.orgId, email).first();
   if (member) return fail(409, "This person is already on your team");
 
@@ -53,8 +53,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     await sendEmail(env, {
       to: email,
       replyTo: c.user.email,
-      subject: `${c.user.name || c.user.email} invited you to Fincile CloseChase`,
-      text: `${c.user.name || c.user.email} invited you to work on their CloseChase account.\n\nSign up or log in with this email address (${email}), then accept here within 7 days:\n${url}`,
+      subject: `${c.user.name || c.user.email} invited you to Fincile Tieout`,
+      text: `${c.user.name || c.user.email} invited you to work on their Tieout account.\n\nSign up or log in with this email address (${email}), then accept here within 7 days:\n${url}`,
     });
   } catch (error) {
     console.error("invite email failed", error);
