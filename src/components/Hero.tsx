@@ -114,7 +114,7 @@ function TieoutHeading() {
       <div className="wrap flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:gap-10 md:py-9">
         <div>
           <p className="kicker mb-3">For bookkeepers</p>
-          <h1 id="tieout-h" className="display max-w-[22ch] text-[2rem] leading-[1.05] sm:text-[2.5rem] lg:text-[3rem]">
+          <h1 id="tieout-h" className="display max-w-[20ch] text-[2.25rem] leading-[1.05] sm:text-[3rem] lg:text-[4rem]">
             <span className="text-primary">Tieout</span> collects your clients' month-end documents for you.
           </h1>
         </div>
@@ -134,7 +134,7 @@ export default function Hero() {
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
             <p className="kicker mb-6">Shopify payout reconciliation</p>
-            <h2 className="display text-[2.9rem] sm:text-[3.75rem] lg:text-[4.75rem]">
+            <h2 className="display text-[2.25rem] sm:text-[2.75rem] lg:text-[3.25rem]">
               Check Shopify orders against <em className="text-primary">all your gateways at once.</em>
             </h2>
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
