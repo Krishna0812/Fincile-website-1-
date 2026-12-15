@@ -164,7 +164,7 @@ export function WebDashboard() {
                 {current?.name}: up to {current?.orders.toLocaleString('en-US')} orders per file, {current?.runs.toLowerCase()}.
               </p>
               {user.plan !== 'free' && (
-                <p className="mt-4 text-sm text-muted-foreground">To change or cancel your plan, email <a href="mailto:support@getfincile.com" className="link">support@getfincile.com</a>.</p>
+                <p className="mt-4 text-sm text-muted-foreground">Change or cancel your plan on the <Link to="/app/billing" className="link">Billing page</Link>.</p>
               )}
               <div className="mt-5 grid gap-2">
                 {user.plan === 'free' && PLANS.filter((p) => p.monthly > 0).map((p) => (
@@ -176,7 +176,7 @@ export function WebDashboard() {
                     disabled={!!paying}
                     aria-busy={paying === p.id}
                   >
-                    <span>Upgrade to {p.name}</span>
+                    <span>Upgrade to {p.name} (audits and Tieout)</span>
                     <span className="num text-muted-foreground">{paying === p.id ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : `${money(p.monthly)}/mo`}</span>
                   </button>
                 ))}

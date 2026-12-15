@@ -79,12 +79,12 @@ describe('install and log in links', () => {
 });
 
 describe('prices, trial and example claims', () => {
-  it('no old prices; paid plans from $28/month; Free audit plus trial on paid plans', () => {
+  it('no old prices; one plan from $29/month; Free plan plus trial on paid plans', () => {
     const footer = text(show(<Footer />));
     const start = text(show(<EarlyAccess />));
-    for (const t of [footer, start]) expect(t).not.toMatch(/founding|\$29\/month|\$39|\$49|\$99|\$249/i);
-    expect(footer).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(footer).toContain('Start with a free audit. Paid plans from $28/month.');
+    for (const t of [footer, start]) expect(t).not.toMatch(/founding|\$28|\$39|\$44|\$49|\$89|\$249|20% less/i);
+    expect(footer).toContain('Free plan, plus a 14-day free trial on paid plans.');
+    expect(footer).toContain('One plan covers the payout audit and Tieout, from $29/month.');
     expect(footer).not.toContain('free trial on all plans');
   });
 
@@ -136,8 +136,8 @@ describe('prices, trial and example claims', () => {
     }
     // The offer lives in the homepage's own structured data, not the shared shell.
     const offer = JSON.stringify(homeStructuredData());
-    expect(offer).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(offer).toContain('Paid plans from $28/month.');
+    expect(offer).toContain('Free plan, plus a 14-day free trial on paid plans.');
+    expect(offer).toContain('Paid plans from $29/month.');
   });
 });
 

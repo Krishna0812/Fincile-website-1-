@@ -95,9 +95,9 @@ describe("CloseChase billing, webhook to access", () => {
     expect((await plans()).closechase).toBe("pro");
   });
 
-  it("gives Payments access from a Payments product", async () => {
+  it("one plan gives both tools: Growth unlocks the matching Tieout tier", async () => {
     await send(env, "subscription.active", sub({ subscription_id: "sub_p", product_id: "prod_g", metadata: { website_user_id: "u1" } }), "2026-12-14T00:00:00Z");
     expect((await plans()).payments).toBe("growth");
-    expect((await plans()).closechase).toBe("free");
+    expect((await plans()).closechase).toBe("pro");
   });
 });

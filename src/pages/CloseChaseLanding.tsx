@@ -16,7 +16,7 @@ const PLAN_FEATURES: Record<string, string[]> = {
   free: ['1 client', '1 collection a month', 'Secure upload link'],
   solo: ['10 clients', 'Email reminders', 'Monthly completion report'],
   pro: ['30 clients', 'Custom reminder days', 'Custom document types', 'CSV exports and printable reports'],
-  firm: ['75 clients', 'Everything in Pro', 'Up to 5 team members with roles'],
+  firm: ['75 clients', 'Everything in Growth', 'Up to 5 team members with roles'],
 };
 
 export default function CloseChaseLanding() {
@@ -61,7 +61,8 @@ export default function CloseChaseLanding() {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">Files are not scanned for viruses. Read how we handle documents on the <Link to="/security" className="link">Security page</Link>.</p>
+            <p className="mt-6 text-sm text-muted-foreground">Every plan also includes the Shopify payout audit, for one price. <Link to="/pricing" className="link">See all plans</Link></p>
+            <p className="mt-2 text-sm text-muted-foreground">Files are not scanned for viruses. Read how we handle documents on the <Link to="/security" className="link">Security page</Link>.</p>
           </div>
         </section>
       </main>

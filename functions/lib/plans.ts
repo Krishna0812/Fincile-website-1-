@@ -1,5 +1,5 @@
 // Website plans. Limits are enforced server-side only; the UI reads PLAN_INFO from src/lib/plans.ts.
-// Prices are whole dollars, at least 20% below the cheapest competitor at the same order volume (see docs/PRICING_RESEARCH.md).
+// One plan covers the payout audit and Tieout. Prices live in Dodo products and src/lib/site.ts.
 export const PAID_PLANS = ["starter", "growth", "scale"] as const;
 export type PaidPlan = (typeof PAID_PLANS)[number];
 export type Plan = "free" | PaidPlan;
@@ -52,3 +52,8 @@ export const DEFAULT_REMINDER_DAYS = [3, 7, 10];
 export function isPaidPlanFor(product: Product, plan: unknown): boolean {
   return product === "payments" ? isPaidPlan(plan) : isCcPaidPlan(plan);
 }
+
+// One subscription (product "payments") unlocks both tools. Each paid plan maps to a Tieout tier.
+export const TIEOUT_FOR_PLAN: Record<Plan, CcPlan> = { free: "free", starter: "solo", growth: "pro", scale: "firm" };
+const CC_ORDER: CcPlan[] = ["free", "solo", "pro", "firm"];
+export const higherCcPlan = (a: CcPlan, b: CcPlan): CcPlan => (CC_ORDER.indexOf(a) >= CC_ORDER.indexOf(b) ? a : b);

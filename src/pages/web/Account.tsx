@@ -6,11 +6,13 @@ import { useSeoMeta } from '@/lib/seo';
 import { CC_PLANS, PLANS, money } from '@/lib/site';
 import { AppShell, ErrorNote } from './AppShell';
 
-// Account pages: billing (owner/admin) and team (CloseChase Firm seats). All state comes from the API.
+// Account pages: billing (owner/admin) and team (Scale plan seats). All state comes from the API.
+// One plan (product "payments") covers the payout audit and Tieout. A Tieout-only subscription from before
+// the single plan still shows, so its owner can manage or cancel it, but it can no longer be bought.
 
 const PRODUCT_PLANS = {
-  payments: { name: 'Payments', plans: PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
-  closechase: { name: 'Tieout', plans: CC_PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
+  payments: { name: 'Your plan', plans: PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
+  closechase: { name: 'Older Tieout plan', plans: CC_PLANS.map((p) => ({ id: p.id, name: p.name, monthly: p.monthly })) },
 } as const;
 type Product = keyof typeof PRODUCT_PLANS;
 
@@ -78,7 +80,8 @@ export function BillingPage() {
     }
   };
 
-  const products: Product[] = data?.features.closechase ? ['payments', 'closechase'] : ['payments'];
+  const legacyTieout = data?.subscriptions.some((s) => s.product === 'closechase' && s.status !== 'cancelled');
+  const products: Product[] = legacyTieout ? ['payments', 'closechase'] : ['payments'];
   return (
     <AppShell user={me?.user ?? null} closechase={me?.features.closechase}>
       <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Account</h1>
@@ -91,15 +94,16 @@ export function BillingPage() {
           <div className="grid gap-6 md:grid-cols-2">
             {products.map((product) => {
               const sub = data.subscriptions.find((s) => s.product === product);
-              const current = data.entitlements[product];
+              const current = product === 'closechase' ? (sub?.plan ?? 'free') : data.entitlements[product];
               const paid = PRODUCT_PLANS[product].plans.filter((p) => p.monthly > 0);
               const live = sub && sub.status !== 'cancelled' && current !== 'free';
               return (
                 <section key={product} className="panel grid content-start gap-4 p-6" aria-labelledby={`${product}-h`}>
                   <div className="flex items-baseline justify-between gap-3">
                     <h2 id={`${product}-h`} className="text-lg font-semibold">{PRODUCT_PLANS[product].name}</h2>
-                    <span className="chip capitalize">{current}</span>
+                    <span className="chip capitalize">{PRODUCT_PLANS[product].plans.find((p) => p.id === current)?.name ?? current}</span>
                   </div>
+                  {product === 'payments' && <p className="text-sm text-muted-foreground">One plan covers the payout audit and Tieout.</p>}
                   {sub?.status === 'past_due' && sub.grace_until && (
                     <p role="alert" className="text-sm text-destructive">Your last payment failed. Update your card before {new Date(sub.grace_until).toLocaleDateString()} to keep this plan.</p>
                   )}
@@ -134,7 +138,7 @@ export function BillingPage() {
                   ) : (
                     <form className="flex flex-wrap items-end gap-2" onSubmit={(e: FormEvent<HTMLFormElement>) => { e.preventDefault(); checkout(product, String(new FormData(e.currentTarget).get('plan'))); }}>
                       <div className="grid flex-1 gap-2">
-                        <label htmlFor={`buy-${product}`} className="text-sm font-medium">Upgrade</label>
+                        <label htmlFor={`buy-${product}`} className="text-sm font-medium">Choose a plan</label>
                         <select id={`buy-${product}`} name="plan" className="field-input">
                           {paid.map((p) => <option key={p.id} value={p.id}>{p.name}, {money(p.monthly)}/month</option>)}
                         </select>
@@ -152,12 +156,12 @@ export function BillingPage() {
             {data.payments.length === 0 ? <p className="panel p-6 text-sm text-muted-foreground">No payments yet.</p> : (
               <div className="panel overflow-x-auto" tabIndex={0} role="region" aria-label="Payment history, scrolls sideways on small screens">
                 <table className="w-full min-w-[520px] text-left text-sm">
-                  <thead className="font-mono text-[0.74rem] text-muted-foreground"><tr>{['Date', 'Product', 'Type', 'Status', 'Amount'].map((h) => <th key={h} scope="col" className="px-5 py-3 font-medium">{h}</th>)}</tr></thead>
+                  <thead className="font-mono text-[0.74rem] text-muted-foreground"><tr>{['Date', 'For', 'Type', 'Status', 'Amount'].map((h) => <th key={h} scope="col" className="px-5 py-3 font-medium">{h}</th>)}</tr></thead>
                   <tbody>
                     {data.payments.map((p) => (
                       <tr key={p.id} className="border-t border-border">
                         <td className="px-5 py-3">{new Date(p.created_at).toLocaleDateString()}</td>
-                        <td className="px-5 py-3 capitalize">{p.product}</td>
+                        <td className="px-5 py-3">{p.product === 'closechase' ? 'Older Tieout plan' : 'Plan'}</td>
                         <td className="px-5 py-3 capitalize">{p.kind}</td>
                         <td className="px-5 py-3">{p.status}</td>
                         <td className="num px-5 py-3">{p.currency === 'USD' ? formatCents(p.kind === 'refund' ? -p.amount_cents : p.amount_cents) : `${(p.amount_cents / 100).toFixed(2)} ${p.currency}`}</td>

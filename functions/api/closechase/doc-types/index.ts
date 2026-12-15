@@ -14,7 +14,7 @@ export const onRequestGet: Fn = async ({ env, data }) => {
 };
 
 export const onRequestPost: Fn = async ({ request, env, data }) => {
-  if (!CC_LIMITS[data.plan].customDocTypes) return fail(402, "Custom document types are on the Pro and Firm plans");
+  if (!CC_LIMITS[data.plan].customDocTypes) return fail(402, "Custom document types are on the Growth and Scale plans");
   const name = str((await readJson(request))?.name, 80);
   if (!name) return fail(400, "Enter a document type name");
   const id = `custom_${crypto.randomUUID()}`;

@@ -1,6 +1,6 @@
 import type { Env } from "./env";
 import type { WebUser } from "./auth";
-import { isPaidPlanFor, type CcPlan, type Plan, type Product } from "./plans";
+import { higherCcPlan, isPaidPlanFor, TIEOUT_FOR_PLAN, type CcPlan, type Plan, type Product } from "./plans";
 
 // Grace after a failed renewal (Dodo `subscription.on_hold`) before paid features stop.
 export const GRACE_DAYS = 7;
@@ -41,15 +41,16 @@ export function effectivePlan(product: Product, row: SubscriptionRow | null | un
   return "free";
 }
 
-// Server-side entitlements. Payments falls back to the legacy users.plan column when no subscription row exists.
+// Server-side entitlements. One plan (the "payments" row) covers both tools; Tieout follows it.
+// A legacy Tieout-only row still counts, so nobody who paid for it loses access.
+// Payments falls back to the legacy users.plan column when no subscription row exists.
 export async function getEntitlements(env: Env, orgId: string, user: Pick<WebUser, "plan">): Promise<Entitlements> {
   const { results } = await env.DB.prepare("SELECT product, plan, status, grace_until FROM subscriptions WHERE org_id = ?").bind(orgId).all<SubscriptionRow>();
   const find = (p: Product) => results.find((r) => r.product === p);
   const paymentsRow = find("payments");
-  return {
-    payments: (paymentsRow ? effectivePlan("payments", paymentsRow) : user.plan) as Plan,
-    closechase: effectivePlan("closechase", find("closechase")) as CcPlan,
-  };
+  const payments = (paymentsRow ? effectivePlan("payments", paymentsRow) : user.plan) as Plan;
+  const legacyTieout = effectivePlan("closechase", find("closechase")) as CcPlan;
+  return { payments, closechase: higherCcPlan(TIEOUT_FOR_PLAN[payments] ?? "free", legacyTieout) };
 }
 
 export function closechaseEnabled(env: Env): boolean {

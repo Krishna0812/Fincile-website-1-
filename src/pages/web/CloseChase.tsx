@@ -80,7 +80,7 @@ function useCheckout() {
     setPaying(plan);
     setError('');
     try {
-      const { checkoutUrl } = await api<{ checkoutUrl: string }>('/api/billing/checkout', { method: 'POST', body: JSON.stringify({ product: 'closechase', plan }) });
+      const { checkoutUrl } = await api<{ checkoutUrl: string }>('/api/billing/checkout', { method: 'POST', body: JSON.stringify({ plan }) });
       window.location.assign(checkoutUrl);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Checkout is unavailable right now.');
@@ -217,13 +217,13 @@ export function CcHome() {
                 {plan === 'free' ? (
                   <div className="mt-4 grid gap-2">
                     {CC_PLANS.filter((p) => p.monthly > 0).map((p) => (
-                      <button key={p.id} type="button" className="btn btn-ghost justify-between" onClick={() => checkout(p.id)} disabled={!!paying} aria-busy={paying === p.id}>
-                        <span>Upgrade to {p.name} ({p.clients} clients)</span>
-                        <span className="num text-muted-foreground">{paying === p.id ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : `${money(p.monthly)}/mo`}</span>
+                      <button key={p.id} type="button" className="btn btn-ghost justify-between" onClick={() => checkout(p.plan)} disabled={!!paying} aria-busy={paying === p.plan}>
+                        <span>Upgrade to {p.name} ({p.clients} clients, plus payout audits)</span>
+                        <span className="num text-muted-foreground">{paying === p.plan ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : `${money(p.monthly)}/mo`}</span>
                       </button>
                     ))}
                   </div>
-                ) : <p className="mt-4 text-sm text-muted-foreground">To change or cancel your plan, email <a href="mailto:support@getfincile.com" className="link">support@getfincile.com</a>.</p>}
+                ) : <p className="mt-4 text-sm text-muted-foreground">Change or cancel your plan on the <Link to="/app/billing" className="link">Billing page</Link>.</p>}
                 {payError && <div className="mt-3"><ErrorNote>{payError}</ErrorNote></div>}
               </>
             )}

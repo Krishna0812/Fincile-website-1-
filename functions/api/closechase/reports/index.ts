@@ -30,7 +30,7 @@ export const onRequestGet: PagesFunction<Env, string, CcData> = async ({ request
   });
 
   if (q.get("format") === "csv") {
-    if (!CC_LIMITS[data.plan].exports) return fail(402, "CSV and PDF exports are on the Pro and Firm plans");
+    if (!CC_LIMITS[data.plan].exports) return fail(402, "CSV and PDF exports are on the Growth and Scale plans");
     return csvResponse(`closechase-${period}.csv`, [
       ["Client", "Period", "Due", "Accepted", "Required", "Percent", "Complete", "Outstanding", "Overdue"],
       ...rows.map((r) => [r.client, period, r.dueAt.slice(0, 10), r.accepted, r.required, r.percent, r.complete ? "yes" : "no", r.outstanding.join("; "), r.overdue.join("; ")]),

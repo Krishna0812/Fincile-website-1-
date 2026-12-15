@@ -5,14 +5,14 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useSeoMeta } from '@/lib/seo';
 import { useReveal } from '@/hooks/use-animations';
-import { CLOSECHASE_LAUNCHED, COMPETITORS, PLANS, TRIAL_LINE, money } from '@/lib/site';
+import { PLANS, TRIAL_LINE, money } from '@/lib/site';
 
 const STEPS = [100, 250, 500, 1000, 2000, 4000, 8000];
 
 export default function Pricing() {
   useSeoMeta({
     title: 'Pricing | Fincile Shopify Payout Reconciliation',
-    description: 'Fincile plans from $28/month, at least 20% below the cheapest comparable tool at every order volume. Free audit up to 100 orders, 14-day free trial on paid plans.',
+    description: 'One Fincile plan covers Shopify payout audits and Tieout document collection. From $29/month, free plan for 100 orders and 1 client, 14-day free trial on paid plans.',
     path: '/pricing',
   });
   useReveal();
@@ -27,9 +27,9 @@ export default function Pricing() {
         <section className="pb-16 pt-14 md:pt-20">
           <div className="wrap">
             <h1 className="display max-w-[18ch] text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.6rem]">
-              Pricing that costs 20% less than the cheapest alternative.
+              One plan. Payout audit and Tieout together.
             </h1>
-            <p className="mt-5 max-w-[56ch] text-lg text-muted-foreground">Start with a free audit. Pay only when you need more orders or more audits. {TRIAL_LINE}</p>
+            <p className="mt-5 max-w-[56ch] text-lg text-muted-foreground">Every plan includes both tools. Pick a plan by your monthly orders or your number of clients. {TRIAL_LINE}</p>
 
             <div className="panel mt-10 grid gap-6 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
               <div>
@@ -73,17 +73,23 @@ export default function Pricing() {
                     <span className="num text-[2.4rem] font-medium tracking-[-0.03em]">{money(p.monthly)}</span>
                     <span className="text-muted-foreground">{p.monthly ? ' /month' : ''}</span>
                   </p>
-                  <ul className="mt-6 grid gap-2.5 text-[0.94rem]">
+                  <p className="mt-6 text-sm font-semibold">Payout audit</p>
+                  <ul className="mt-2 grid gap-2.5 text-[0.94rem]">
                     <li className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />Up to {p.orders.toLocaleString('en-US')} orders per audit</li>
                     <li className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />{p.runs}</li>
                     <li className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />CSV export of every finding</li>
-                    {p.monthly > 0 && <li className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />14-day free trial</li>}
                   </ul>
+                  <p className="mt-5 text-sm font-semibold">Tieout</p>
+                  <ul className="mt-2 grid gap-2.5 text-[0.94rem]">
+                    <li className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />{p.clients} active client{p.clients === 1 ? '' : 's'}</li>
+                    {p.tieout.map((f) => <li key={f} className="flex gap-2.5"><Check size={18} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />{f}</li>)}
+                  </ul>
+                  {p.monthly > 0 && <p className="mt-5 text-sm text-muted-foreground">14-day free trial</p>}
                   <Link
                     to={p.monthly ? `/app?upgrade=${p.id}` : '/signup'}
                     className={`btn mt-8 w-full ${on ? 'btn-primary' : 'btn-ghost'}`}
                   >
-                    {p.monthly ? `Choose ${p.name}` : 'Start free audit'} <ArrowRight size={18} className="arrow" aria-hidden="true" />
+                    {p.monthly ? `Choose ${p.name}` : 'Start free'} <ArrowRight size={18} className="arrow" aria-hidden="true" />
                   </Link>
                 </article>
               );
@@ -91,54 +97,12 @@ export default function Pricing() {
           </div>
         </section>
 
-        {CLOSECHASE_LAUNCHED && (
-          <section className="border-t border-border py-14" aria-labelledby="bookkeepers-h">
-            <div className="wrap flex flex-wrap items-center justify-between gap-6">
-              <div className="max-w-[60ch]">
-                <h2 id="bookkeepers-h" className="text-xl font-semibold">Bookkeeper chasing clients for documents?</h2>
-                <p className="mt-2 text-muted-foreground">Tieout sends each client a checklist and a secure upload link, and reminds them until month-end documents arrive. Free for 1 client.</p>
-              </div>
-              <Link to="/tieout" className="btn btn-ghost">See Tieout <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
-            </div>
-          </section>
-        )}
-
-        <section className="border-t border-border py-24" aria-labelledby="compare-h">
-          <div className="wrap">
-            <div className="max-w-[720px]" data-reveal>
-              <h2 id="compare-h" className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.25rem]">How we set these prices.</h2>
-              <p className="mt-4 text-muted-foreground">
-                Each paid plan is at least 20% below the cheapest of these tools at the same monthly order volume. List prices, monthly billing, US dollars, checked on {COMPETITORS.checked}. They post your books to Xero or QuickBooks; Fincile audits payouts for errors, so the match is close, not identical.
-              </p>
-            </div>
-            <div className="mt-10 overflow-x-auto" data-reveal tabIndex={0} role="region" aria-label="Price comparison table">
-              <table className="w-full min-w-[640px] text-left text-[0.95rem]">
-                <caption className="sr-only">Monthly prices by order volume</caption>
-                <thead className="font-mono text-[0.76rem] text-muted-foreground">
-                  <tr className="border-b border-border">
-                    <th scope="col" className="py-3 pr-4 font-medium">Orders a month</th>
-                    <th scope="col" className="py-3 pr-4 text-right font-medium">A2X</th>
-                    <th scope="col" className="py-3 pr-4 text-right font-medium">Synder</th>
-                    <th scope="col" className="py-3 pr-4 text-right font-medium">Link My Books</th>
-                    <th scope="col" className="py-3 text-right font-medium text-foreground">Fincile</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPETITORS.rows.map((r) => {
-                    const plan = PLANS.find((p) => p.id === r.plan)!;
-                    return (
-                      <tr key={r.plan} className="border-b border-border">
-                        <th scope="row" className="num py-4 pr-4 font-normal">{r.orders.toLocaleString('en-US')}</th>
-                        <td className="num py-4 pr-4 text-right text-muted-foreground">${r.a2x}</td>
-                        <td className="num py-4 pr-4 text-right text-muted-foreground">${r.synder}</td>
-                        <td className="num py-4 pr-4 text-right text-muted-foreground">${r.linkMyBooks}</td>
-                        <td className="num py-4 text-right font-medium text-accent-foreground">{money(plan.monthly)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+        <section className="border-t border-border py-14" aria-labelledby="faq-h">
+          <div className="wrap max-w-[720px]">
+            <h2 id="faq-h" className="text-xl font-semibold">What am I paying for?</h2>
+            <p className="mt-2 text-muted-foreground">
+              One monthly price for both tools. The payout audit checks your Shopify payouts against your orders. <Link to="/tieout" className="link">Tieout</Link> collects month-end documents from your clients. You get one bill, one checkout and one billing page.
+            </p>
           </div>
         </section>
       </main>

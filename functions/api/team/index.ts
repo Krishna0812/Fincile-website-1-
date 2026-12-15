@@ -41,7 +41,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const used = await env.DB.prepare(
     "SELECT (SELECT COUNT(*) FROM memberships WHERE org_id = ?1) + (SELECT COUNT(*) FROM team_invites WHERE org_id = ?1 AND accepted_at IS NULL AND expires_at > ?2) AS n"
   ).bind(c.orgId, now).first<{ n: number }>();
-  if ((used?.n ?? 0) >= c.seats) return fail(402, c.seats > 1 ? `Your plan includes ${c.seats} people` : "Team members are on the Tieout Firm plan");
+  if ((used?.n ?? 0) >= c.seats) return fail(402, c.seats > 1 ? `Your plan includes ${c.seats} people` : "Team members are on the Scale plan");
   const member = await env.DB.prepare("SELECT 1 AS n FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.org_id = ? AND u.email = ?").bind(c.orgId, email).first();
   if (member) return fail(409, "This person is already on your team");
 
