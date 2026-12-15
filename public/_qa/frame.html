@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>QA frame</title>
+<style>body{margin:0;background:#ddd;font:14px system-ui;display:flex;gap:24px;padding:16px;align-items:flex-start}iframe{border:0;background:#fff;box-shadow:0 0 0 1px #999}p{margin:0 0 8px}</style></head>
+<body><div><p id="l"></p><iframe id="f" width="375" height="812" title="375 px preview"></iframe></div>
+<script>const q=new URLSearchParams(location.search),s=q.get("src")||"/",w=+(q.get("w")||375),h=+(q.get("h")||812);
+if(!s.startsWith("/"))throw new Error("same-origin paths only");const f=document.getElementById("f");f.width=w;f.height=h;f.src=s;document.getElementById("l").textContent=w+" px: "+s;</script></body></html>

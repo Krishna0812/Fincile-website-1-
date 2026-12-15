@@ -5,8 +5,8 @@
 /* Fincile design tokens ("Warm Ledger", Dec 2026 redesign).
    Structure follows cloaked.com: warm cream canvas, warm near-black ink, editorial serif headings,
    pill controls, large soft panels, one dark contrast band per page. Brand green stays the only action colour.
-   Contrast (checked with scripts/contrast-check.mjs): ink/canvas 18.0, muted/canvas 5.4, muted/card-2 5.0,
-   accent/canvas 5.0, white-on-accent 5.3, input border/canvas 3.2; dark: muted 7.6, accent 9.6. */
+   Contrast: run `node scripts/contrast-check.mjs`. Lowest light pairs: muted on card-2 4.9, accent on canvas 5.1,
+   input border 3.4; dark: input border 3.1, muted 6.9. Every text pair is at least 4.5:1. */
 @layer base {
   :root {
     --background: 45 60% 96%;        /* #FBF8EF canvas */
@@ -78,7 +78,7 @@
     --destructive-foreground: 44 35% 6%;
     --success: 157 60% 57%;
     --border: 46 29% 17%;            /* #38321F */
-    --input: 44 14% 37%;
+    --input: 44 14% 41%;
     --ring: 45 40% 92%;
     --navy: 45 40% 92%;
     --navy-light: 46 29% 17%;
@@ -243,8 +243,8 @@
   }
 }
 
-/* Scroll reveal: content is visible by default. Where the browser supports scroll-driven
-   animation, sections ease in as they enter. No JS gate, so prerender, print and headless show everything. */
+/* Scroll reveal: movement only, never opacity, so content is fully visible in every state
+   (before entry, in full-page captures, print and headless). No JS gate. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     [data-reveal] {
@@ -253,7 +253,7 @@
       animation-range: entry 0% entry 35%;
     }
     @keyframes reveal {
-      from { opacity: 0; transform: translateY(18px); }
+      from { transform: translateY(22px); }
     }
   }
   .skeleton {
