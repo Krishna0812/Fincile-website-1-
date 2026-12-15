@@ -17,7 +17,6 @@ Each gateway is read from its payout CSV export; the format is detected automati
 
 ## Pages
 - Homepage: https://www.getfincile.com/
-- Pricing: https://www.getfincile.com/pricing
 - Tieout (document collection for bookkeepers): https://www.getfincile.com/tieout
 - About: https://www.getfincile.com/about
 - Sign up: https://www.getfincile.com/signup
@@ -49,7 +48,7 @@ Fincile is an audit tool. It checks whether the payments behind your Shopify ord
 Shopify merchants who take payments through Stripe, PayPal or other gateways, and the bookkeepers and accountants who reconcile those stores.
 
 ## Offer
-Free audit plan, plus a 14-day free trial on paid plans. Start with a free audit. Paid plans from $28/month.
+Fincile is free to use. No card needed.
 Start: https://www.getfincile.com/signup
 
 ## Usage

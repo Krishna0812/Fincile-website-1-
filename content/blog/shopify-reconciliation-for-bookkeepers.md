@@ -34,7 +34,7 @@ Many payout checking apps install inside the client's Shopify store. That means 
 
 [Fincile](/) works from CSV files instead. You upload the client's orders export and up to 5 payout files, one per gateway, in a single audit. It lists every order that doesn't match. There is nothing to install in the client's store, and Fincile holds no store or gateway passwords. It doesn't post to QuickBooks or Xero, so it fits next to the sync tool you already use.
 
-You can [try it with a free audit](/pricing) on one client month.
+You can [try it with a free audit](/signup) on one client month.
 
 ## Related guides
 

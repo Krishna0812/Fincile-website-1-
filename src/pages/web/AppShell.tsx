@@ -6,9 +6,9 @@ import { api, type WebUser } from '@/lib/webApi';
 /** Frame for signed-in pages. `user` is null while the session loads. */
 const navLink = 'rounded-lg px-2 py-2 sm:px-3 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground';
 
-/** `closechase` shows the product switcher (feature flag); `plan` overrides the plan chip for the current product. */
-export function AppShell({ user, children, closechase, plan, product = 'payments' }: {
-  user: WebUser | null; children: React.ReactNode; closechase?: boolean; plan?: string; product?: 'payments' | 'closechase';
+/** `closechase` shows the product switcher (feature flag). */
+export function AppShell({ user, children, closechase, product = 'payments' }: {
+  user: WebUser | null; children: React.ReactNode; closechase?: boolean; product?: 'payments' | 'closechase';
 }) {
   const navigate = useNavigate();
   const logout = async () => {
@@ -30,8 +30,7 @@ export function AppShell({ user, children, closechase, plan, product = 'payments
           )}
           {user?.role === 'admin' && <Link to="/admin" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground">Admin</Link>}
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
-            {user ? <span className="chip hidden capitalize sm:inline-flex">{plan ?? user.plan}</span> : <span className="skeleton hidden h-6 w-14 sm:block" />}
-            <Link to="/app/billing" className="btn btn-ghost btn-sm px-2 sm:px-3"><Settings size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Account</span></Link>
+            <Link to="/app/team" className="btn btn-ghost btn-sm px-2 sm:px-3"><Settings size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Account</span></Link>
             <button type="button" onClick={logout} className="btn btn-ghost btn-sm px-2 sm:px-3"><LogOut size={16} aria-hidden="true" /><span className="sr-only sm:not-sr-only">Log out</span></button>
           </div>
         </nav>

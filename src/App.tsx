@@ -19,7 +19,6 @@ const Roadmap = lazy(() => import("./pages/Roadmap.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const SecurityPage = lazy(() => import("./pages/SecurityPage.tsx"));
 const CloseChaseLanding = lazy(() => import("./pages/CloseChaseLanding.tsx"));
-const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Terms = lazy(() => import("./pages/Terms.tsx"));
 const WebAuth = lazy(() => import("./pages/web/WebAuth.tsx").then((m) => ({ default: m.WebAuth })));
@@ -29,7 +28,6 @@ const CcHome = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ de
 const CcClient = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcClient })));
 const CcCycle = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcCycle })));
 const CcReports = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcReports })));
-const BillingPage = lazy(() => import("./pages/web/Account.tsx").then((m) => ({ default: m.BillingPage })));
 const TeamPage = lazy(() => import("./pages/web/Account.tsx").then((m) => ({ default: m.TeamPage })));
 const UploadPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.UploadPage })));
 const ResetPage = lazy(() => import("./pages/web/Public.tsx").then((m) => ({ default: m.ResetPage })));
@@ -45,7 +43,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/payments" element={<Index />} />
-          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/pricing" element={<Navigate to="/" replace />} />
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/roadmap" element={<Roadmap />} />
           {CLOSECHASE_LAUNCHED && <Route path="/tieout" element={<CloseChaseLanding />} />}
@@ -71,7 +69,7 @@ const App = () => (
           <Route path="/app/closechase/clients/:id" element={<CcClient />} />
           <Route path="/app/closechase/cycles/:id" element={<CcCycle />} />
           <Route path="/app/closechase/reports" element={<CcReports />} />
-          <Route path="/app/billing" element={<BillingPage />} />
+          <Route path="/app/billing" element={<Navigate to="/app/team" replace />} />
           <Route path="/app/team" element={<TeamPage />} />
           <Route path="/upload/:token" element={<UploadPage />} />
           <Route path="/reset" element={<ResetPage />} />

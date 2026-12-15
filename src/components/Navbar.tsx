@@ -8,7 +8,6 @@ import { CLOSECHASE_LAUNCHED } from '@/lib/site';
 const links = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'What we detect', href: '/#what-we-detect' },
-  { label: 'Pricing', href: '/pricing', route: true },
   // Tieout (code name closechase), the bookkeeper product: one click from every page.
   ...(CLOSECHASE_LAUNCHED ? [{ label: 'For bookkeepers', href: '/tieout', route: true }] : []),
   { label: 'Security', href: '/#security' },

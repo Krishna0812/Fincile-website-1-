@@ -1,5 +1,5 @@
 import { SITE_URL, combineSchemas } from '@/lib/seo';
-import { PAID_PLANS_FROM, TRIAL_LINE } from '@/lib/site';
+import { FREE_LINE } from '@/lib/site';
 import { faqs } from '@/lib/faqs';
 
 export const HOME_TITLE = 'Shopify Payout Reconciliation for Every Gateway | Fincile';
@@ -21,7 +21,7 @@ export function homeStructuredData() {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
-        description: `${TRIAL_LINE} Paid plans from ${PAID_PLANS_FROM}.`,
+        description: FREE_LINE,
       },
       featureList: [
         'Shopify payout reconciliation',

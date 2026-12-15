@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Check, Copy, Download, Loader2, Printer, ShieldAlert } from 'lucide-react';
 import { api, ApiError, type Me } from '@/lib/webApi';
 import { useSeoMeta } from '@/lib/seo';
-import { CC_PLANS, money } from '@/lib/site';
+import { CC_PLANS } from '@/lib/site';
 import { AppShell, ErrorNote } from './AppShell';
 import { useMe } from '@/lib/useMe';
 
@@ -36,7 +36,7 @@ const kb = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024)
 
 function Shell({ me, children }: { me: Me | null; children: React.ReactNode }) {
   return (
-    <AppShell user={me?.user ?? null} closechase product="closechase" plan={me?.entitlements.closechase}>
+    <AppShell user={me?.user ?? null} closechase product="closechase">
       {me && !me.features.closechase ? <p className="text-muted-foreground">Tieout is not available yet.</p> : children}
     </AppShell>
   );
@@ -73,28 +73,10 @@ function Checklist({ docTypes, selected, onChange }: { docTypes: DocType[]; sele
   );
 }
 
-function useCheckout() {
-  const [paying, setPaying] = useState('');
-  const [error, setError] = useState('');
-  const checkout = async (plan: string) => {
-    setPaying(plan);
-    setError('');
-    try {
-      const { checkoutUrl } = await api<{ checkoutUrl: string }>('/api/billing/checkout', { method: 'POST', body: JSON.stringify({ product: 'closechase', plan }) });
-      window.location.assign(checkoutUrl);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Checkout is unavailable right now.');
-      setPaying('');
-    }
-  };
-  return { paying, error, checkout };
-}
-
 // ---------- Dashboard: /app/closechase ----------
 export function CcHome() {
   useSeoMeta({ title: 'Tieout | Fincile', description: 'Your Tieout dashboard.', path: '/app/closechase', noindex: true });
   const { me, error: meError } = useMe();
-  const [params] = useSearchParams();
   const [from, setFrom] = useState(thisMonth());
   const [to, setTo] = useState(thisMonth());
   const [dash, setDash] = useState<{ stats: Record<string, number>; activity: Activity[] } | null>(null);
@@ -103,7 +85,6 @@ export function CcHome() {
   const [selected, setSelected] = useState<Set<string>>(new Set(['bank_statements', 'credit_card_statements', 'sales_invoices', 'expense_receipts']));
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const { paying, error: payError, checkout } = useCheckout();
 
   const load = useCallback(async () => {
     try {
@@ -157,7 +138,7 @@ export function CcHome() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Tieout</h1>
-          <p className="mt-1 text-sm"><Link to="/app/closechase/reports" className="link">Monthly reports</Link></p>
+          {plan && plan !== 'free' && <p className="mt-1 text-sm"><Link to="/app/closechase/reports" className="link">Monthly reports</Link></p>}
         </div>
         <div className="flex flex-wrap items-end gap-3 text-sm">
           <label className="grid gap-1">From<input type="month" className="field-input" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
@@ -165,7 +146,6 @@ export function CcHome() {
         </div>
       </div>
       {(meError || error) && <div className="mt-6"><ErrorNote>{meError || error}</ErrorNote></div>}
-      {params.get('billing') === 'return' && <p role="status" className="mt-6 rounded-lg bg-accent px-3.5 py-3 text-sm text-accent-foreground">Thanks. Your plan updates here as soon as Dodo Payments confirms it, usually within a minute.</p>}
 
       <section aria-label="Totals for the selected months" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {tiles.map(([label, value]) => (
@@ -208,24 +188,11 @@ export function CcHome() {
 
         <div className="grid content-start gap-6">
           <section className="panel p-6" aria-labelledby="plan-h">
-            <h2 id="plan-h" className="text-lg font-semibold">Plan</h2>
+            <h2 id="plan-h" className="text-lg font-semibold">Your limits</h2>
             {!plan ? <span className="skeleton mt-3 block h-5 w-40" /> : (
-              <>
-                <p className="mt-2 text-muted-foreground">
-                  {CC_PLANS.find((p) => p.id === plan)?.name}: up to {CC_PLANS.find((p) => p.id === plan)?.clients} active client{plan === 'free' ? '' : 's'}.
-                </p>
-                {plan === 'free' ? (
-                  <div className="mt-4 grid gap-2">
-                    {CC_PLANS.filter((p) => p.monthly > 0).map((p) => (
-                      <button key={p.id} type="button" className="btn btn-ghost justify-between" onClick={() => checkout(p.id)} disabled={!!paying} aria-busy={paying === p.id}>
-                        <span>Upgrade to {p.name} ({p.clients} clients)</span>
-                        <span className="num text-muted-foreground">{paying === p.id ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : `${money(p.monthly)}/mo`}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : <p className="mt-4 text-sm text-muted-foreground">To change or cancel your plan, email <a href="mailto:support@getfincile.com" className="link">support@getfincile.com</a>.</p>}
-                {payError && <div className="mt-3"><ErrorNote>{payError}</ErrorNote></div>}
-              </>
+              <p className="mt-2 text-muted-foreground">
+                Up to {CC_PLANS.find((p) => p.id === plan)?.clients} active client{plan === 'free' ? '' : 's'}. Free to use.
+              </p>
             )}
           </section>
 
@@ -411,7 +378,7 @@ export function CcClient() {
                 <div className="grid gap-2">
                   <label htmlFor="r-days" className="text-sm font-medium">Days after the request</label>
                   <input id="r-days" name="days" className="field-input" defaultValue={data.reminders.days.join(', ')} disabled={!data.reminders.canCustomize} aria-describedby="r-help" />
-                  <p id="r-help" className="text-sm text-muted-foreground">{data.reminders.canCustomize ? 'Up to 5 numbers between 1 and 60, separated by commas.' : 'Custom days are on the Pro and Firm plans.'}</p>
+                  <p id="r-help" className="text-sm text-muted-foreground">{data.reminders.canCustomize ? 'Up to 5 numbers between 1 and 60, separated by commas.' : 'Custom days are not available on this account.'}</p>
                 </div>
                 <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="paused" className="size-4 accent-[hsl(var(--primary))]" defaultChecked={data.reminders.paused} disabled={!data.reminders.canCustomize} /> Pause reminders for this client</label>
                 {data.reminders.canCustomize && <button type="submit" className="btn btn-ghost justify-self-start" disabled={!!busy} aria-busy={busy === 'rem'}>Save reminders</button>}
@@ -655,7 +622,7 @@ export function CcReports() {
     setError('');
     api<Report>(`/api/closechase/reports?period=${period}`).then(setData).catch((e) => {
       setData(null);
-      setError(e instanceof ApiError && e.status === 402 ? 'Monthly reports are on the Solo plan and above.' : e instanceof Error ? e.message : 'Could not load the report.');
+      setError(e instanceof ApiError && e.status === 402 ? 'Monthly reports are not available on this account.' : e instanceof Error ? e.message : 'Could not load the report.');
     });
   }, [me, period]);
 

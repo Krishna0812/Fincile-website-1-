@@ -12,7 +12,6 @@ const sections = [
         <li><strong>Account details:</strong> your email address, an optional name, and your password stored only as a salted PBKDF2 hash.</li>
         <li><strong>Audit results:</strong> when you run an audit, we keep the report summary and the list of exceptions (order IDs, dates, amounts, gateway and notes for each finding).</li>
         <li><strong>Uploaded files:</strong> your Shopify orders export and gateway payout export are processed in memory during the run and are <strong>not stored</strong>.</li>
-        <li><strong>Billing status:</strong> your plan and subscription status. Card details go to Dodo Payments and never reach us.</li>
         <li><strong>Audit requests:</strong> if you use the "Request an audit" form, the name, email, store URL, order volume, gateway and message you enter.</li>
         <li><strong>Usage data:</strong> pages viewed and basic device data through Google Analytics, and standard request logs kept by our host.</li>
       </ul>
@@ -46,7 +45,6 @@ const sections = [
         <p>These companies process data for us, only to provide their service:</p>
         <ul>
           <li><strong>Cloudflare</strong>: hosting, server code and our database.</li>
-          <li><strong>Dodo Payments</strong>: subscription checkout and billing.</li>
           <li><strong>Resend</strong>: delivers audit-request emails to our team.</li>
           <li><strong>HubSpot</strong> and <strong>Klaviyo</strong>: store audit-request contacts so we can follow up.</li>
           <li><strong>Google Analytics</strong>: website analytics.</li>
@@ -84,5 +82,5 @@ const sections = [
 
 export default function Privacy() {
   useSeoMeta({ title: 'Privacy policy | Fincile', description: 'What Fincile collects, why, who processes it and how to delete it.', path: '/privacy' });
-  return <LegalPage title="Privacy policy" intro="Fincile keeps as little as it can: your account, your audit results and your billing status. Uploaded files are not stored." sections={sections} />;
+  return <LegalPage title="Privacy policy" intro="Fincile keeps as little as it can: your account and your audit results. Uploaded files are not stored." sections={sections} />;
 }
