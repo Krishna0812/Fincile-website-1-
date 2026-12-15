@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import mark from '@/assets/fincile-mark.webp';
 import { api } from '@/lib/webApi';
+import { CLOSECHASE_LAUNCHED } from '@/lib/site';
 
 const links = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'What we detect', href: '/#what-we-detect' },
   { label: 'Pricing', href: '/pricing', route: true },
+  // CloseChase, the bookkeeper product: one click from every page.
+  ...(CLOSECHASE_LAUNCHED ? [{ label: 'For bookkeepers', href: '/closechase', route: true }] : []),
   { label: 'Security', href: '/#security' },
   { label: 'Blog', href: '/blog', route: true },
 ];

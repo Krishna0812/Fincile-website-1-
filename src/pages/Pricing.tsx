@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useSeoMeta } from '@/lib/seo';
 import { useReveal } from '@/hooks/use-animations';
-import { COMPETITORS, PLANS, TRIAL_LINE, money } from '@/lib/site';
+import { CLOSECHASE_LAUNCHED, COMPETITORS, PLANS, TRIAL_LINE, money } from '@/lib/site';
 
 const STEPS = [100, 250, 500, 1000, 2000, 4000, 8000];
 
@@ -90,6 +90,18 @@ export default function Pricing() {
             })}
           </div>
         </section>
+
+        {CLOSECHASE_LAUNCHED && (
+          <section className="border-t border-border py-14" aria-labelledby="bookkeepers-h">
+            <div className="wrap flex flex-wrap items-center justify-between gap-6">
+              <div className="max-w-[60ch]">
+                <h2 id="bookkeepers-h" className="text-xl font-semibold">Bookkeeper chasing clients for documents?</h2>
+                <p className="mt-2 text-muted-foreground">CloseChase sends each client a checklist and a secure upload link, and reminds them until month-end documents arrive. Free for 1 client.</p>
+              </div>
+              <Link to="/closechase" className="btn btn-ghost">See CloseChase <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
+            </div>
+          </section>
+        )}
 
         <section className="border-t border-border py-24" aria-labelledby="compare-h">
           <div className="wrap">

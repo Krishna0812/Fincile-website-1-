@@ -162,6 +162,15 @@ describe('platform pages', () => {
     expect(text(show(<Footer />))).not.toMatch(/CloseChase/);
   });
 
+  it('once launched, CloseChase is one click from the nav, footer and pricing page', async () => {
+    const { CLOSECHASE_LAUNCHED } = await import('@/lib/site');
+    if (!CLOSECHASE_LAUNCHED) return;
+    expect(links(show(<Navbar />))).toContainEqual({ text: 'For bookkeepers', href: '/closechase' });
+    expect(links(show(<Footer />))).toContainEqual({ text: 'CloseChase for bookkeepers', href: '/closechase' });
+    const { default: Pricing } = await import('@/pages/Pricing');
+    expect(links(show(<Pricing />)).some((l) => l.href === '/closechase')).toBe(true);
+  });
+
   it('CloseChase landing names the virus-scan limit and the agreed prices', async () => {
     const { default: CloseChaseLanding } = await import('@/pages/CloseChaseLanding');
     const t = text(show(<CloseChaseLanding />));

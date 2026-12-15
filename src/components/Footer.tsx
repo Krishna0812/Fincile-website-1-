@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Brand } from './Navbar';
 import ServiceTerms from './ServiceTerms';
-import { PRICING_LINE, TRIAL_LINE } from '@/lib/site';
+import { CLOSECHASE_LAUNCHED, PRICING_LINE, TRIAL_LINE } from '@/lib/site';
 
 const cols = [
-  { h: 'Product', links: [['How it works', '/#how-it-works'], ['What we detect', '/#what-we-detect'], ['Pricing', '/pricing'], ['Security', '/security'], ['Roadmap', '/roadmap'], ['Log in', '/login']] },
-  { h: 'Resources', links: [['About', '/about'], ['Blog', '/blog'], ['Shopify reconciliation software', '/blog/shopify-reconciliation-software'], ['Payout reconciliation guide', '/blog/reconcile-shopify-payouts'], ['Multiple payment gateways', '/blog/shopify-multiple-payment-gateways-reconciliation'], ['For bookkeepers', '/blog/shopify-reconciliation-for-bookkeepers']] },
+  { h: 'Product', links: [['How it works', '/#how-it-works'], ['What we detect', '/#what-we-detect'], ['Pricing', '/pricing'], ...(CLOSECHASE_LAUNCHED ? [['CloseChase for bookkeepers', '/closechase']] : []), ['Security', '/security'], ['Roadmap', '/roadmap'], ['Log in', '/login']] },
+  { h: 'Resources', links: [['About', '/about'], ['Blog', '/blog'], ['Shopify reconciliation software', '/blog/shopify-reconciliation-software'], ['Payout reconciliation guide', '/blog/reconcile-shopify-payouts'], ['Multiple payment gateways', '/blog/shopify-multiple-payment-gateways-reconciliation'], ['Reconciliation for bookkeepers', '/blog/shopify-reconciliation-for-bookkeepers']] },
   { h: 'Contact', links: [['support@getfincile.com', 'mailto:support@getfincile.com'], ['Request an audit', '/#contact']] },
   { h: 'Legal', links: [['Privacy policy', '/privacy'], ['Terms of service', '/terms']] },
 ];
