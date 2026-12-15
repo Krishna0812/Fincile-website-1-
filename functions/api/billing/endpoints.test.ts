@@ -80,3 +80,13 @@ describe("GET /api/billing/invoice", () => {
     expect((await call(invoice, "https://x/api/billing/invoice?id=pay_mine")).status).toBe(403);
   });
 });
+
+describe("GET /api/billing", () => {
+  it("fills in renewal dates once for a subscription saved before dates were stored", async () => {
+    const { onRequestGet: billing } = await import("./index");
+    db.prepare("INSERT INTO subscriptions (org_id, product, plan, status, dodo_subscription_id, cancel_at_period_end, updated_at) VALUES ('org_u1', 'payments', 'starter', 'active', 'sub_abc123', 0, '2026-12-14')").run();
+    const body = await (await call(billing, "https://x/api/billing")).json() as { summary: { state: string; date: string } };
+    expect(body.summary.state).toBe("trialing");
+    expect(db.prepare("SELECT COUNT(*) AS n FROM billing_periods WHERE org_id = 'org_u1'").get()).toEqual({ n: 1 });
+  });
+});
