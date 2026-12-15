@@ -54,15 +54,10 @@ Tokens live in `src/index.css` as HSL variables that Tailwind and shadcn read.
   `prefers-reduced-motion: no-preference`. Content is visible by default, so nothing waits on JavaScript.
 - **Contrast:** `npm run contrast` checks every text and control pair in both themes against WCAG AA and exits with an error if one misses.
 
-### QA pages (remove before merging to main)
+### QA pages
 
-`public/_qa/` holds temporary review pages for the redesign branch:
-
-- `frame.html?src=/path&w=375` renders any same-origin page at a fixed width and reports sideways overflow.
-- `subsync/` holds static snapshots of the redesigned Subsync Worker pages (landing, guide, privacy, settings with
-  warnings, settings empty, 404, sign-in error).
-
-Delete the whole `public/_qa/` folder before the branch merges, so it never ships to getfincile.com.
+During the redesign, `public/_qa/` held a fixed-width preview frame and static Subsync snapshots for review. They were
+removed before the merge to main and live only in the `redesign/warm-editorial` branch history.
 
 ### Subsync (subsync.getfincile.com)
 
