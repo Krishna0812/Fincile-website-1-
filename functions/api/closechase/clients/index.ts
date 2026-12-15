@@ -28,7 +28,7 @@ export const onRequestPost: Fn = async ({ request, env, data }) => {
   // shortcut: count-then-insert, two parallel creates at the limit can both pass; add a guarded INSERT if that matters.
   const limit = CC_LIMITS[data.plan].activeClients;
   if ((await activeClientCount(env, data.orgId)) >= limit) {
-    return fail(402, `This account includes ${limit} active client${limit === 1 ? "" : "s"}. Archive a client to add another.`);
+    return fail(402, `Your ${data.plan} plan includes ${limit} active client${limit === 1 ? "" : "s"}. Upgrade or archive a client.`);
   }
 
   const ids = Array.isArray(body.requirements) ? body.requirements.map(String).slice(0, 50) : [];

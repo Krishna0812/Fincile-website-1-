@@ -52,7 +52,3 @@ export const DEFAULT_REMINDER_DAYS = [3, 7, 10];
 export function isPaidPlanFor(product: Product, plan: unknown): boolean {
   return product === "payments" ? isPaidPlan(plan) : isCcPaidPlan(plan);
 }
-
-// Payments are switched off: there is no checkout, so every account gets these plans at no cost.
-// To change what everyone gets, change these two lines (limits above still apply).
-export const OPEN_ACCESS: { payments: Plan; closechase: CcPlan } = { payments: "free", closechase: "free" };

@@ -50,7 +50,7 @@ export const onRequestPatch: Fn = async ({ request, env, data, params }) => {
   if (body.archived === true && !archivedAt) archivedAt = new Date().toISOString();
   if (body.archived === false && archivedAt) {
     const limit = CC_LIMITS[data.plan].activeClients;
-    if ((await activeClientCount(env, data.orgId)) >= limit) return fail(402, `This account includes ${limit} active clients. Archive another client first.`);
+    if ((await activeClientCount(env, data.orgId)) >= limit) return fail(402, `Your ${data.plan} plan includes ${limit} active clients. Upgrade or archive another client.`);
     archivedAt = null;
   }
 
@@ -72,7 +72,7 @@ export const onRequestPatch: Fn = async ({ request, env, data, params }) => {
     for (const d of docs.keys()) stmts.push(env.DB.prepare("INSERT INTO cc_client_requirements (client_id, org_id, doc_type_id) VALUES (?, ?, ?)").bind(client.id, data.orgId, d));
   }
   if (body.reminderDays !== undefined || body.remindersPaused !== undefined) {
-    if (!CC_LIMITS[data.plan].customReminders) return fail(402, "Custom reminder schedules are not available on this account");
+    if (!CC_LIMITS[data.plan].customReminders) return fail(402, "Custom reminder schedules are on the Pro and Firm plans");
     const days = body.reminderDays === undefined ? DEFAULT_REMINDER_DAYS : parseDays(body.reminderDays);
     if (!days) return fail(400, "Reminder days must be 1 to 6 whole numbers between 1 and 60");
     stmts.push(env.DB.prepare(

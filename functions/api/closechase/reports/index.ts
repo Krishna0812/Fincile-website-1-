@@ -9,7 +9,7 @@ export const onRequestGet: PagesFunction<Env, string, CcData> = async ({ request
   const q = new URL(request.url).searchParams;
   const period = q.get("period") || "";
   if (!PERIOD.test(period)) return fail(400, "Period must look like 2026-11");
-  if (data.plan === "free") return fail(402, "Completion reports are not available on this account");
+  if (data.plan === "free") return fail(402, "Completion reports are on paid plans");
   const { results } = await env.DB.prepare(
     `SELECT y.id, y.due_at, y.status AS cycle_status, c.name AS client, r.doc_name, r.status
        FROM cc_cycles y JOIN cc_clients c ON c.id = y.client_id AND c.org_id = y.org_id
@@ -30,7 +30,7 @@ export const onRequestGet: PagesFunction<Env, string, CcData> = async ({ request
   });
 
   if (q.get("format") === "csv") {
-    if (!CC_LIMITS[data.plan].exports) return fail(402, "CSV and PDF exports are not available on this account");
+    if (!CC_LIMITS[data.plan].exports) return fail(402, "CSV and PDF exports are on the Pro and Firm plans");
     return csvResponse(`closechase-${period}.csv`, [
       ["Client", "Period", "Due", "Accepted", "Required", "Percent", "Complete", "Outstanding", "Overdue"],
       ...rows.map((r) => [r.client, period, r.dueAt.slice(0, 10), r.accepted, r.required, r.percent, r.complete ? "yes" : "no", r.outstanding.join("; "), r.overdue.join("; ")]),

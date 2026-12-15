@@ -4,7 +4,7 @@ import { fail, json } from "../../../../lib/http";
 import { cycleContext, sendCycleEmail } from "../../../../lib/reminders";
 
 const MESSAGES: Record<string, [number, string]> = {
-  duplicate: [409, "The first request for this collection was already sent."],
+  duplicate: [409, "The first request for this collection was already sent. Reminders follow automatically on paid plans."],
   suppressed: [409, "This client's email bounced or opted out of Tieout emails"],
   no_contact: [400, "Add a contact email to this client first"],
   nothing_outstanding: [409, "No documents are outstanding"],

@@ -13,6 +13,6 @@ export const onRequest: PagesFunction<Env, string, CcData> = async ({ request, e
   const m = await getMembership(env, user);
   data.orgId = m.orgId;
   data.role = m.role;
-  data.plan = (await getEntitlements()).closechase;
+  data.plan = (await getEntitlements(env, data.orgId, user)).closechase;
   return next();
 };

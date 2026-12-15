@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { hashPassword, verifyPassword } from "./auth";
-import { verifyWebhookSignature } from "./webhook-signature";
+import { verifyDodoWebhook } from "./dodo";
 import { maxRowsFor, monthStartIso, isPaidPlan } from "./plans";
 
 describe("password hashing", () => {
@@ -35,7 +35,7 @@ async function sign(secretB64: string, id: string, ts: string, body: string): Pr
   return btoa(String.fromCharCode(...new Uint8Array(mac)));
 }
 
-describe("webhook signature", () => {
+describe("Dodo webhook signature", () => {
   const secretRaw = btoa("super-secret-key-bytes-0123456789");
   const secret = `whsec_${secretRaw}`;
   const body = JSON.stringify({ type: "payment.succeeded", data: {} });
@@ -43,24 +43,24 @@ describe("webhook signature", () => {
   it("accepts a valid v1 signature", async () => {
     const ts = String(Math.floor(Date.now() / 1000));
     const sig = await sign(secretRaw, "msg_1", ts, body);
-    expect(await verifyWebhookSignature(secret, body, { id: "msg_1", timestamp: ts, signature: `v1,${sig}` })).toBe(true);
+    expect(await verifyDodoWebhook(secret, body, { id: "msg_1", timestamp: ts, signature: `v1,${sig}` })).toBe(true);
   });
 
   it("rejects a tampered body", async () => {
     const ts = String(Math.floor(Date.now() / 1000));
     const sig = await sign(secretRaw, "msg_1", ts, body);
-    expect(await verifyWebhookSignature(secret, body + " ", { id: "msg_1", timestamp: ts, signature: `v1,${sig}` })).toBe(false);
+    expect(await verifyDodoWebhook(secret, body + " ", { id: "msg_1", timestamp: ts, signature: `v1,${sig}` })).toBe(false);
   });
 
   it("rejects a stale timestamp", async () => {
     const ts = String(Math.floor(Date.now() / 1000) - 3600);
     const sig = await sign(secretRaw, "msg_1", ts, body);
-    expect(await verifyWebhookSignature(secret, body, { id: "msg_1", timestamp: ts, signature: `v1,${sig}` })).toBe(false);
+    expect(await verifyDodoWebhook(secret, body, { id: "msg_1", timestamp: ts, signature: `v1,${sig}` })).toBe(false);
   });
 
   it("rejects missing headers and empty secret", async () => {
-    expect(await verifyWebhookSignature(secret, body, { id: "", timestamp: "", signature: "" })).toBe(false);
-    expect(await verifyWebhookSignature("", body, { id: "a", timestamp: "1", signature: "v1,x" })).toBe(false);
+    expect(await verifyDodoWebhook(secret, body, { id: "", timestamp: "", signature: "" })).toBe(false);
+    expect(await verifyDodoWebhook("", body, { id: "a", timestamp: "1", signature: "v1,x" })).toBe(false);
   });
 });
 

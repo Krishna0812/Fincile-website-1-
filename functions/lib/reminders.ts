@@ -1,7 +1,8 @@
 import type { Env } from "./env";
 import { requestEmail, sendEmail } from "./email";
 import { signToken } from "./tokens";
-import { CC_LIMITS, DEFAULT_REMINDER_DAYS, OPEN_ACCESS } from "./plans";
+import { effectivePlan, type SubscriptionRow } from "./org";
+import { CC_LIMITS, DEFAULT_REMINDER_DAYS, type CcPlan } from "./plans";
 
 const DAY = 86_400_000;
 
@@ -106,10 +107,15 @@ export async function runReminders(env: Env, now = Date.now()): Promise<{ checke
       WHERE y.status = 'open' LIMIT 2000`
   ).all<{ id: string; org_id: string; due_at: string; request_sent_at: string; days: string | null; paused: number | null }>();
 
+  const plans = new Map<string, CcPlan>();
   let sent = 0;
   let failed = 0;
   for (const y of cycles) {
-    const limits = CC_LIMITS[OPEN_ACCESS.closechase];
+    if (!plans.has(y.org_id)) {
+      const sub = await env.DB.prepare("SELECT product, plan, status, grace_until FROM subscriptions WHERE org_id = ? AND product = 'closechase'").bind(y.org_id).first<SubscriptionRow>();
+      plans.set(y.org_id, effectivePlan("closechase", sub, now) as CcPlan);
+    }
+    const limits = CC_LIMITS[plans.get(y.org_id)!];
     if (!limits.reminders) continue;
     const { results: log } = await env.DB.prepare("SELECT kind, day FROM cc_email_log WHERE cycle_id = ?").bind(y.id).all<{ kind: string; day: number }>();
     const outstanding = await env.DB.prepare(
