@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import LegalPage from '@/components/LegalPage';
 import { useSeoMeta } from '@/lib/seo';
 
-// Fincile takes no payments right now. If that changes, update the "Plans and billing" section first.
+// Plan facts must match functions/lib/plans.ts and functions/lib/dodo.ts (14-day trial). Change both together.
 const sections = [
   {
     id: 'the-service',
@@ -26,9 +26,11 @@ const sections = [
     h: 'Plans and billing',
     body: (
       <ul>
-        <li>Fincile is free to use. We do not sell plans or take payments, and we do not ask for card details.</li>
-        <li>Each account includes 1 audit a month on files of up to 100 rows, and Tieout for 1 active client with 1 collection a month.</li>
-        <li>If we ever start charging, we will tell you first, and you will choose whether to pay.</li>
+        <li>The Free audit plan is free and includes 1 audit a month on files of up to 100 rows.</li>
+        <li>Paid plans (Starter, Growth, Scale) are monthly subscriptions sold through Dodo Payments at the prices on our <Link className="link" to="/pricing">pricing page</Link>, plus any tax Dodo Payments applies.</li>
+        <li>Paid plans start with a 14-day free trial. If you do not cancel during the trial, the subscription renews each month until you cancel.</li>
+        <li>To change or cancel a plan, email support@getfincile.com. Cancellation takes effect at the end of the current billing period, and fees already paid are not refunded except where the law requires it.</li>
+        <li>If we change prices, the new price applies from your next renewal after we tell you.</li>
       </ul>
     ),
   },

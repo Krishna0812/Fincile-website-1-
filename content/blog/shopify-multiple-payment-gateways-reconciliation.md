@@ -55,7 +55,7 @@ Not every exception is an error. Some will be timing, like a charge that settles
 
 Doing this by hand means one spreadsheet per gateway and a lot of lookups. [Fincile](/) does it in one audit. You upload your Shopify orders export and up to 5 payout files, one per gateway. Fincile works out which gateway each file came from, matches every order to the right one, and lists missing payments, duplicate charges and refund gaps. If you leave out a gateway your orders used, it tells you which orders had no file to check against.
 
-Fincile only reads the CSV files you upload. Nothing connects to your store, and it doesn't change your books. You can [start with a free audit](/signup).
+Fincile only reads the CSV files you upload. Nothing connects to your store, and it doesn't change your books. You can [start with a free audit](/pricing).
 
 ## Related guides
 

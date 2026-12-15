@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, FileUp, Loader2 } from 'lucide-react';
 import { api, ApiError, formatCents, type Me, type WebUser } from '@/lib/webApi';
 import { useSeoMeta } from '@/lib/seo';
-import { PLANS } from '@/lib/site';
+import { PLANS, money } from '@/lib/site';
 import { AppShell, ErrorNote } from './AppShell';
 
 type RunRow = { id: string; created_at: string; gateway: string; total_transactions: number; total_issues: number; total_loss_cents: number; health_score: number };
+type Paid = 'starter' | 'growth' | 'scale';
+const isPaid = (p: string | null): p is Paid => p === 'starter' || p === 'growth' || p === 'scale';
 
 // Must match MAX_PAYOUT_FILES in functions/lib/payout-files.ts.
 const MAX_PAYMENT_FILES = 5;
@@ -35,6 +37,7 @@ function FilePick({ id, label, help, multiple = false }: { id: string; label: st
 
 export function WebDashboard() {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
   useSeoMeta({ title: 'Audits | Fincile', description: 'Your Fincile reconciliation dashboard.', path: '/app', noindex: true });
 
   const [user, setUser] = useState<WebUser | null>(null);
@@ -43,6 +46,9 @@ export function WebDashboard() {
   const [loadError, setLoadError] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [paying, setPaying] = useState<Paid | null>(null);
+  const upgrade = params.get('upgrade');
+  const wanted = isPaid(upgrade) ? upgrade : null;
 
   const load = useCallback(async () => {
     setLoadError('');
@@ -52,7 +58,10 @@ export function WebDashboard() {
       setClosechase(!!me.features?.closechase);
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
-        return navigate(`/login?next=${encodeURIComponent('/app')}`, { replace: true });
+        const next = `/app${window.location.search}`;
+        // Coming from a "Choose plan" button: new visitors need an account first, so open Sign up (it links to Log in).
+        const page = wanted ? 'signup' : 'login';
+        return navigate(`/${page}?next=${encodeURIComponent(next)}`, { replace: true });
       }
       return setLoadError('We could not load your account. Check your connection and try again.');
     }
@@ -62,7 +71,7 @@ export function WebDashboard() {
       setLoadError('We could not load your past audits. Try again.');
       setRuns([]);
     }
-  }, [navigate]);
+  }, [navigate, wanted]);
 
   useEffect(() => {
     load();
@@ -94,12 +103,41 @@ export function WebDashboard() {
     }
   };
 
+  const checkout = async (plan: Paid) => {
+    setPaying(plan);
+    setError('');
+    try {
+      const { checkoutUrl } = await api<{ checkoutUrl: string }>('/api/billing/checkout', { method: 'POST', body: JSON.stringify({ plan }) });
+      window.location.assign(checkoutUrl);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Checkout is unavailable right now.');
+      setPaying(null);
+    }
+  };
+
   const current = PLANS.find((p) => p.id === user?.plan);
+  const returned = params.get('billing') === 'return';
 
   return (
     <AppShell user={user} closechase={closechase} product="payments">
       <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Audits</h1>
       {loadError && <div className="mt-6 flex flex-wrap items-center gap-3"><ErrorNote>{loadError}</ErrorNote><button type="button" className="btn btn-ghost btn-sm" onClick={load}>Retry</button></div>}
+      {returned && <p role="status" className="mt-6 rounded-lg bg-accent px-3.5 py-3 text-sm text-accent-foreground">Thanks. Your plan updates here as soon as Dodo Payments confirms it, usually within a minute.</p>}
+
+      {wanted && user?.plan === 'free' && (
+        <div className="panel mt-6 flex flex-wrap items-center justify-between gap-4 border-primary bg-accent p-6">
+          <p>
+            Continue to checkout for <b className="font-semibold">{PLANS.find((p) => p.id === wanted)!.name}</b> at{' '}
+            <span className="num">{money(PLANS.find((p) => p.id === wanted)!.monthly)}</span>/month. 14-day free trial.
+          </p>
+          <div className="flex gap-2">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setParams({})}>Not now</button>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => checkout(wanted)} disabled={!!paying} aria-busy={!!paying}>
+              {paying ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : null}Continue to checkout
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
         <form onSubmit={run} className="panel grid gap-5 p-6 md:p-8" aria-labelledby="new-h">
@@ -117,14 +155,33 @@ export function WebDashboard() {
         </form>
 
         <section className="panel p-6 md:p-8" aria-labelledby="plan-h">
-          <h2 id="plan-h" className="text-lg font-semibold">Your limits</h2>
+          <h2 id="plan-h" className="text-lg font-semibold">Plan</h2>
           {!user ? (
             <div className="mt-4 grid gap-2"><span className="skeleton h-5 w-40" /><span className="skeleton h-5 w-56" /></div>
           ) : (
             <>
               <p className="mt-2 text-muted-foreground">
-                Up to {current?.orders.toLocaleString('en-US')} orders per file, {current?.runs.toLowerCase()}. Free to use.
+                {current?.name}: up to {current?.orders.toLocaleString('en-US')} orders per file, {current?.runs.toLowerCase()}.
               </p>
+              {user.plan !== 'free' && (
+                <p className="mt-4 text-sm text-muted-foreground">To change or cancel your plan, email <a href="mailto:support@getfincile.com" className="link">support@getfincile.com</a>.</p>
+              )}
+              <div className="mt-5 grid gap-2">
+                {user.plan === 'free' && PLANS.filter((p) => p.monthly > 0).map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className="btn btn-ghost justify-between"
+                    onClick={() => checkout(p.id as Paid)}
+                    disabled={!!paying}
+                    aria-busy={paying === p.id}
+                  >
+                    <span>Upgrade to {p.name}</span>
+                    <span className="num text-muted-foreground">{paying === p.id ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : `${money(p.monthly)}/mo`}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground"><Link to="/pricing" className="link">Compare plans</Link></p>
             </>
           )}
         </section>

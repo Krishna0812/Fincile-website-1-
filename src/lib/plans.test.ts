@@ -1,19 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { CC_PLANS, PLANS } from './site';
-import { CC_LIMITS, OPEN_ACCESS, PLAN_LIMITS } from '../../functions/lib/plans';
+import { CC_PLANS, COMPETITORS, PLANS } from './site';
 
-// Payments are off. The app labels limits from site.ts; the server enforces functions/lib/plans.ts.
-describe('limits with payments off', () => {
-  it('every account gets the free limits', () => {
-    expect(OPEN_ACCESS).toEqual({ payments: 'free', closechase: 'free' });
-  });
+// The pricing rule: every paid plan is the cheapest competitor at the same order volume x 0.8,
+// rounded down to a whole dollar, so it is always at least 20% below.
+describe('pricing rule', () => {
+  for (const row of COMPETITORS.rows) {
+    it(`${row.plan} is at least 20% below the cheapest competitor, in whole dollars`, () => {
+      const plan = PLANS.find((p) => p.id === row.plan)!;
+      const cheapest = Math.min(row.a2x, row.synder, row.linkMyBooks);
+      expect(plan.monthly).toBe(Math.floor(cheapest * 0.8));
+      expect(plan.monthly).toBeLessThanOrEqual(cheapest * 0.8);
+      expect(plan.orders).toBe(row.orders);
+    });
+  }
 
-  it('app labels match the limits the server enforces', () => {
-    for (const p of PLANS) expect(p.orders).toBe(PLAN_LIMITS[p.id].maxRows);
-    for (const p of CC_PLANS) expect(p.clients).toBe(CC_LIMITS[p.id].activeClients);
-  });
-
-  it('no plan carries a price', () => {
-    for (const p of [...PLANS, ...CC_PLANS]) expect(p).not.toHaveProperty('monthly');
+  it('every listed price is a whole dollar', () => {
+    for (const p of [...PLANS, ...CC_PLANS]) expect(Number.isInteger(p.monthly)).toBe(true);
   });
 });

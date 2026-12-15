@@ -12,6 +12,7 @@ const PORT = 8811;
 const routes = [
   "/",
   "/about",
+  "/pricing",
   "/tieout",
   "/security",
   "/roadmap",

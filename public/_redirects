@@ -1,6 +1,3 @@
 # Privacy and terms are served by this site (/privacy, /terms).
 # The bookkeeper product was renamed CloseChase -> Tieout on 2026-12-15.
 /closechase /tieout 301
-# Payments were removed on 2026-12-15: the pricing and billing pages are gone.
-/pricing / 301
-/app/billing /app/team 302
