@@ -24,7 +24,7 @@ export function Brand({ to = '/' }: { to?: string }) {
   );
 }
 
-const item = 'rounded-lg px-3 py-2 text-[0.92rem] text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground';
+const item = 'whitespace-nowrap rounded-lg px-3 py-2 text-[0.92rem] text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -71,8 +71,8 @@ export default function Navbar() {
       >
         <nav className="wrap flex h-16 items-center gap-6" aria-label="Main">
           <Brand />
-          <div className="hidden items-center gap-1 md:flex">{links.map((l) => render(l, item))}</div>
-          <div className="ml-auto hidden items-center gap-1.5 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">{links.map((l) => render(l, item))}</div>
+          <div className="ml-auto hidden items-center gap-1.5 lg:flex">
             {signedIn ? (
               <Link to="/app" className="btn btn-primary btn-sm">Dashboard</Link>
             ) : (
@@ -84,7 +84,7 @@ export default function Navbar() {
           </div>
           <button
             type="button"
-            className="ml-auto grid h-11 w-11 place-items-center rounded-lg border border-input md:hidden"
+            className="ml-auto grid h-11 w-11 place-items-center rounded-lg border border-input lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -94,7 +94,7 @@ export default function Navbar() {
           </button>
         </nav>
         {open && (
-          <div id="mobile-menu" className="wrap border-t border-border pb-6 pt-2 md:hidden">
+          <div id="mobile-menu" className="wrap border-t border-border pb-6 pt-2 lg:hidden">
             {links.map((l) => render(l, 'block border-b border-border py-3.5 text-base'))}
             {signedIn ? (
               <Link to="/app" className="btn btn-primary mt-5 w-full" onClick={close}>Dashboard</Link>
