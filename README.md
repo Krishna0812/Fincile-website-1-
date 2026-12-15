@@ -31,15 +31,46 @@ FAQ, mobile menu), the contact form's error and success states, the pricing slid
 (sign up, empty state, upgrade prompt, checkout error, audit run, results, free-plan limit).
 Set `CHROME_PATH` if your Chromium is not where Playwright expects it.
 
-## Design system
+## Design system ("Warm Ledger", December 2026)
 
-Tokens are in `src/index.css`: paper `#FAFAF7`, ink `#0B1830`, one accent `#0B7A57` (dark theme `#3FD9A0`), Geist for
-text, IBM Plex Mono for money. No shadows or gradients. Radius: 8 px controls, 14 px panels, full for chips.
-The theme follows the visitor's OS setting.
+Tokens live in `src/index.css` as HSL variables that Tailwind and shadcn read.
 
-Motion, measured from Stripe and Mercury: ease-out `cubic-bezier(.25,1,.5,1)`, emphasis `cubic-bezier(.16,0,.13,1)`,
-in-out `cubic-bezier(.65,.05,.36,1)`; 150 ms press, 300 ms state, 500 ms reveal. Only `transform` and `opacity` animate,
-reveals use one IntersectionObserver per page (`useReveal`), and everything stops under `prefers-reduced-motion`.
+| Token | Light | Dark |
+|---|---|---|
+| Canvas (`--background`) | `#FBF8EF` | warm near-black |
+| Raised surface (`--card`) | `#FFFDF8` | one step lighter |
+| Ink (`--foreground`) | `#15120A` | `#F3EFE3` |
+| Muted text | `#6B6656` | `#B3AC98` |
+| Hairline (`--border`) | `#E6E2D4` | low-contrast warm grey |
+| Field border (`--input`) | `#8C8676` (3:1 on canvas) | lighter warm grey |
+| Accent (`--primary`) | `#0B7A57` brand green | `#7BE3BA` |
+| Focus ring (`--ring`) | ink, 2 px, offset 2 px | cream |
+
+- **Type:** Instrument Serif (roman and italic) for display headings, Geist for text, IBM Plex Mono for money and table figures.
+  Both serif faces are preloaded by the `preloadDisplayFont` plugin in `vite.config.ts`. A size-adjusted Georgia fallback
+  for each face keeps layout shift near zero when `font-display: optional` falls back.
+- **Shape:** 12 px panels, 6 px small controls, full pill for buttons and chips.
+- **Motion:** reveals use CSS scroll-driven animation only where supported and only under
+  `prefers-reduced-motion: no-preference`. Content is visible by default, so nothing waits on JavaScript.
+- **Contrast:** `npm run contrast` checks every text and control pair in both themes against WCAG AA and exits with an error if one misses.
+
+### QA pages (remove before merging to main)
+
+`public/_qa/` holds temporary review pages for the redesign branch:
+
+- `frame.html?src=/path&w=375` renders any same-origin page at a fixed width and reports sideways overflow.
+- `subsync/` holds static snapshots of the redesigned Subsync Worker pages (landing, guide, privacy, settings with
+  warnings, settings empty, 404, sign-in error).
+
+Delete the whole `public/_qa/` folder before the branch merges, so it never ships to getfincile.com.
+
+### Subsync (subsync.getfincile.com)
+
+Subsync is a separate Cloudflare Worker; its HTML and CSS sit inside the Worker script. The redesigned script is built
+outside this repo with `redesign.py` (string replacements with count checks on the live script) and saved with its
+assets in the project files under `subsync-sprint/`. To deploy: back up the current Worker code, paste the new script in
+the Cloudflare dashboard editor, deploy, then check `/`, `/clickup-subtasks-inherit-parent-custom-fields`, `/privacy`
+and a signed-in settings page. Roll back by pasting the backup.
 
 ## Deploy
 
