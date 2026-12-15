@@ -79,13 +79,29 @@ describe('install and log in links', () => {
 });
 
 describe('prices, trial and example claims', () => {
-  it('no old prices; paid plans from $28/month; Free audit plus trial on paid plans', () => {
-    const footer = text(show(<Footer />));
-    const start = text(show(<EarlyAccess />));
-    for (const t of [footer, start]) expect(t).not.toMatch(/founding|\$29\/month|\$39|\$49|\$99|\$249/i);
-    expect(footer).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(footer).toContain('Start with a free audit. Paid plans from $28/month.');
-    expect(footer).not.toContain('free trial on all plans');
+  it('no prices, plans or trials anywhere a visitor can read', () => {
+    for (const el of [<Footer />, <EarlyAccess />, <Hero />, <Navbar />]) {
+      const t = text(show(el));
+      expect(t).not.toMatch(/\$\d+\s*\/\s*(month|mo)\b|paid plans?|free trial|pricing|upgrade|checkout/i);
+    }
+    expect(text(show(<Footer />))).toContain('Free to use. No card needed.');
+  });
+
+  it('no file a visitor can reach links to pricing, billing or checkout', () => {
+    const root = path.resolve(__dirname, '../..');
+    const files: string[] = [];
+    const walk = (d: string) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) walk(f);
+        else if (/\.(tsx?|md|txt|xml|html)$/.test(e.name) && !/\.test\./.test(e.name)) files.push(f);
+      }
+    };
+    for (const d of ['src', 'content', 'public', 'functions']) walk(path.join(root, d));
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).not.toMatch(/(to|href)=["']\/pricing\b|\]\(\/pricing\)|["']\/app\/billing["'] className|\/api\/billing|checkoutUrl|dodopayments|Continue to checkout|Upgrade to/);
+    }
   });
 
   it('headline checks, not fixes; no "recover lost revenue"', () => {
@@ -102,9 +118,17 @@ describe('prices, trial and example claims', () => {
     }
   });
 
-  it('Get Started: first audit free, up to 100 orders', () => {
+  it('Get Started: free, no card', () => {
     const start = text(show(<EarlyAccess />));
-    expect(start).toContain('Run your first audit free (up to 100 orders). See exactly what your store might be missing before you pay anything.');
+    expect(start).toContain('Fincile is free to use.');
+    expect(start).not.toMatch(/before you pay/i);
+  });
+
+  it('the home page has one h1, and it names Tieout', () => {
+    const { container } = render(<MemoryRouter><Hero /></MemoryRouter>);
+    const h1s = container.querySelectorAll('h1');
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0].textContent).toMatch(/^Tieout /);
   });
 
   it('privacy wording names the service providers', () => {
@@ -127,7 +151,7 @@ describe('prices, trial and example claims', () => {
     }
   });
 
-  it('SEO copy: no "fix automatically", trial wording on paid plans only', () => {
+  it('SEO copy: no "fix automatically", no paid offer', () => {
     const root = path.resolve(__dirname, '../..');
     const html = readFileSync(path.join(root, 'index.html'), 'utf8');
     const llms = readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
@@ -136,8 +160,8 @@ describe('prices, trial and example claims', () => {
     }
     // The offer lives in the homepage's own structured data, not the shared shell.
     const offer = JSON.stringify(homeStructuredData());
-    expect(offer).toContain('Free audit plan, plus a 14-day free trial on paid plans.');
-    expect(offer).toContain('Paid plans from $28/month.');
+    expect(offer).toContain('Free to use. No card needed.');
+    expect(offer).not.toMatch(/Paid plans|trial/);
   });
 });
 
@@ -162,20 +186,19 @@ describe('platform pages', () => {
     expect(text(show(<Footer />))).not.toMatch(/CloseChase|Tieout/);
   });
 
-  it('once launched, Tieout is one click from the nav, footer and pricing page', async () => {
+  it('once launched, Tieout is one click from the nav and footer', async () => {
     const { CLOSECHASE_LAUNCHED } = await import('@/lib/site');
     if (!CLOSECHASE_LAUNCHED) return;
     expect(links(show(<Navbar />))).toContainEqual({ text: 'For bookkeepers', href: '/tieout' });
     expect(links(show(<Footer />))).toContainEqual({ text: 'Tieout for bookkeepers', href: '/tieout' });
-    const { default: Pricing } = await import('@/pages/Pricing');
-    expect(links(show(<Pricing />)).some((l) => l.href === '/tieout')).toBe(true);
   });
 
-  it('Tieout landing names the virus-scan limit and the agreed prices', async () => {
+  it('Tieout landing names the virus-scan limit and shows no prices or reminder promise', async () => {
     const { default: CloseChaseLanding } = await import('@/pages/CloseChaseLanding');
     const t = text(show(<CloseChaseLanding />));
     expect(t).toContain('Files are not scanned for viruses.');
-    for (const p of ['$29', '$59', '$99']) expect(t).toContain(p);
+    expect(t).not.toMatch(/\$\d|\/month|remind/i);
+    expect(t).toContain('Tieout is free to use.');
     expect(t).not.toMatch(/—|certified|bank-grade/i);
   });
 

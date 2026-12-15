@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-const PAGES = ['/', '/pricing', '/blog', '/about', '/login', '/signup', '/privacy', '/terms'];
+const PAGES = ['/', '/tieout', '/blog', '/about', '/login', '/signup', '/privacy', '/terms'];
 
 async function noOverflow(page: Page) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -110,35 +110,18 @@ test('contact form: inline errors, focus on first error, error state on failure'
   await expect(page.getByText('Thanks. We have your request')).toBeVisible();
 });
 
-test('pricing: slider recommends a plan and prices follow the 20% rule', async ({ page }) => {
-  await page.goto('/pricing');
-  await expect(page.getByText('$28', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('$44', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('$89', { exact: true }).first()).toBeVisible();
-  const slider = page.getByLabel('How many orders a month?');
-  await slider.focus();
-  await page.keyboard.press('End');
-  await expect(page.locator('[aria-live="polite"]').first()).toContainText('Scale');
-});
-
-test('SaaS flow: sign up, empty state, upgrade prompt, audit run, results', async ({ page }) => {
+test('SaaS flow: sign up, empty state, audit run, results, no payment prompt', async ({ page }) => {
   const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.com`;
-  await page.goto('/pricing');
-  await page.getByRole('link', { name: /Choose Growth/ }).click();
-  await expect(page).toHaveURL(/\/login\?next=/);
-  await page.getByRole('link', { name: 'Start free audit' }).click();
+  await page.goto('/signup');
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill('a-long-test-password');
   await page.getByRole('button', { name: /Create account/ }).click();
 
-  await expect(page).toHaveURL(/\/app\?upgrade=growth/);
+  await expect(page).toHaveURL(/\/app/);
   await expect(page.getByText('No audits yet')).toBeVisible();
   await noOverflow(page);
   await axe(page);
-  await expect(page.getByText(/Continue to checkout for/)).toBeVisible();
-  // Local dev has no Dodo product ids, so checkout must fail with a clear message, not hang.
-  await page.getByRole('button', { name: 'Continue to checkout' }).click();
-  await expect(page.getByRole('alert')).toContainText(/Billing is not configured|unavailable/);
+  await expect(page.getByText(/checkout|upgrade|\/mo\b/i)).toHaveCount(0);
 
   await page.locator('#orders').setInputFiles(path.join(here, 'fixtures/orders.csv'));
   await page.locator('#payments').setInputFiles(path.join(here, 'fixtures/stripe.csv'));
@@ -149,7 +132,7 @@ test('SaaS flow: sign up, empty state, upgrade prompt, audit run, results', asyn
   await noOverflow(page);
   await axe(page);
 
-  // Free plan allows one audit a month: the second is refused with a clear message.
+  // Every account gets one audit a month: the second is refused with a clear message.
   await page.goto('/app');
   await page.locator('#orders').setInputFiles(path.join(here, 'fixtures/orders.csv'));
   await page.locator('#payments').setInputFiles(path.join(here, 'fixtures/stripe.csv'));
