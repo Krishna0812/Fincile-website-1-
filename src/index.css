@@ -2,91 +2,123 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fincile design tokens ("Forensic Ledger").
-   One accent (brand green from the logo, darkened to pass WCAG AA), cool off-white paper, navy ink.
-   No drop shadows or gradients. Radius: controls 8px, panels 14px, chips full.
-   Contrast (checked): ink/paper 16.9, muted/paper 5.8, accent/paper 5.1; dark: muted 7.2, accent 10.5. */
+/* Fincile design tokens ("Warm Ledger", Dec 2026 redesign).
+   Structure follows cloaked.com: warm cream canvas, warm near-black ink, editorial serif headings,
+   pill controls, large soft panels, one dark contrast band per page. Brand green stays the only action colour.
+   Contrast (checked with scripts/contrast-check.mjs): ink/canvas 18.0, muted/canvas 5.4, muted/card-2 5.0,
+   accent/canvas 5.0, white-on-accent 5.3, input border/canvas 3.2; dark: muted 7.6, accent 9.6. */
 @layer base {
   :root {
-    --background: 60 14% 97%;        /* #FAFAF7 paper */
-    --foreground: 219 63% 12%;       /* #0B1830 ink */
-    --card: 60 33% 99%;
-    --card-foreground: 219 63% 12%;
-    --popover: 60 33% 99%;
-    --popover-foreground: 219 63% 12%;
-    --primary: 161 83% 26%;          /* #0B7A57 accent */
-    --primary-foreground: 60 14% 97%;
-    --secondary: 60 9% 93%;          /* #F1F1EC tint */
-    --secondary-foreground: 219 63% 12%;
-    --muted: 60 9% 93%;
-    --muted-foreground: 225 9% 40%;  /* #5D6270 */
-    --accent: 155 40% 93%;           /* accent-soft */
-    --accent-foreground: 161 83% 22%;
+    --background: 45 60% 96%;        /* #FBF8EF canvas */
+    --foreground: 44 35% 6%;         /* #15120A ink */
+    --card: 43 100% 99%;             /* #FFFDF8 raised */
+    --card-foreground: 44 35% 6%;
+    --popover: 43 100% 99%;
+    --popover-foreground: 44 35% 6%;
+    --primary: 161 83% 26%;          /* #0B7A57 brand green */
+    --primary-foreground: 45 60% 96%;
+    --secondary: 45 40% 92%;         /* #F3EFE3 card-2 */
+    --secondary-foreground: 44 35% 6%;
+    --muted: 45 40% 92%;
+    --muted-foreground: 46 11% 38%;  /* #6B6656 */
+    --accent: 135 27% 91%;           /* #E3EFE6 accent-soft */
+    --accent-foreground: 162 85% 22%;/* #08664A */
     --destructive: 4 76% 40%;        /* #B42318 */
-    --destructive-foreground: 60 14% 97%;
+    --destructive-foreground: 45 60% 96%;
     --success: 161 83% 26%;
-    --border: 60 7% 87%;
-    --input: 60 5% 80%;
-    --ring: 161 83% 26%;
-    --radius: 0.5rem;
+    --border: 47 26% 87%;            /* #E6E2D4 hairline */
+    --input: 44 9% 51%;              /* #8C8676, 3:1 on canvas */
+    --ring: 44 35% 6%;               /* focus ring in ink, visible on every surface */
+    --radius: 0.75rem;
 
-    /* Legacy names still used by blog and about pages, mapped onto the new palette. */
-    --navy: 219 63% 12%;
-    --navy-light: 219 40% 20%;
+    /* Legacy names still used by blog and about pages, mapped onto the palette. */
+    --navy: 44 35% 6%;
+    --navy-light: 43 17% 20%;
     --teal: 161 83% 26%;
-    --teal-dark: 161 83% 21%;
-    --teal-light: 155 40% 93%;
+    --teal-dark: 162 85% 21%;
+    --teal-light: 135 27% 91%;
     --blue-accent: 161 83% 26%;
-    --surface: 60 9% 93%;
-    --text-primary: 219 63% 12%;
-    --text-secondary: 222 14% 30%;
-    --text-muted: 225 9% 40%;
+    --surface: 45 40% 92%;
+    --text-primary: 44 35% 6%;
+    --text-secondary: 43 17% 20%;
+    --text-muted: 46 11% 38%;
     --warning: 30 90% 34%;
     --critical: 4 76% 40%;
 
-    /* Motion: curves measured from Stripe (.25,1,.5,1) and Mercury (.16,0,.13,1). */
+    /* Motion: exponential ease-outs, nothing bouncy. */
     --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-    --ease-emph: cubic-bezier(0.16, 0, 0.13, 1);
+    --ease-emph: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.65, 0.05, 0.36, 1);
     --dur-press: 150ms;
-    --dur-state: 300ms;
-    --dur-reveal: 500ms;
+    --dur-state: 220ms;
+    --dur-reveal: 600ms;
+
+    /* Layers */
+    --z-sticky: 40;
+    --z-overlay: 50;
   }
 
+  /* Dark palette: used by the app's dark mode and by the one dark band on marketing pages. */
   .dark {
-    --background: 220 22% 7%;        /* #0E1116 */
-    --foreground: 60 9% 91%;
-    --card: 218 19% 11%;             /* #161A21 */
-    --card-foreground: 60 9% 91%;
-    --popover: 218 19% 11%;
-    --popover-foreground: 60 9% 91%;
-    --primary: 157 67% 55%;          /* #3FD9A0 */
-    --primary-foreground: 220 22% 7%;
-    --secondary: 218 17% 14%;
-    --secondary-foreground: 60 9% 91%;
-    --muted: 218 17% 14%;
-    --muted-foreground: 221 8% 64%;  /* #9AA0AC */
-    --accent: 160 30% 15%;
-    --accent-foreground: 157 67% 65%;
+    --background: 44 35% 6%;         /* #15120A */
+    --foreground: 45 40% 92%;        /* #F3EFE3 */
+    --card: 42 27% 10%;              /* #1F1B12 */
+    --card-foreground: 45 40% 92%;
+    --popover: 42 27% 10%;
+    --popover-foreground: 45 40% 92%;
+    --primary: 157 60% 57%;          /* #4FD3A0 */
+    --primary-foreground: 44 35% 6%;
+    --secondary: 40 22% 13%;         /* #29241A */
+    --secondary-foreground: 45 40% 92%;
+    --muted: 40 22% 13%;
+    --muted-foreground: 44 15% 65%;  /* #B3AC98 */
+    --accent: 152 38% 15%;           /* #173326 */
+    --accent-foreground: 156 65% 69%;/* #7BE3BA */
     --destructive: 7 100% 74%;       /* #FF8A7A */
-    --destructive-foreground: 220 22% 7%;
-    --success: 157 67% 55%;
-    --border: 218 14% 19%;
-    --input: 218 12% 26%;
-    --ring: 157 67% 55%;
-    --navy: 60 9% 91%;
-    --navy-light: 218 14% 19%;
-    --teal: 157 67% 55%;
-    --teal-dark: 157 67% 48%;
-    --teal-light: 160 30% 15%;
-    --blue-accent: 157 67% 55%;
-    --surface: 218 17% 14%;
-    --text-primary: 60 9% 91%;
-    --text-secondary: 220 10% 78%;
-    --text-muted: 221 8% 64%;
+    --destructive-foreground: 44 35% 6%;
+    --success: 157 60% 57%;
+    --border: 46 29% 17%;            /* #38321F */
+    --input: 44 14% 37%;
+    --ring: 45 40% 92%;
+    --navy: 45 40% 92%;
+    --navy-light: 46 29% 17%;
+    --teal: 157 60% 57%;
+    --teal-dark: 157 60% 50%;
+    --teal-light: 152 38% 15%;
+    --blue-accent: 157 60% 57%;
+    --surface: 40 22% 13%;
+    --text-primary: 45 40% 92%;
+    --text-secondary: 45 25% 80%;
+    --text-muted: 44 15% 65%;
     --warning: 38 92% 62%;
     --critical: 7 100% 74%;
   }
+}
+
+/* Editorial display face. Self-hosted, Latin subset, preloaded by vite.config.ts.
+   font-display: optional means a slow connection keeps the metric-matched fallback for the whole visit,
+   so the heading never swaps and never shifts layout. */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("./assets/fonts/instrument-serif-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: optional;
+  src: url("./assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 88%;
+  ascent-override: 105%;
+  descent-override: 27%;
+  line-gap-override: 0%;
 }
 
 @layer base {
@@ -105,10 +137,23 @@
     @apply tracking-tight text-foreground;
     text-wrap: balance;
   }
+  /* Display headings (class "display") use the serif. It has one weight, so never fake a bold. */
+  .display {
+    font-family: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+    font-weight: 400 !important;
+    font-synthesis: none;
+    letter-spacing: -0.02em !important;
+    line-height: 1.02;
+  }
+  .display em {
+    font-style: italic;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: hsl(var(--primary) / 0.18); }
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   section[id] {
     scroll-margin-top: 80px;
@@ -125,25 +170,28 @@
     letter-spacing: -0.01em;
   }
   .btn {
-    @apply inline-flex h-12 select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent px-5 text-[0.96rem] font-medium;
+    @apply inline-flex h-12 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent px-6 text-[0.96rem] font-medium;
     transition: background-color var(--dur-state) var(--ease-out), border-color var(--dur-state) var(--ease-out),
       color var(--dur-state) var(--ease-out), transform var(--dur-press) var(--ease-out), opacity var(--dur-state);
   }
   .btn:active:not(:disabled) {
-    transform: translateY(1px) scale(0.99);
+    transform: scale(0.98);
+  }
+  .btn:focus-visible {
+    border-radius: 9999px;
   }
   .btn:disabled,
   .btn[aria-busy="true"] {
     @apply cursor-not-allowed opacity-60;
   }
   .btn-sm {
-    @apply h-10 px-4 text-sm;
+    @apply h-10 px-5 text-sm;
   }
   .btn-primary {
     @apply bg-primary text-primary-foreground hover:bg-[hsl(var(--teal-dark))];
   }
   .btn-ghost {
-    @apply border-input bg-transparent text-foreground hover:border-foreground;
+    @apply border-input bg-transparent text-foreground hover:border-foreground hover:bg-secondary;
   }
   .btn .arrow {
     transition: transform var(--dur-state) var(--ease-out);
@@ -152,7 +200,7 @@
     transform: translateX(3px);
   }
   .panel {
-    @apply rounded-[14px] border border-border bg-card;
+    @apply rounded-[20px] border border-border bg-card;
   }
   .chip {
     @apply inline-flex h-6 items-center whitespace-nowrap rounded-full bg-secondary px-2.5 font-mono text-[0.72rem] font-medium text-muted-foreground;
@@ -161,7 +209,7 @@
     @apply bg-accent text-accent-foreground;
   }
   .field-input {
-    @apply h-12 w-full rounded-lg border border-input bg-background px-3.5 text-base text-foreground placeholder:text-muted-foreground;
+    @apply h-12 w-full rounded-full border border-input bg-card px-5 text-base text-foreground placeholder:text-muted-foreground;
     transition: border-color var(--dur-state) var(--ease-out), box-shadow var(--dur-state) var(--ease-out);
   }
   .field-input:hover {
@@ -174,6 +222,19 @@
   .field-input[aria-invalid="true"] {
     @apply border-destructive;
   }
+  textarea.field-input {
+    @apply h-auto rounded-2xl py-3;
+  }
+  select.field-input {
+    @apply pr-10;
+  }
+  /* The one dark contrast band per page. Reuses the dark palette through the .dark variables. */
+  .band {
+    @apply bg-background text-foreground;
+  }
+  .kicker {
+    @apply font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent-foreground;
+  }
   .link {
     @apply text-accent-foreground underline decoration-1 underline-offset-4 hover:decoration-2;
   }
@@ -182,16 +243,18 @@
   }
 }
 
-/* Scroll reveal: only transform and opacity, so it never shifts layout. Hidden only once JS runs. */
+/* Scroll reveal: content is visible by default. Where the browser supports scroll-driven
+   animation, sections ease in as they enter. No JS gate, so prerender, print and headless show everything. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity var(--dur-reveal) var(--ease-emph), transform var(--dur-reveal) var(--ease-emph);
-  }
-  .js [data-reveal].in {
-    opacity: 1;
-    transform: none;
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(18px); }
+    }
   }
   .skeleton {
     animation: pulse 1.6s var(--ease-in-out) infinite;

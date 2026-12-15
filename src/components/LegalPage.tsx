@@ -11,7 +11,7 @@ export default function LegalPage({ title, intro, sections }: { title: string; i
       <Navbar />
       <main id="main" className="wrap py-14 md:py-20">
         <article className="mx-auto max-w-[720px]">
-          <h1 className="text-[2.4rem] font-semibold leading-tight tracking-[-0.04em] md:text-[3rem]">{title}</h1>
+          <h1 className="display text-[2.75rem] font-semibold leading-tight tracking-[-0.04em] md:text-[3.75rem]">{title}</h1>
           <p className="mt-3 text-sm text-muted-foreground">Last updated {UPDATED}</p>
           <p className="mt-6 text-lg text-muted-foreground">{intro}</p>
           <nav aria-label="On this page" className="panel mt-8 p-5">
@@ -23,7 +23,7 @@ export default function LegalPage({ title, intro, sections }: { title: string; i
           </nav>
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} className="mt-12">
-              <h2 className="text-2xl font-semibold tracking-[-0.03em]">{i + 1}. {s.h}</h2>
+              <h2 className="display text-[1.9rem] font-semibold tracking-[-0.03em]">{i + 1}. {s.h}</h2>
               <div className="mt-4 grid gap-4 leading-relaxed text-muted-foreground [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:grid [&_ul]:gap-2">{s.body}</div>
             </section>
           ))}

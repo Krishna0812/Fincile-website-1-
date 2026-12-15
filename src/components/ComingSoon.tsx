@@ -19,7 +19,7 @@ export default function ComingSoon() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6" data-reveal>
           <div className="max-w-[640px]">
             <p className="mb-5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent-foreground">In development</p>
-            <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]">Beyond reconciliation.</h2>
+            <h1 className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]">Beyond reconciliation.</h1>
             <p className="mt-4 text-muted-foreground">These are being built now and are not in the live product yet. This is where Fincile is headed, not a claim about what it does today.</p>
           </div>
           <div className="flex gap-2 xl:hidden">
@@ -35,7 +35,7 @@ export default function ComingSoon() {
           className="grid snap-x snap-mandatory auto-cols-[minmax(280px,1fr)] grid-flow-col gap-4 overflow-x-auto pb-4 xl:grid-flow-row xl:grid-cols-5 xl:overflow-visible"
         >
           {upcoming.map((u) => (
-            <article key={u.title} className="flex min-h-[240px] min-w-0 snap-start flex-col gap-3 rounded-[14px] border border-dashed border-input p-7">
+            <article key={u.title} className="flex min-h-[240px] min-w-0 snap-start flex-col gap-3 rounded-[20px] border border-dashed border-input p-7">
               <u.icon className="text-muted-foreground" aria-hidden="true" />
               <h3 className="text-lg font-semibold">{u.title}</h3>
               <p className="text-[0.94rem] text-muted-foreground">{u.desc}</p>

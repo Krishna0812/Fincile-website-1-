@@ -61,7 +61,7 @@ export default function SecurityPage() {
     <div className="min-h-screen">
       <Navbar />
       <main id="main" className="wrap max-w-[760px] pb-24 pt-14 md:pt-20">
-        <h1 className="text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.4rem]">Security</h1>
+        <h1 className="display text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.4rem]">Security</h1>
         <p className="mt-5 text-lg text-muted-foreground">What we do to protect your data, and what we do not do. In plain words.</p>
         {SECTIONS.filter((s) => s.show !== false).map((s) => (
           <section key={s.h} className="mt-12" aria-labelledby={s.h}>

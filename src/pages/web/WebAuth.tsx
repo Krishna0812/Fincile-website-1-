@@ -62,7 +62,7 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
       <div className="grid min-h-screen place-items-center px-5 py-12">
         <div className="w-full max-w-[420px]">
           <Brand />
-          <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">Check your inbox</h1>
+          <h1 className="display mt-10 text-[2.5rem] font-semibold leading-tight tracking-[-0.035em]">Check your inbox</h1>
           <p role="status" className="mt-4 text-muted-foreground">
             We sent a link to <strong className="text-foreground">{sentTo}</strong>. Click it to finish and sign in. It works once, within 24 hours.
           </p>
@@ -78,7 +78,7 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
     <div className="grid min-h-screen place-items-center px-5 py-12">
       <div className="w-full max-w-[420px]">
         <Brand />
-        <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">
+        <h1 className="display mt-10 text-[2.5rem] font-semibold leading-tight tracking-[-0.035em]">
           {mode === 'login' ? 'Log in to Fincile' : 'Start your free audit'}
         </h1>
         <p className="mt-2 text-muted-foreground">
@@ -103,7 +103,7 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
           )}
           <div className="grid gap-2">
             <label htmlFor="email" className="text-sm font-medium">Email</label>
-            <input id="email" name="email" type="email" className="field-input" autoComplete="email" required />
+            <input id="email" name="email" type="email" className="field-input" autoComplete="email" defaultValue={params.get('email') ?? ''} required />
           </div>
           <div className="grid gap-2">
             <label htmlFor="password" className="text-sm font-medium">Password</label>

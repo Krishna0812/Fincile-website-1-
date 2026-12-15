@@ -13,11 +13,11 @@ export default function WhyMatters() {
     <section id="why" className="py-24 md:py-32">
       <div className="wrap">
         <div className="mb-14 max-w-[760px]" data-reveal>
-          <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]">Why your Shopify payouts never match your bank, and where to look.</h2>
+          <h2 className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]">Why your Shopify payouts never match your bank, and where to look.</h2>
           <p className="mt-4 text-muted-foreground">One source of truth, checked against every place the money actually moves.</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-[1fr_1.25fr]">
-          <div className="flex min-h-[320px] flex-col justify-between gap-10 rounded-[14px] bg-foreground p-9 text-background" data-reveal>
+          <div className="flex min-h-[320px] flex-col justify-between gap-10 rounded-[20px] bg-foreground p-9 text-background" data-reveal>
             <span className="flex items-center gap-2 font-mono text-xs opacity-75"><GatewayLogo icon={siShopify} size={28} />Source of truth</span>
             <div>
               <h3 className="text-2xl font-semibold tracking-[-0.03em] text-background">Shopify Master Orders</h3>

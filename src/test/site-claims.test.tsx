@@ -51,11 +51,16 @@ describe('install and log in links', () => {
   });
 
   it('start buttons go to the website signup; Log in goes to the website login', () => {
-    for (const el of [<Hero />, <EarlyAccess />, <HowItWorks />]) {
+    for (const el of [<EarlyAccess />, <HowItWorks />]) {
       const starts = links(show(el)).filter((l) => /start/i.test(l.text));
       expect(starts.length).toBeGreaterThan(0);
       for (const l of starts) expect(l.href).toBe('/signup');
     }
+    // The hero's one action is an email form that goes to the same signup page (also without JavaScript).
+    const hero = show(<Hero />).querySelector('form');
+    expect(hero?.getAttribute('action')).toBe('/signup');
+    expect(hero?.querySelector('button[type="submit"]')?.textContent).toMatch(/start free audit/i);
+    for (const l of links(show(<Hero />)).filter((l) => /start/i.test(l.text))) expect(l.href).toBe('/signup');
     const nav = links(show(<Navbar />));
     expect(nav).toContainEqual({ text: 'Log in', href: '/login' });
     expect(nav).toContainEqual({ text: 'Start free audit', href: '/signup' });

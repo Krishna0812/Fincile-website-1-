@@ -51,7 +51,7 @@ export default function BlogRefundNotInStripe() {
             <span className="inline-block text-xs font-semibold tracking-[0.16em] uppercase text-teal mb-4">
               Payment Reconciliation
             </span>
-            <h1 className="text-3xl md:text-4xl font-bold text-navy leading-tight mb-5" style={{ textWrap: 'balance' }}>
+            <h1 className="display text-3xl md:text-4xl font-bold text-navy leading-tight mb-5" style={{ textWrap: 'balance' }}>
               Shopify Refund Not Showing in Stripe? Here's Why
             </h1>
             <div className="flex items-center gap-3 text-sm text-text-secondary">

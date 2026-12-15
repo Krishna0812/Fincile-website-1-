@@ -55,7 +55,7 @@ export default function MarkdownContent({ source }: { source: string }) {
         }
         if (/^##\s/.test(block)) {
           return (
-            <h2 key={i} className="text-xl md:text-2xl font-bold text-navy mt-12 mb-4 leading-snug" style={{ textWrap: 'balance' }}>
+            <h2 key={i} className="display text-xl md:text-2xl font-bold text-navy mt-12 mb-4 leading-snug" style={{ textWrap: 'balance' }}>
               {inline(block.replace(/^##\s/, ''))}
             </h2>
           );

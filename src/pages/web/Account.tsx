@@ -81,7 +81,7 @@ export function BillingPage() {
   const products: Product[] = data?.features.closechase ? ['payments', 'closechase'] : ['payments'];
   return (
     <AppShell user={me?.user ?? null} closechase={me?.features.closechase}>
-      <h1 className="text-[2rem] font-semibold tracking-[-0.035em]">Account</h1>
+      <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Account</h1>
       <div className="mt-4"><Tabs closechase={!!me?.features.closechase} /></div>
       {(meError || error) && <div className="mb-6"><ErrorNote>{meError || error}</ErrorNote></div>}
       {notice && <p role="status" className="mb-6 text-sm text-primary">{notice}</p>}
@@ -228,7 +228,7 @@ export function TeamPage() {
   const manager = data && (data.role === 'owner' || data.role === 'admin');
   return (
     <AppShell user={me?.user ?? null} closechase={me?.features.closechase}>
-      <h1 className="text-[2rem] font-semibold tracking-[-0.035em]">Account</h1>
+      <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Account</h1>
       <div className="mt-4"><Tabs closechase={!!me?.features.closechase} /></div>
       {me && !me.features.closechase && <p className="text-muted-foreground">Teams are not available yet.</p>}
       {(meError || error) && <div className="mb-6"><ErrorNote>{meError || error}</ErrorNote></div>}

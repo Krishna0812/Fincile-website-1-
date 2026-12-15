@@ -68,8 +68,8 @@ export default function Contact() {
     <section id="contact" className="bg-secondary py-24 md:py-32">
       <div className="wrap grid items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-[72px]">
         <div data-reveal>
-          <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]">Request your audit.</h2>
-          <p className="mt-4 text-muted-foreground">We'll review your situation and confirm whether Fincile is the right fit for your store.</p>
+          <h2 className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]">Prefer we run the audit for you?</h2>
+          <p className="mt-4 text-muted-foreground">Send your store details and we'll confirm the fit, then run the first audit with you. Most people start on their own with the free audit above.</p>
           <ol className="my-9 grid gap-5 [counter-reset:s]">
             {['Send us your contact details and store context.', 'We confirm scope and send a secure upload link for your files.', 'Your audit report arrives within 24 hours of receiving your data.'].map((t) => (
               <li key={t} className="grid grid-cols-[32px_1fr] gap-3.5 text-muted-foreground [counter-increment:s] before:grid before:h-8 before:w-8 before:place-items-center before:rounded-full before:border before:border-input before:font-mono before:text-sm before:text-foreground before:content-[counter(s)]">

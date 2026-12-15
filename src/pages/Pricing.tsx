@@ -26,7 +26,7 @@ export default function Pricing() {
       <main id="main">
         <section className="pb-16 pt-14 md:pt-20">
           <div className="wrap">
-            <h1 className="max-w-[18ch] text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.6rem]">
+            <h1 className="display max-w-[18ch] text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.6rem]">
               Pricing that costs 20% less than the cheapest alternative.
             </h1>
             <p className="mt-5 max-w-[56ch] text-lg text-muted-foreground">Start with a free audit. Pay only when you need more orders or more audits. {TRIAL_LINE}</p>
@@ -61,7 +61,7 @@ export default function Pricing() {
               return (
                 <article
                   key={p.id}
-                  className={`flex flex-col rounded-[14px] border p-7 transition-colors duration-300 ${on ? 'border-primary bg-accent' : 'border-border bg-card'}`}
+                  className={`flex flex-col rounded-[20px] border p-7 transition-colors duration-300 ${on ? 'border-primary bg-accent' : 'border-border bg-card'}`}
                   aria-current={on ? 'true' : undefined}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -94,7 +94,7 @@ export default function Pricing() {
         <section className="border-t border-border py-24" aria-labelledby="compare-h">
           <div className="wrap">
             <div className="max-w-[720px]" data-reveal>
-              <h2 id="compare-h" className="text-[2rem] font-semibold leading-[1.06] md:text-[2.6rem]">How we set these prices.</h2>
+              <h2 id="compare-h" className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.25rem]">How we set these prices.</h2>
               <p className="mt-4 text-muted-foreground">
                 Each paid plan is exactly 20% below the cheapest of these tools at the same monthly order volume. List prices, monthly billing, US dollars, checked on {COMPETITORS.checked}. They post your books to Xero or QuickBooks; Fincile audits payouts for errors, so the match is close, not identical.
               </p>

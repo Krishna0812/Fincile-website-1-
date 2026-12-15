@@ -1,3 +1,4 @@
+import { PageErrorBoundary, PageLoading } from "./components/RouteStates";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Index from "./pages/Index.tsx";
@@ -14,6 +15,7 @@ const BlogRefundNotInStripe = lazy(() => import("./pages/BlogRefundNotInStripe.t
 const BlogPayPalReconciliation = lazy(() => import("./pages/BlogPayPalReconciliation.tsx"));
 const BlogBNPLReconciliation = lazy(() => import("./pages/BlogBNPLReconciliation.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
+const Roadmap = lazy(() => import("./pages/Roadmap.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const SecurityPage = lazy(() => import("./pages/SecurityPage.tsx"));
 const CloseChaseLanding = lazy(() => import("./pages/CloseChaseLanding.tsx"));
@@ -37,13 +39,15 @@ const WebAdmin = lazy(() => import("./pages/web/WebAdmin.tsx").then((m) => ({ de
 
 const App = () => (
   <BrowserRouter>
-        <Suspense fallback={<div className="min-h-screen" />}>
+        <PageErrorBoundary>
+        <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/payments" element={<Index />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/security" element={<SecurityPage />} />
+          <Route path="/roadmap" element={<Roadmap />} />
           {CLOSECHASE_LAUNCHED && <Route path="/closechase" element={<CloseChaseLanding />} />}
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
@@ -77,6 +81,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </PageErrorBoundary>
   </BrowserRouter>
 );
 

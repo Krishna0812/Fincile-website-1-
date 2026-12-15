@@ -31,14 +31,14 @@ export default function CloseChaseLanding() {
       <main id="main">
         <section className="pb-16 pt-14 md:pt-20">
           <div className="wrap">
-            <h1 className="max-w-[18ch] text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.6rem]">Stop chasing clients for month-end documents.</h1>
+            <h1 className="display max-w-[18ch] text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] md:text-[3.6rem]">Stop chasing clients for month-end documents.</h1>
             <p className="mt-5 max-w-[56ch] text-lg text-muted-foreground">CloseChase sends each client a checklist and a secure upload link, reminds them for you, and shows what is still missing.</p>
             <Link to="/signup?next=/app/closechase" className="btn btn-primary mt-8">Start free <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
           </div>
         </section>
         <section className="border-t border-border py-20" aria-labelledby="how-h">
           <div className="wrap">
-            <h2 id="how-h" className="text-[2rem] font-semibold">How it works</h2>
+            <h2 id="how-h" className="display text-[2.5rem] font-semibold">How it works</h2>
             <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               {STEPS.map(([t, d], i) => (
                 <li key={t} className="panel p-6"><p className="num text-sm text-muted-foreground">{i + 1}</p><h3 className="mt-2 font-semibold">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></li>
@@ -48,10 +48,10 @@ export default function CloseChaseLanding() {
         </section>
         <section className="border-t border-border py-20" aria-labelledby="price-h">
           <div className="wrap">
-            <h2 id="price-h" className="text-[2rem] font-semibold">Pricing</h2>
+            <h2 id="price-h" className="display text-[2.5rem] font-semibold">Pricing</h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CC_PLANS.map((p) => (
-                <article key={p.id} className="flex flex-col rounded-[14px] border border-border bg-card p-7">
+                <article key={p.id} className="flex flex-col rounded-[20px] border border-border bg-card p-7">
                   <h3 className="text-lg font-semibold">{p.name}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{p.pitch}</p>
                   <p className="mt-6"><span className="num text-[2.4rem] font-medium tracking-[-0.03em]">{money(p.monthly)}</span><span className="text-muted-foreground">{p.monthly ? ' /month' : ''}</span></p>

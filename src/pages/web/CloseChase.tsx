@@ -156,7 +156,7 @@ export function CcHome() {
     <Shell me={me}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[2rem] font-semibold tracking-[-0.035em]">CloseChase</h1>
+          <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">CloseChase</h1>
           <p className="mt-1 text-sm"><Link to="/app/closechase/reports" className="link">Monthly reports</Link></p>
         </div>
         <div className="flex flex-wrap items-end gap-3 text-sm">
@@ -372,7 +372,7 @@ export function CcClient() {
   return (
     <Shell me={me}>
       <p className="text-sm"><Link to="/app/closechase" className="link">CloseChase</Link></p>
-      <h1 className="mt-2 text-[2rem] font-semibold tracking-[-0.035em]">{c?.name ?? <span className="skeleton inline-block h-8 w-48" />}</h1>
+      <h1 className="display mt-2 text-[2.5rem] font-semibold tracking-[-0.035em]">{c?.name ?? <span className="skeleton inline-block h-8 w-48" />}</h1>
       {c?.archived_at && <p className="chip mt-3">Archived</p>}
       {(meError || error) && <div className="mt-6"><ErrorNote>{meError || error}</ErrorNote></div>}
       {saved && <p role="status" className="mt-6 text-sm text-primary">{saved}</p>}
@@ -530,7 +530,7 @@ export function CcCycle() {
   return (
     <Shell me={me}>
       <p className="text-sm"><Link to="/app/closechase" className="link">CloseChase</Link>{y && <> / <Link to={`/app/closechase/clients/${y.client_id}`} className="link">{y.client_name}</Link></>}</p>
-      <h1 className="mt-2 text-[2rem] font-semibold tracking-[-0.035em]">{y ? <>{y.client_name}, <span className="num">{y.period}</span></> : <span className="skeleton inline-block h-8 w-64" />}</h1>
+      <h1 className="display mt-2 text-[2.5rem] font-semibold tracking-[-0.035em]">{y ? <>{y.client_name}, <span className="num">{y.period}</span></> : <span className="skeleton inline-block h-8 w-64" />}</h1>
       {(meError || error) && <div className="mt-6"><ErrorNote>{meError || error}</ErrorNote></div>}
       {notice && <p role="status" className="mt-6 text-sm text-primary">{notice}</p>}
 
@@ -663,7 +663,7 @@ export function CcReports() {
     <Shell me={me}>
       <p className="text-sm print:hidden"><Link to="/app/closechase" className="link">CloseChase</Link></p>
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-[2rem] font-semibold tracking-[-0.035em]">Monthly report</h1>
+        <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Monthly report</h1>
         <div className="flex flex-wrap items-end gap-2 print:hidden">
           <div className="grid gap-2"><label htmlFor="r-period" className="text-sm font-medium">Period</label><input id="r-period" type="month" className="field-input" value={period} onChange={(e) => e.target.value && setPeriod(e.target.value)} /></div>
           {data?.canExport && <a className="btn btn-ghost" href={`/api/closechase/reports?period=${period}&format=csv`}><Download size={16} aria-hidden="true" /> CSV</a>}

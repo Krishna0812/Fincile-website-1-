@@ -15,6 +15,7 @@ const routes = [
   "/pricing",
   "/closechase",
   "/security",
+  "/roadmap",
   "/privacy",
   "/terms",
   "/blog",

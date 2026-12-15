@@ -6,7 +6,7 @@ export default function FAQ() {
     <section id="faq" className="py-24 md:py-32">
       <div className="wrap grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-[72px]">
         <div className="lg:sticky lg:top-28">
-          <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.6rem]">Shopify payout reconciliation, common questions.</h2>
+          <h2 className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.25rem]">Shopify payout reconciliation, common questions.</h2>
           <p className="mt-4 max-w-[52ch] text-muted-foreground">What Shopify merchants ask about payout mismatches, missing payments and reconciliation errors.</p>
         </div>
         <div>

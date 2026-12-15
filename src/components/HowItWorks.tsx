@@ -11,7 +11,7 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-secondary py-24 md:py-32">
       <div className="wrap">
-        <h2 className="mb-14 text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]" data-reveal>Data in, audit out.</h2>
+        <h2 className="display mb-14 text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]" data-reveal>Data in, audit out.</h2>
         <ol className="grid gap-9 md:grid-cols-3 md:gap-0">
           {steps.map((s, i) => (
             <li key={s.title} className="md:pr-9" data-reveal style={{ transitionDelay: `${i * 80}ms` }}>

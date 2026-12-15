@@ -50,7 +50,7 @@ export function WebRun() {
         </div>
       ) : (
         <>
-          <h1 className="mt-4 text-[2rem] font-semibold tracking-[-0.035em]">Audit of {new Date(run.createdAt).toLocaleDateString()}</h1>
+          <h1 className="display mt-4 text-[2.5rem] font-semibold tracking-[-0.035em]">Audit of {new Date(run.createdAt).toLocaleDateString()}</h1>
           <dl className="panel mt-6 grid grid-cols-2 md:grid-cols-4">
             {[
               ['Transactions', String(run.report.totalTransactions), ''],

@@ -113,7 +113,7 @@ export default function Blog() {
 
           <div className="mb-12">
             <span className="text-xs font-semibold tracking-[0.16em] uppercase text-teal mb-3 block">Fincile Blog</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-navy mb-4" style={{ textWrap: 'balance' }}>
+            <h1 className="display text-3xl md:text-4xl font-bold text-navy mb-4" style={{ textWrap: 'balance' }}>
               Shopify Revenue & Reconciliation Guides
             </h1>
             <p className="text-base text-text-secondary leading-relaxed">

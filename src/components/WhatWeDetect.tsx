@@ -13,14 +13,14 @@ function Mini({ rows }: { rows: [string, string, boolean?][] }) {
   );
 }
 
-const cell = 'flex flex-col gap-3 rounded-[14px] border border-border bg-card p-7';
+const cell = 'flex flex-col gap-3 rounded-[20px] border border-border bg-card p-7';
 const icon = 'text-primary';
 
 export default function WhatWeDetect() {
   return (
-    <section id="what-we-detect" className="pb-24 md:pb-32">
+    <section id="what-we-detect" className="dark band py-24 md:py-32">
       <div className="wrap">
-        <h2 className="mb-14 max-w-[760px] text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]" data-reveal>
+        <h2 className="display mb-14 max-w-[760px] text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]" data-reveal>
           6 Shopify payout problems Fincile detects automatically.
         </h2>
         <div className="grid gap-4 md:grid-cols-6">

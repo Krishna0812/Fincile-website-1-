@@ -22,7 +22,7 @@ export default function Security() {
   return (
     <section id="security" className="py-24 md:py-32">
       <div className="wrap grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[72px]">
-        <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]" data-reveal>
+        <h2 className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]" data-reveal>
           Your data stays secure. <span className="block text-muted-foreground">No store access. Results only. Never sold.</span>
         </h2>
         <ul data-reveal>

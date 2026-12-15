@@ -20,7 +20,7 @@ export function WebAdmin() {
 
   return (
     <AppShell user={me}>
-      <h1 className="text-[2rem] font-semibold tracking-[-0.035em]">Website users</h1>
+      <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Website users</h1>
       <div className="mt-6">
         {error ? (
           <ErrorNote>{error}</ErrorNote>

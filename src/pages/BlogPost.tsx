@@ -60,7 +60,7 @@ function PostView({ post }: { post: MarkdownPost }) {
           </div>
 
           <div className="mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold text-navy leading-tight mb-5" style={{ textWrap: 'balance' }}>
+            <h1 className="display text-3xl md:text-4xl font-bold text-navy leading-tight mb-5" style={{ textWrap: 'balance' }}>
               {post.title}
             </h1>
             <div className="text-sm text-text-secondary">

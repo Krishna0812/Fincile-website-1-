@@ -8,7 +8,7 @@ export default function EarlyAccess() {
       <div className="wrap">
         <div className="grid items-center gap-10 rounded-3xl bg-accent px-6 py-10 md:grid-cols-[1.15fr_1fr] md:gap-14 md:p-16" data-reveal>
           <div>
-            <h2 className="text-[2rem] font-semibold leading-[1.06] md:text-[2.6rem]">Run your first audit free. No card required.</h2>
+            <h2 className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.25rem]">Run your first audit free. No card required.</h2>
             <p className="mt-4 max-w-[52ch] text-muted-foreground">
               Run your first audit free (up to 100 orders). See exactly what your store might be missing before you pay anything.
             </p>

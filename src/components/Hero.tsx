@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Download, Rows3 } from 'lucide-react';
 import { siAdyen, siAfterpay, siBraintree, siKlarna, siPaypal, siRazorpay, siShopify, siSquare, siStripe } from 'simple-icons';
 
@@ -74,23 +75,52 @@ function Report() {
 
 const gateways = [siShopify, siStripe, siPaypal, siSquare, siKlarna, siAfterpay, siBraintree, siAdyen, siRazorpay];
 
+// One action, like the reference: an email field that carries the address into sign-up.
+function StartForm() {
+  const navigate = useNavigate();
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const email = String(new FormData(e.currentTarget).get('email') || '').trim();
+    navigate(email ? `/signup?email=${encodeURIComponent(email)}` : '/signup');
+  };
+  return (
+    <form action="/signup" method="get" onSubmit={submit} className="mt-9 max-w-[520px]" aria-label="Start a free audit">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:rounded-full sm:border sm:border-input sm:bg-card sm:p-1.5 sm:transition-[border-color,box-shadow] sm:focus-within:border-foreground sm:focus-within:shadow-[0_0_0_3px_hsl(var(--foreground)/0.12)]">
+        <label htmlFor="hero-email" className="sr-only">Work email</label>
+        <input
+          id="hero-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          placeholder="you@yourstore.com"
+          className="field-input sm:h-11 sm:flex-1 sm:border-0 sm:bg-transparent sm:pl-4 sm:shadow-none sm:focus:shadow-none"
+        />
+        <button type="submit" className="btn btn-primary w-full sm:h-11 sm:w-auto">
+          Start free audit <ArrowRight size={18} className="arrow" aria-hidden="true" />
+        </button>
+      </div>
+      <p className="mt-3.5 pl-1 text-sm text-muted-foreground">
+        Free for up to 100 orders. No card needed. <Link to="/pricing" className="link">See pricing</Link>
+      </p>
+    </form>
+  );
+}
+
 export default function Hero() {
   return (
     <>
-      <section className="pb-20 pt-12 md:pb-24 md:pt-20">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-16">
+      <section className="pb-16 pt-10 md:pb-24 md:pt-20">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
-            <p className="mb-5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent-foreground">Shopify payout reconciliation</p>
-            <h1 className="text-[2.6rem] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-5xl lg:text-[4rem]">
-              Check Shopify orders against <span className="text-primary">all your gateways at once.</span>
+            <p className="kicker mb-6">Shopify payout reconciliation</p>
+            <h1 className="display text-[2.9rem] sm:text-[3.75rem] lg:text-[4.75rem]">
+              Check Shopify orders against <em className="text-primary">all your gateways at once.</em>
             </h1>
-            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
               Upload your Shopify orders and the payout files from Shopify Payments, PayPal, Stripe and 8 more. Fincile shows every order that doesn't match. No app to install, so bookkeepers can check any client's store.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/signup" className="btn btn-primary">Start free audit <ArrowRight size={18} className="arrow" aria-hidden="true" /></Link>
-              <Link to="/pricing" className="btn btn-ghost">See pricing</Link>
-            </div>
+            <StartForm />
           </div>
           <Report />
         </div>

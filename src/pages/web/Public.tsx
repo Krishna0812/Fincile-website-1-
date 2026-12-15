@@ -82,7 +82,7 @@ export function UploadPage() {
       {error && <div className="mt-10"><ErrorNote>{error}</ErrorNote></div>}
       {view && (
         <>
-          <h1 className="mt-10 text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">Documents for {view.clientName}, <span className="num">{view.period}</span></h1>
+          <h1 className="display mt-10 text-[2.1rem] font-semibold leading-tight tracking-[-0.03em]">Documents for {view.clientName}, <span className="num">{view.period}</span></h1>
           <p className="mt-2 text-muted-foreground">{view.orgName} asked for these documents. Due <time dateTime={view.dueAt}>{new Date(view.dueAt).toLocaleDateString()}</time>. You do not need an account.</p>
           {notice && <p role="status" className="mt-6 rounded-lg bg-primary/10 px-3.5 py-3 text-sm text-primary">{notice}</p>}
           <ul className="mt-8 grid gap-4">
@@ -150,7 +150,7 @@ export function ResetPage() {
 
   return (
     <Frame>
-      <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">{token ? 'Choose a new password' : 'Reset your password'}</h1>
+      <h1 className="display mt-10 text-[2.5rem] font-semibold leading-tight tracking-[-0.035em]">{token ? 'Choose a new password' : 'Reset your password'}</h1>
       {sent ? (
         <p role="status" className="mt-6 text-muted-foreground">If an account uses that email, we sent a reset link. It works once and expires in 1 hour.</p>
       ) : (
@@ -202,7 +202,7 @@ export function JoinPage() {
 
   return (
     <Frame>
-      <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">Join your team on Fincile</h1>
+      <h1 className="display mt-10 text-[2.5rem] font-semibold leading-tight tracking-[-0.035em]">Join your team on Fincile</h1>
       <p className="mt-2 text-muted-foreground">Log in or sign up with the email the invite was sent to, then accept.</p>
       {error && <div className="mt-6"><ErrorNote>{error}</ErrorNote></div>}
       <div className="mt-8 grid gap-3">
@@ -229,7 +229,7 @@ export function VerifyPage() {
 
   return (
     <Frame>
-      <h1 className="mt-10 text-[2rem] font-semibold leading-tight tracking-[-0.035em]">Confirming your email</h1>
+      <h1 className="display mt-10 text-[2.5rem] font-semibold leading-tight tracking-[-0.035em]">Confirming your email</h1>
       {error ? (
         <>
           <div className="mt-6"><ErrorNote>{error}</ErrorNote></div>

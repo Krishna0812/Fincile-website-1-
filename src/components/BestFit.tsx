@@ -20,7 +20,7 @@ export default function BestFit() {
   return (
     <section className="border-t border-border py-24 md:py-32">
       <div className="wrap">
-        <h2 className="mb-12 max-w-[760px] text-[2rem] font-semibold leading-[1.06] md:text-[2.85rem]" data-reveal>Built for Shopify merchants with reconciliation pain.</h2>
+        <h2 className="display mb-12 max-w-[760px] text-[2.5rem] font-semibold leading-[1.06] md:text-[3.6rem]" data-reveal>Built for Shopify merchants with reconciliation pain.</h2>
         <div data-reveal>
           <div role="tablist" aria-label="Who Fincile is for" className="mb-7 flex flex-wrap gap-2">
             {fits.map((f, i) => (
