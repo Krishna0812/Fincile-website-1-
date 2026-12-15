@@ -17,14 +17,14 @@ const links = [
 
 export function Brand({ to = '/' }: { to?: string }) {
   return (
-    <Link to={to} className="display flex items-center gap-2.5 text-[1.2rem]" aria-label="Fincile home">
+    <Link to={to} className="display flex shrink-0 items-center gap-2.5 text-[1.2rem]" aria-label="Fincile home">
       <img src={mark} alt="" width={49} height={24} className="h-6 w-auto" />
       Fincile
     </Link>
   );
 }
 
-const item = 'whitespace-nowrap rounded-lg px-3 py-2 text-[0.92rem] text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground';
+const item = 'whitespace-nowrap rounded-lg px-2.5 py-2 xl:px-3 text-[0.92rem] text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
