@@ -97,7 +97,7 @@ export function WebDashboard() {
   const current = PLANS.find((p) => p.id === user?.plan);
 
   return (
-    <AppShell user={user} closechase={closechase}>
+    <AppShell user={user} closechase={closechase} product="payments">
       <h1 className="display text-[2.5rem] font-semibold tracking-[-0.035em]">Audits</h1>
       {loadError && <div className="mt-6 flex flex-wrap items-center gap-3"><ErrorNote>{loadError}</ErrorNote><button type="button" className="btn btn-ghost btn-sm" onClick={load}>Retry</button></div>}
 

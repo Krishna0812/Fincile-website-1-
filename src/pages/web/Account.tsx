@@ -69,7 +69,7 @@ export function TeamPage() {
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <section className="panel p-6" aria-labelledby="mem-h">
             <h2 id="mem-h" className="text-lg font-semibold">Members</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{data.seats > 1 ? `${data.members.length + data.invites.length} of ${data.seats} seats used, including pending invites.` : 'Team members are not available on this account.'}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{data.seats > 1 ? `${data.members.length + data.invites.length} of ${data.seats} seats used, including pending invites.` : 'Team members are not part of Fincile yet.'}</p>
             <ul className="mt-4 grid gap-3 text-sm">
               {data.members.map((m) => (
                 <li key={m.id} className="flex flex-wrap items-center justify-between gap-2">

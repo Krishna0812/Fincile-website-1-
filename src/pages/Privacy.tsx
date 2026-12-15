@@ -22,7 +22,7 @@ const sections = [
     h: 'How we use it',
     body: (
       <>
-        <p>We use your data only to run Fincile: to sign you in, run and store your audits, apply your plan limits, bill your subscription, answer audit requests, and understand which pages help visitors.</p>
+        <p>We use your data only to run Fincile: to sign you in, run and store your audits, apply your usage limits, answer audit requests, and understand which pages help visitors.</p>
         <p>We never sell your data, and we do not use your audit data to train models or for advertising.</p>
       </>
     ),

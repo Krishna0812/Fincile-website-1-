@@ -7,8 +7,8 @@ import { api, type WebUser } from '@/lib/webApi';
 const navLink = 'rounded-lg px-2 py-2 sm:px-3 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground';
 
 /** `closechase` shows the product switcher (feature flag). */
-export function AppShell({ user, children, closechase, product = 'payments' }: {
-  user: WebUser | null; children: React.ReactNode; closechase?: boolean; product?: 'payments' | 'closechase';
+export function AppShell({ user, children, closechase, product }: {
+  user: WebUser | null; children: React.ReactNode; closechase?: boolean; product?: 'payments' | 'closechase'; /** Tab to highlight; none on Account and Admin. */
 }) {
   const navigate = useNavigate();
   const logout = async () => {

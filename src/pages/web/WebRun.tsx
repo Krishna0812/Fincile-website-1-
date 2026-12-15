@@ -38,7 +38,7 @@ export function WebRun() {
   };
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} product="payments">
       <Link to="/app" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16} aria-hidden="true" />All audits</Link>
       {error ? (
         <div className="mt-6 max-w-lg"><ErrorNote>{error}</ErrorNote></div>

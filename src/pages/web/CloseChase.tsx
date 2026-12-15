@@ -378,7 +378,7 @@ export function CcClient() {
                 <div className="grid gap-2">
                   <label htmlFor="r-days" className="text-sm font-medium">Days after the request</label>
                   <input id="r-days" name="days" className="field-input" defaultValue={data.reminders.days.join(', ')} disabled={!data.reminders.canCustomize} aria-describedby="r-help" />
-                  <p id="r-help" className="text-sm text-muted-foreground">{data.reminders.canCustomize ? 'Up to 5 numbers between 1 and 60, separated by commas.' : 'Custom days are not available on this account.'}</p>
+                  <p id="r-help" className="text-sm text-muted-foreground">{data.reminders.canCustomize ? 'Up to 5 numbers between 1 and 60, separated by commas.' : 'Custom reminder days are not part of Tieout yet.'}</p>
                 </div>
                 <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="paused" className="size-4 accent-[hsl(var(--primary))]" defaultChecked={data.reminders.paused} disabled={!data.reminders.canCustomize} /> Pause reminders for this client</label>
                 {data.reminders.canCustomize && <button type="submit" className="btn btn-ghost justify-self-start" disabled={!!busy} aria-busy={busy === 'rem'}>Save reminders</button>}
@@ -622,7 +622,7 @@ export function CcReports() {
     setError('');
     api<Report>(`/api/closechase/reports?period=${period}`).then(setData).catch((e) => {
       setData(null);
-      setError(e instanceof ApiError && e.status === 402 ? 'Monthly reports are not available on this account.' : e instanceof Error ? e.message : 'Could not load the report.');
+      setError(e instanceof ApiError && e.status === 402 ? 'Monthly reports are not part of Tieout yet.' : e instanceof Error ? e.message : 'Could not load the report.');
     });
   }, [me, period]);
 

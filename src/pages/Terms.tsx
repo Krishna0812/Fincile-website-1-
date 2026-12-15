@@ -38,7 +38,7 @@ const sections = [
     body: (
       <ul>
         <li>Upload only data you are allowed to process.</li>
-        <li>Do not try to get around plan limits, billing or security.</li>
+        <li>Do not try to get around usage limits or security.</li>
         <li>Do not reverse-engineer, scrape or overload the service.</li>
         <li>Do not use Fincile to break any law or your payment processor's terms.</li>
       </ul>
