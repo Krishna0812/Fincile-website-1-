@@ -101,22 +101,42 @@ function StartForm() {
         </button>
       </div>
       <p className="mt-3.5 pl-1 text-sm text-muted-foreground">
-        Free for up to 100 orders. No card needed. <Link to="/pricing" className="link">See pricing</Link>
+        Free to use. No card needed.
       </p>
     </form>
+  );
+}
+
+// The page's one h1. It sits above the fold at every width, so bookkeepers see Tieout first.
+function TieoutHeading() {
+  return (
+    <section aria-labelledby="tieout-h" className="border-b border-border bg-accent">
+      <div className="wrap flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:gap-10 md:py-9">
+        <div>
+          <p className="kicker mb-3">For bookkeepers</p>
+          <h1 id="tieout-h" className="display max-w-[22ch] text-[2rem] leading-[1.05] sm:text-[2.5rem] lg:text-[3rem]">
+            <span className="text-primary">Tieout</span> collects your clients' month-end documents for you.
+          </h1>
+        </div>
+        <Link to="/tieout" className="btn btn-primary min-h-11 shrink-0 self-start md:self-auto">
+          See how Tieout works <ArrowRight size={18} className="arrow" aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
   );
 }
 
 export default function Hero() {
   return (
     <>
+      <TieoutHeading />
       <section className="pb-16 pt-10 md:pb-24 md:pt-20">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
           <div>
             <p className="kicker mb-6">Shopify payout reconciliation</p>
-            <h1 className="display text-[2.9rem] sm:text-[3.75rem] lg:text-[4.75rem]">
+            <h2 className="display text-[2.9rem] sm:text-[3.75rem] lg:text-[4.75rem]">
               Check Shopify orders against <em className="text-primary">all your gateways at once.</em>
-            </h1>
+            </h2>
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
               Upload your Shopify orders and the payout files from Shopify Payments, PayPal, Stripe and 8 more. Fincile shows every order that doesn't match. No app to install, so bookkeepers can check any client's store.
             </p>
