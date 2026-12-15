@@ -114,7 +114,7 @@ function TieoutHeading() {
       <div className="wrap flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:gap-10 md:py-9">
         <div>
           <p className="kicker mb-3">For bookkeepers</p>
-          <h1 id="tieout-h" className="display max-w-[20ch] text-[2.25rem] leading-[1.05] sm:text-[3rem] lg:text-[4rem]">
+          <h1 id="tieout-h" className="display max-w-[20ch] lg:max-w-none text-[2.25rem] leading-[1.05] sm:text-[3rem] lg:text-[4rem]">
             <span className="text-primary">Tieout</span> collects your clients' month-end documents for you.
           </h1>
         </div>
