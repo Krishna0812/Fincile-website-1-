@@ -33,6 +33,14 @@ export async function dodo<T>(env: Env, method: string, path: string, body?: unk
   return (await res.json().catch(() => ({}))) as T;
 }
 
+/** Authenticated Dodo call that returns raw bytes, for PDFs. */
+export async function dodoBytes(env: Env, path: string): Promise<ArrayBuffer> {
+  if (!env.DODO_PAYMENTS_API_KEY) throw new Error("Billing is not configured");
+  const res = await fetch(`${dodoBaseUrl(env)}${path}`, { headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}` } });
+  if (!res.ok) throw new Error(`Dodo GET ${path.split("/")[1]} failed: ${res.status}`);
+  return res.arrayBuffer();
+}
+
 export async function createCheckoutUrl(
   env: Env,
   input: { userId: string; orgId: string; email: string; name: string; product: Product; plan: PaidPlan | CcPaidPlan }
@@ -47,7 +55,8 @@ export async function createCheckoutUrl(
     body: JSON.stringify({
       product_cart: [{ product_id: productId, quantity: 1 }],
       customer: { email: input.email, name: input.name || input.email },
-      return_url: `${env.WEBSITE_URL}${input.product === "closechase" ? "/app/closechase" : "/app"}?billing=return`,
+      // Back to the billing page, which reads the new subscription from Dodo at once (see /api/billing/sync).
+      return_url: `${env.WEBSITE_URL}/app/billing?billing=return`,
       cancel_url: `${env.WEBSITE_URL}/pricing`,
       // The site promises a 14-day trial on paid plans; set it here so it holds whatever the product says.
       subscription_data: { trial_period_days: 14 },

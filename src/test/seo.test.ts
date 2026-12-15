@@ -127,9 +127,10 @@ describe('site copy matches what the product supports', () => {
   it('never offers a PDF report, since the app exports CSV only', () => {
     for (const { f, text } of copy) {
       for (const line of text.split('\n').filter((l) => /PDF/.test(l))) {
-        // Fine: generic buying advice, CloseChase's browser print button, and PDF as an accepted upload type.
+        // Fine: generic buying advice, CloseChase's browser print button, PDF as an accepted upload type,
+        // and the billing page's invoice download (a payment-provider invoice, not a report).
         // Not fine: any claim that Fincile generates a PDF report or export.
-        expect(line, f).toMatch(/You need a file you can hand over, such as a CSV or PDF\.|Print or save PDF|'\.pdf,|PDF, PNG, JPG/);
+        expect(line, f).toMatch(/You need a file you can hand over, such as a CSV or PDF\.|Print or save PDF|'\.pdf,|PDF, PNG, JPG|>Download PDF<span className="sr-only"> for /);
       }
     }
   });

@@ -25,7 +25,7 @@ Local: `npx wrangler d1 execute DB --local --persist-to .wrangler/state --file=d
 | `DODO_PAYMENTS_API_KEY` | Checkout | Dodo dashboard, Developer → API Keys. Secret |
 | `DODO_PAYMENTS_WEBHOOK_KEY` | Webhook | Dodo dashboard, Developer → Webhooks, signing secret. Secret |
 | `DODO_PAYMENTS_ENVIRONMENT` | Checkout | `test_mode` (default) or `live_mode` |
-| `DODO_PRODUCT_STARTER`, `DODO_PRODUCT_GROWTH`, `DODO_PRODUCT_SCALE` | Checkout | Subscription product ids from the Dodo dashboard: $28, $44, $89 per month |
+| `DODO_PRODUCT_STARTER`, `DODO_PRODUCT_GROWTH`, `DODO_PRODUCT_SCALE` | Checkout | Subscription product ids from the Dodo dashboard: $29, $59, $99 per month |
 | `DODO_PRODUCT_CC_SOLO`, `DODO_PRODUCT_CC_PRO`, `DODO_PRODUCT_CC_FIRM` | CloseChase checkout | Subscription product ids: $29, $59, $99 per month |
 | `CLOSECHASE_ENABLED` | CloseChase | `true` turns CloseChase on. Anything else keeps it off (404) |
 | `WEBSITE_URL` | Checkout | Public site URL, no trailing slash. Used as return_url base |

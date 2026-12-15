@@ -33,4 +33,6 @@ export interface Env {
   // Test only: overrides Google's token endpoint. Never set in production.
   GOOGLE_TOKEN_URL?: string;
   RESEND_FROM_EMAIL?: string;
+  // Where billing webhook failure alerts go. Defaults to support@getfincile.com.
+  BILLING_ALERT_EMAIL?: string;
 }

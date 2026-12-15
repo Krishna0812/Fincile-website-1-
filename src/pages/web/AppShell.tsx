@@ -1,7 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut, Settings } from 'lucide-react';
 import { Brand } from '@/components/Navbar';
 import { api, type WebUser } from '@/lib/webApi';
+import { statusLine } from '@/lib/billing';
 
 /** Frame for signed-in pages. `user` is null while the session loads. */
 const navLink = 'rounded-lg px-2 py-2 sm:px-3 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground aria-[current=page]:bg-secondary aria-[current=page]:text-foreground';
@@ -36,7 +37,28 @@ export function AppShell({ user, children, closechase, plan, product }: {
           </div>
         </nav>
       </header>
+      <BillingBanner user={user} />
       <main id="main" className="wrap py-10 md:py-14">{children}</main>
+    </div>
+  );
+}
+
+/**
+ * Shown on every app page when payment failed, so nobody loses access by surprise.
+ * Owners and admins get a link to fix it; members are told who can.
+ */
+export function BillingBanner({ user }: { user: WebUser | null }) {
+  const { pathname } = useLocation();
+  const b = user?.billing;
+  if (!b || b.state !== 'past_due' || pathname === '/app/billing') return null;
+  return (
+    <div role="alert" className="border-b border-destructive/30 bg-destructive/10">
+      <p className="wrap flex flex-wrap items-center gap-x-3 gap-y-1 py-3 text-sm text-destructive">
+        <span>{statusLine(b)}</span>
+        {b.canManage
+          ? <Link to="/app/billing" className="font-semibold underline underline-offset-2">Fix payment</Link>
+          : <span>Ask your account owner to update the card.</span>}
+      </p>
     </div>
   );
 }

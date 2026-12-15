@@ -1,29 +1,11 @@
 // @vitest-environment node
 // Runs real signed Dodo webhooks through the handler against the real schema (SQLite in memory).
-import { readFileSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
-import { beforeEach, describe, expect, it } from "vitest";
+import type { DatabaseSync } from "node:sqlite";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { onRequestPost } from "./webhook";
-import { getEntitlements } from "../../lib/org";
+import { getBillingSummary, getEntitlements } from "../../lib/org";
 import type { Env } from "../../lib/env";
-
-type Bound = { sql: string; args: unknown[] };
-function d1(db: DatabaseSync) {
-  const stmt = (sql: string, args: unknown[] = []): Bound & Record<string, unknown> => {
-    const self = {
-      sql, args,
-      bind: (...a: unknown[]) => stmt(sql, a),
-      first: async <T,>() => (db.prepare(sql).get(...(args as never[])) ?? null) as T | null,
-      all: async <T,>() => ({ results: db.prepare(sql).all(...(args as never[])) as T[] }),
-      run: async () => { db.prepare(sql).run(...(args as never[])); return { success: true }; },
-    };
-    return self;
-  };
-  return {
-    prepare: (sql: string) => stmt(sql),
-    batch: async (list: Bound[]) => { for (const s of list) db.prepare(s.sql).run(...(s.args as never[])); return []; },
-  };
-}
+import { d1, freshDb } from "../../test/d1";
 
 const SECRET = Buffer.from("test-webhook-secret-32-bytes-long!").toString("base64");
 let n = 0;
@@ -44,10 +26,9 @@ const sub = (extra: Record<string, unknown> = {}) => ({
 });
 const plans = async () => getEntitlements(env, "org_u1", user);
 
+let db: DatabaseSync;
 beforeEach(() => {
-  const db = new DatabaseSync(":memory:");
-  db.exec(readFileSync("db/schema.sql", "utf8"));
-  db.prepare("INSERT INTO users (id, email, name, password_hash, created_at) VALUES ('u1', 'pat@example.com', 'Pat', 'x', '2026-12-01')").run();
+  db = freshDb();
   env = {
     DB: d1(db), DODO_PAYMENTS_WEBHOOK_KEY: `whsec_${SECRET}`,
     DODO_PRODUCT_STARTER: "prod_s", DODO_PRODUCT_GROWTH: "prod_g", DODO_PRODUCT_SCALE: "prod_sc",
@@ -99,5 +80,96 @@ describe("CloseChase billing, webhook to access", () => {
     await send(env, "subscription.active", sub({ subscription_id: "sub_p", product_id: "prod_g", metadata: { website_user_id: "u1" } }), "2026-12-14T00:00:00Z");
     expect((await plans()).payments).toBe("growth");
     expect((await plans()).closechase).toBe("pro");
+  });
+});
+
+describe("one plan: trial, renewal date, cancel, and failures", () => {
+  const growth = (extra: Record<string, unknown> = {}) => ({
+    subscription_id: "sub_p", product_id: "prod_g", status: "active", customer: { email: "pat@example.com", customer_id: "cus_1" },
+    metadata: { website_user_id: "u1", org_id: "org_u1", product: "payments", plan: "growth" },
+    created_at: new Date(Date.now() - 86_400_000).toISOString(), trial_period_days: 14,
+    next_billing_date: new Date(Date.now() + 13 * 86_400_000).toISOString(), ...extra,
+  });
+  const summary = () => getBillingSummary(env, "org_u1", user);
+  let mails: { to: string[]; subject: string }[];
+  beforeEach(() => {
+    mails = [];
+    Object.assign(env, { RESEND_API_KEY: "re_test", RESEND_FROM_EMAIL: "billing@getfincile.com", EMAIL_API_URL: "https://mail.test/emails" });
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      if (String(url).startsWith("https://mail.test")) mails.push(JSON.parse(String(init.body)));
+      return new Response(JSON.stringify({ id: "m1" }), { status: 200 });
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("creation: a trial checkout gives both tools at once and shows the trial end", async () => {
+    expect((await send(env, "subscription.active", growth(), new Date().toISOString())).status).toBe(200);
+    expect(await plans()).toEqual({ payments: "growth", closechase: "pro" });
+    const s = await summary();
+    expect(s.state).toBe("trialing");
+    expect(Date.parse(s.date!)).toBeCloseTo(Date.now() + 13 * 86_400_000, -6);
+  });
+
+  it("after the trial: renewal shows the next billing date", async () => {
+    await send(env, "subscription.active", growth({ created_at: new Date(Date.now() - 20 * 86_400_000).toISOString() }), new Date().toISOString());
+    expect((await summary()).state).toBe("active");
+  });
+
+  it("cancellation: cancel at period end keeps access, then expiry ends it", async () => {
+    await send(env, "subscription.active", growth(), "2026-12-14T00:00:00Z");
+    await send(env, "subscription.updated", growth({ cancel_at_next_billing_date: true }), "2026-12-14T01:00:00Z");
+    expect((await summary()).state).toBe("cancelling");
+    expect((await plans()).payments).toBe("growth");
+    await send(env, "subscription.expired", growth({ status: "expired" }), "2026-12-14T02:00:00Z");
+    expect((await plans()).payments).toBe("free");
+    expect((await summary()).state).toBe("cancelled");
+    const row = db.prepare("SELECT plan, status FROM subscriptions WHERE org_id = 'org_u1' AND product = 'payments'").get();
+    expect(row).toEqual({ plan: "growth", status: "cancelled" });
+  });
+
+  it("payment failure: past due keeps access for the grace period", async () => {
+    await send(env, "subscription.active", growth(), "2026-12-14T00:00:00Z");
+    await send(env, "subscription.on_hold", growth({ status: "on_hold" }), "2026-12-14T01:00:00Z");
+    expect((await summary()).state).toBe("past_due");
+    expect((await plans()).payments).toBe("growth");
+  });
+
+  it("no matching account: answers 200 (no pointless retries), records it and emails one alert", async () => {
+    const data = growth({ metadata: {}, customer: { email: "stranger@example.com" } });
+    expect((await send(env, "subscription.active", data, new Date().toISOString(), "msg_x")).status).toBe(200);
+    expect(db.prepare("SELECT reason FROM billing_webhook_failures WHERE webhook_id = 'msg_x'").get()).toEqual({ reason: "No account matches this customer" });
+    expect(mails).toHaveLength(1);
+    expect(mails[0].to).toEqual(["support@getfincile.com"]);
+  });
+
+  it("unknown product: records it and alerts", async () => {
+    await send(env, "subscription.active", growth({ product_id: "prod_unknown", metadata: { website_user_id: "u1" } }), new Date().toISOString(), "msg_u");
+    expect(db.prepare("SELECT reason FROM billing_webhook_failures WHERE webhook_id = 'msg_u'").get()).toMatchObject({ reason: expect.stringContaining("Unknown product") });
+    expect(mails).toHaveLength(1);
+  });
+
+  it("database error: answers 500 so Dodo retries, alerts once, and the retry then succeeds", async () => {
+    const real = env.DB;
+    let broken = true;
+    env.DB = { ...real, batch: async (l: never) => { if (broken) throw new Error("D1 busy"); return real.batch(l); } } as unknown as Env["DB"];
+    expect((await send(env, "subscription.active", growth(), new Date().toISOString(), "msg_r")).status).toBe(500);
+    expect((await send(env, "subscription.active", growth(), new Date().toISOString(), "msg_r")).status).toBe(500);
+    expect(mails).toHaveLength(1);
+    expect(db.prepare("SELECT attempts FROM billing_webhook_failures WHERE webhook_id = 'msg_r'").get()).toEqual({ attempts: 2 });
+    broken = false;
+    expect((await send(env, "subscription.active", growth(), new Date().toISOString(), "msg_r")).status).toBe(200);
+    expect((await plans()).payments).toBe("growth");
+  });
+
+  it("a payment that arrives before the subscription still lands in the right account", async () => {
+    await send(env, "payment.succeeded", { payment_id: "pay_1", subscription_id: "sub_p", total_amount: 5900, currency: "USD", customer: { email: "pat@example.com" }, metadata: { website_user_id: "u1", org_id: "org_u1" } }, new Date().toISOString());
+    expect(db.prepare("SELECT org_id, amount_cents FROM billing_payments WHERE id = 'pay_1'").get()).toEqual({ org_id: "org_u1", amount_cents: 5900 });
+  });
+
+  it("works before the billing_periods table exists (schema not yet applied)", async () => {
+    db.exec("DROP TABLE billing_periods");
+    expect((await send(env, "subscription.active", growth(), new Date().toISOString())).status).toBe(200);
+    expect((await plans()).payments).toBe("growth");
+    expect((await summary()).state).toBe("active");
   });
 });

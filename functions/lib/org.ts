@@ -1,5 +1,6 @@
 import type { Env } from "./env";
 import type { WebUser } from "./auth";
+import { billingSummary, type BillingSummary } from "./billing-state";
 import { higherCcPlan, isPaidPlanFor, TIEOUT_FOR_PLAN, type CcPlan, type Plan, type Product } from "./plans";
 
 // Grace after a failed renewal (Dodo `subscription.on_hold`) before paid features stop.
@@ -55,4 +56,27 @@ export async function getEntitlements(env: Env, orgId: string, user: Pick<WebUse
 
 export function closechaseEnabled(env: Env): boolean {
   return env.CLOSECHASE_ENABLED === "true";
+}
+
+/** The org's one-plan billing state, for the billing page and the app-wide banner. */
+export async function getBillingSummary(env: Env, orgId: string, user: Pick<WebUser, "plan">): Promise<BillingSummary> {
+  const [sub, period] = await Promise.all([
+    env.DB.prepare("SELECT plan, status, cancel_at_period_end, grace_until FROM subscriptions WHERE org_id = ? AND product = 'payments'").bind(orgId)
+      .first<{ plan: string; status: string; cancel_at_period_end: number; grace_until: string | null }>(),
+    loadPeriod(env, orgId),
+  ]);
+  const plan = sub ? effectivePlan("payments", { product: "payments", ...sub }) : user.plan;
+  // Accounts from before subscriptions existed: users.plan only, shown as active with no dates.
+  if (!sub && plan !== "free") return { state: "active", plan, date: null };
+  return billingSummary(sub, period, plan);
+}
+
+/** Period dates, or null if the billing_periods table is not there yet. */
+async function loadPeriod(env: Env, orgId: string) {
+  try {
+    return await env.DB.prepare("SELECT current_period_end, trial_ends_at FROM billing_periods WHERE org_id = ? AND product = 'payments'").bind(orgId)
+      .first<{ current_period_end: string | null; trial_ends_at: string | null }>();
+  } catch {
+    return null;
+  }
 }

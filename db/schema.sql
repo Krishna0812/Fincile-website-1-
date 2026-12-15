@@ -273,3 +273,28 @@ CREATE TABLE IF NOT EXISTS google_logins (
   user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
   created_at TEXT NOT NULL
 );
+
+-- ===== Billing v2 (2026-12). Additive only. =====
+-- Dates Dodo reports for a subscription: when the paid period (or trial) ends.
+-- Kept beside subscriptions so that table needs no ALTER.
+CREATE TABLE IF NOT EXISTS billing_periods (
+  org_id TEXT NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+  product TEXT NOT NULL CHECK (product IN ('payments', 'closechase')),
+  current_period_end TEXT,
+  trial_ends_at TEXT,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (org_id, product)
+);
+
+-- Webhooks we could not apply (no matching account, unknown product, or an error).
+-- Each one emails an alert once; resolved_at is set when someone has dealt with it.
+CREATE TABLE IF NOT EXISTS billing_webhook_failures (
+  webhook_id TEXT PRIMARY KEY,
+  event_type TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  summary TEXT NOT NULL DEFAULT '',
+  attempts INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  last_attempt_at TEXT NOT NULL,
+  resolved_at TEXT
+);

@@ -1,7 +1,7 @@
 import type { Env } from "../../lib/env";
 import { getSessionUser } from "../../lib/auth";
 import { fail, json } from "../../lib/http";
-import { canManage, closechaseEnabled, getEntitlements, getMembership } from "../../lib/org";
+import { canManage, closechaseEnabled, getBillingSummary, getEntitlements, getMembership } from "../../lib/org";
 
 // Plans, subscription state and payment history for the caller's organization.
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -14,6 +14,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     env.DB.prepare("SELECT id, product, kind, status, amount_cents, currency, created_at FROM billing_payments WHERE org_id = ? ORDER BY created_at DESC LIMIT 100").bind(orgId),
   ]);
   return json({
+    summary: await getBillingSummary(env, orgId, user),
     entitlements: await getEntitlements(env, orgId, user),
     subscriptions: subs.results,
     payments: payments.results,
