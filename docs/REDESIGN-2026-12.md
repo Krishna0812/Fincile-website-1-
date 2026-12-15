@@ -20,7 +20,7 @@ Subsync backup: `subsync-sprint/redesign/subsync-live-backup-2026-12-15.js` in t
 |---|---|---|
 | Look | Card UI with 10 px buttons, no shared system with Fincile | Same Warm Ledger system, pill buttons, serif display |
 | Header on phones | Links hidden, no menu | Menu button with Escape to close and focus return, CTA beside it |
-| Pricing | Plain list | Three plans with the founding offer chip, anchor lands below the sticky header |
+| Pricing | Three plans in the old style | Three plans with the founding offer chip set apart, anchor lands below the sticky header |
 | Settings | Warning and empty states in the old style | Warning, error and empty states in the new style, one clear "Connect ClickUp" action |
 | Cookie notice | Could not be dismissed (CSS overrode `hidden`) | Dismisses and stays dismissed |
 
