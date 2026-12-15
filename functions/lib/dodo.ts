@@ -21,7 +21,21 @@ export function planForProductId(env: Env, productId: string | undefined): { pro
   return hit ? { product: hit[0], plan: hit[1] } : null;
 }
 
-/** Authenticated Dodo API call. Throws with the status on failure. */
+/** A failed Dodo call. code and detail come from Dodo's JSON error body when it has one. */
+export class DodoError extends Error {
+  constructor(readonly status: number, readonly code: string | null, readonly detail: string | null, label: string) {
+    super(`Dodo ${label} failed: ${status}${code ? ` ${code}` : ""}`);
+  }
+}
+
+async function dodoError(res: Response, label: string): Promise<DodoError> {
+  const body = (await res.json().catch(() => null)) as { code?: unknown; message?: unknown } | null;
+  const code = typeof body?.code === "string" ? body.code.slice(0, 80) : null;
+  const detail = typeof body?.message === "string" ? body.message.slice(0, 200) : null;
+  return new DodoError(res.status, code, detail, label);
+}
+
+/** Authenticated Dodo API call. Throws a DodoError with the status (and Dodo's code) on failure. */
 export async function dodo<T>(env: Env, method: string, path: string, body?: unknown): Promise<T> {
   if (!env.DODO_PAYMENTS_API_KEY) throw new Error("Billing is not configured");
   const res = await fetch(`${dodoBaseUrl(env)}${path}`, {
@@ -29,7 +43,7 @@ export async function dodo<T>(env: Env, method: string, path: string, body?: unk
     headers: { Authorization: `Bearer ${env.DODO_PAYMENTS_API_KEY}`, "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`Dodo ${method} ${path.split("/")[1]} failed: ${res.status}`);
+  if (!res.ok) throw await dodoError(res, `${method} ${path.split("/")[1]}`);
   return (await res.json().catch(() => ({}))) as T;
 }
 

@@ -21,7 +21,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     sub = await dodo<DodoSubscription>(env, "GET", `/subscriptions/${encodeURIComponent(id)}`);
   } catch (error) {
     console.error("billing sync read failed", error);
-    return fail(502, "Could not reach the payment provider. Your plan will update shortly.");
+    return fail(503, "Could not reach the payment provider. Your plan will update shortly.");
   }
   // Only the account that bought it may apply it: org in the checkout metadata, or the buyer's own id or email.
   const meta = sub.metadata ?? {};

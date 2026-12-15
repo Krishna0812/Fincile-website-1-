@@ -1,7 +1,7 @@
 import type { Env } from "../../lib/env";
 import { getSessionUser } from "../../lib/auth";
 import { fail, json, readJson } from "../../lib/http";
-import { dodo, dodoProductId } from "../../lib/dodo";
+import { dodo, DodoError, dodoProductId } from "../../lib/dodo";
 import { canManage, getMembership } from "../../lib/org";
 import { isPaidPlanFor, type CcPaidPlan, type PaidPlan, type Product } from "../../lib/plans";
 
@@ -24,7 +24,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       if (!sub.dodo_customer_id) return fail(404, "No billing account found yet");
       const back = encodeURIComponent(`${env.WEBSITE_URL}/app/billing`);
       const r = await dodo<{ link?: string }>(env, "POST", `/customers/${encodeURIComponent(sub.dodo_customer_id)}/customer-portal/session?return_url=${back}`);
-      if (!r.link) return fail(502, "Billing portal is unavailable right now");
+      if (!r.link) return fail(503, "Billing portal is unavailable right now");
       return json({ url: r.link });
     }
     if (action === "cancel" || action === "resume") {
@@ -45,7 +45,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     }
     return fail(400, "Unknown action");
   } catch (error) {
-    console.error("billing manage failed", error);
-    return fail(error instanceof Error && error.message.startsWith("Billing is not configured") ? 503 : 502, "Billing is unavailable right now. Try again or email support@getfincile.com.");
+    console.error("billing manage failed", action, error instanceof DodoError ? { status: error.status, code: error.code, detail: error.detail } : error);
+    // Dodo said no to the request itself (not an outage): tell the customer why, with Dodo's code for support.
+    if (error instanceof DodoError && error.status >= 400 && error.status < 500) return fail(409, rejectedMessage(action, error));
+    // Never 502: Cloudflare swaps a 502 for its own error page, which hides this message.
+    return fail(503, "Billing is unavailable right now. Try again or email support@getfincile.com.");
   }
 };
+
+const REJECTED: Record<string, string> = {
+  INACTIVE_SUBSCRIPTION_PLAN_CHANGE_NOT_SUPPORTED: "Your plan can't be changed while it isn't active. Update your card first.",
+  PENDING_PLAN_CHANGE_EXISTS: "A plan change is already in progress. Refresh this page in a minute.",
+  PLAN_CHANGE_PAYMENT_IN_PROGRESS: "A plan change payment is in progress. Refresh this page in a minute.",
+  PREVIOUS_PAYMENT_PENDING: "Your last payment is still processing. Try again in a few minutes.",
+};
+
+export function rejectedMessage(action: string, error: DodoError): string {
+  if (error.code && REJECTED[error.code]) return REJECTED[error.code];
+  const what = action === "change" ? "this plan change" : "this request";
+  return `Dodo Payments did not accept ${what} (${error.code || `error ${error.status}`}). Try again or email support@getfincile.com.`;
+}

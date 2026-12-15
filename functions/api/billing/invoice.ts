@@ -25,6 +25,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     });
   } catch (error) {
     console.error("invoice download failed", error);
-    return fail(502, "The invoice is not available right now. Try again or email support@getfincile.com.");
+    return fail(503, "The invoice is not available right now. Try again or email support@getfincile.com.");
   }
 };
