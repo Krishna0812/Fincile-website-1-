@@ -1,5 +1,5 @@
 // Website plans. Limits are enforced server-side only; the UI reads PLAN_INFO from src/lib/plans.ts.
-// Prices are 20% below the cheapest competitor at the same order volume (see docs/PRICING_RESEARCH.md).
+// Prices are whole dollars, at least 20% below the cheapest competitor at the same order volume (see docs/PRICING_RESEARCH.md).
 export const PAID_PLANS = ["starter", "growth", "scale"] as const;
 export type PaidPlan = (typeof PAID_PLANS)[number];
 export type Plan = "free" | PaidPlan;

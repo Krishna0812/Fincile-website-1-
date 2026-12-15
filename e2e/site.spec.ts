@@ -113,8 +113,8 @@ test('contact form: inline errors, focus on first error, error state on failure'
 test('pricing: slider recommends a plan and prices follow the 20% rule', async ({ page }) => {
   await page.goto('/pricing');
   await expect(page.getByText('$28', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('$44.80', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('$89.60', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('$44', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('$89', { exact: true }).first()).toBeVisible();
   const slider = page.getByLabel('How many orders a month?');
   await slider.focus();
   await page.keyboard.press('End');

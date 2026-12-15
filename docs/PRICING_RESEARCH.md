@@ -22,14 +22,14 @@ What each tier includes, in short:
 
 ## Rule and result
 
-Each paid Fincile plan = cheapest competitor at the same order volume x 0.8.
+Each paid Fincile plan = cheapest competitor at the same order volume x 0.8, rounded down to a whole dollar.
 
 | Plan | Orders | Cheapest competitor | Fincile |
 |---|---|---|---|
 | Free audit | 100 | n/a | $0 |
-| Starter | 500 | Link My Books $35 | **$28.00** |
-| Growth | 2,000 | Link My Books $56 | **$44.80** |
-| Scale | 8,000 | Link My Books $112 | **$89.60** |
+| Starter | 500 | Link My Books $35 | **$28** |
+| Growth | 2,000 | Link My Books $56 | **$44** |
+| Scale | 8,000 | Link My Books $112 | **$89** |
 
 `src/lib/plans.test.ts` fails the build if a price drifts from this rule. Limits live in `functions/lib/plans.ts`.
 

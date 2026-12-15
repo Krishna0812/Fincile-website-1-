@@ -1,13 +1,13 @@
 // Links and plan wording used across the site, kept in one place.
 
-// Website plans (billed by Dodo Payments). Prices are 20% below the cheapest
-// competitor at the same order volume; see docs/PRICING_RESEARCH.md. Limits are
+// Website plans (billed by Dodo Payments). Prices are whole dollars, at least
+// 20% below the cheapest competitor at the same order volume; see docs/PRICING_RESEARCH.md. Limits are
 // enforced in functions/lib/plans.ts, so change both together.
 export const PLANS = [
   { id: 'free', name: 'Free audit', monthly: 0, orders: 100, runs: '1 audit a month', pitch: 'See real exceptions before you pay.' },
   { id: 'starter', name: 'Starter', monthly: 28, orders: 500, runs: '4 audits a month', pitch: 'A reliable regular check without spreadsheets.' },
-  { id: 'growth', name: 'Growth', monthly: 44.8, orders: 2000, runs: 'Unlimited audits', pitch: 'Weekly checks for growing stores.' },
-  { id: 'scale', name: 'Scale', monthly: 89.6, orders: 8000, runs: 'Unlimited audits', pitch: 'High volume, where one missed settlement costs thousands.' },
+  { id: 'growth', name: 'Growth', monthly: 44, orders: 2000, runs: 'Unlimited audits', pitch: 'Weekly checks for growing stores.' },
+  { id: 'scale', name: 'Scale', monthly: 89, orders: 8000, runs: 'Unlimited audits', pitch: 'High volume, where one missed settlement costs thousands.' },
 ] as const;
 export type PlanId = (typeof PLANS)[number]['id'];
 

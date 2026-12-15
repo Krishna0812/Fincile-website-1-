@@ -12,7 +12,7 @@ const STEPS = [100, 250, 500, 1000, 2000, 4000, 8000];
 export default function Pricing() {
   useSeoMeta({
     title: 'Pricing | Fincile Shopify Payout Reconciliation',
-    description: 'Fincile plans from $28/month, 20% below the cheapest comparable tool at every order volume. Free audit up to 100 orders, 14-day free trial on paid plans.',
+    description: 'Fincile plans from $28/month, at least 20% below the cheapest comparable tool at every order volume. Free audit up to 100 orders, 14-day free trial on paid plans.',
     path: '/pricing',
   });
   useReveal();
@@ -96,7 +96,7 @@ export default function Pricing() {
             <div className="max-w-[720px]" data-reveal>
               <h2 id="compare-h" className="display text-[2.5rem] font-semibold leading-[1.06] md:text-[3.25rem]">How we set these prices.</h2>
               <p className="mt-4 text-muted-foreground">
-                Each paid plan is exactly 20% below the cheapest of these tools at the same monthly order volume. List prices, monthly billing, US dollars, checked on {COMPETITORS.checked}. They post your books to Xero or QuickBooks; Fincile audits payouts for errors, so the match is close, not identical.
+                Each paid plan is at least 20% below the cheapest of these tools at the same monthly order volume. List prices, monthly billing, US dollars, checked on {COMPETITORS.checked}. They post your books to Xero or QuickBooks; Fincile audits payouts for errors, so the match is close, not identical.
               </p>
             </div>
             <div className="mt-10 overflow-x-auto" data-reveal tabIndex={0} role="region" aria-label="Price comparison table">

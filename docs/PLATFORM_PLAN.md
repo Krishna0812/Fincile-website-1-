@@ -85,7 +85,7 @@ CloseChase (prefix `cc_`, every row has `org_id`):
 ## 9. Owner actions before live billing
 
 1. Finish Dodo business verification and switch the account to live mode.
-2. In Dodo, create subscription products: Payments (Starter $28, Growth $44.80, Scale $89.60) and CloseChase (Solo $29, Pro $59, Firm $99). Send the product ids.
+2. In Dodo, create subscription products: Payments (Starter $28, Growth $44, Scale $89) and CloseChase (Solo $29, Pro $59, Firm $99). Send the product ids.
 3. Add the webhook endpoint `https://getfincile.com/api/billing/webhook` in Dodo and copy its signing secret.
 4. Set Pages secrets: `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_WEBHOOK_KEY`, `DODO_PAYMENTS_ENVIRONMENT=live_mode`, product ids, `WEBSITE_URL`.
 5. Confirm the Resend sending domain for getfincile.com is verified (needed for CloseChase email).
