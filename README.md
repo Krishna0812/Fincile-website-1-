@@ -46,7 +46,7 @@ Tokens live in `src/index.css` as HSL variables that Tailwind and shadcn read.
 | Accent (`--primary`) | `#0B7A57` brand green | `#7BE3BA` |
 | Focus ring (`--ring`) | ink, 2 px, offset 2 px | cream |
 
-- **Type:** Instrument Serif (roman and italic) for display headings, Geist for text, IBM Plex Mono for money and table figures.
+- **Type:** Schibsted Grotesk Bold for the wordmark and display headings, Geist for text, IBM Plex Mono for money and table figures.
   Both serif faces are preloaded by the `preloadDisplayFont` plugin in `vite.config.ts`. A size-adjusted Georgia fallback
   for each face keeps layout shift near zero when `font-display: optional` falls back.
 - **Shape:** 12 px panels, 6 px small controls, full pill for buttons and chips.

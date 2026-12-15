@@ -13,9 +13,9 @@ function preloadDisplayFont(): Plugin {
     transformIndexHtml: {
       order: "post",
       handler(html, ctx) {
-        // Preload both faces: the hero heading uses the upright and the italic, and with
-        // font-display: optional a face that misses the first paint stays on the fallback.
-        const files = Object.keys(ctx.bundle ?? {}).filter((f) => /instrument-serif-latin-400-[\w-]+\.woff2$/.test(f));
+        // Preload the display face: with font-display: optional a face that misses the
+        // first paint stays on the fallback for the whole visit.
+        const files = Object.keys(ctx.bundle ?? {}).filter((f) => /schibsted-grotesk-latin-700-[\w-]+\.woff2$/.test(f));
         if (!files.length) return html;
         const links = files.map((f) => `\n    <link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`).join("");
         return html.replace("</title>", `</title>${links}`);

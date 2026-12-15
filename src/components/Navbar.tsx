@@ -17,7 +17,7 @@ const links = [
 
 export function Brand({ to = '/' }: { to?: string }) {
   return (
-    <Link to={to} className="flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]" aria-label="Fincile home">
+    <Link to={to} className="display flex items-center gap-2.5 text-[1.2rem]" aria-label="Fincile home">
       <img src={mark} alt="" width={49} height={24} className="h-6 w-auto" />
       Fincile
     </Link>

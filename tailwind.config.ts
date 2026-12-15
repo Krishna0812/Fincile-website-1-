@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
-        display: ['"Instrument Serif"', '"Instrument Serif Fallback"', 'Georgia', 'serif'],
+        display: ['"Schibsted Grotesk"', '"Schibsted Grotesk Fallback"', 'Arial', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
