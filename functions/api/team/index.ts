@@ -11,7 +11,7 @@ async function ctx(request: Request, env: Env) {
   const user = await getSessionUser(request, env);
   if (!user) return null;
   const m = await getMembership(env, user);
-  const plan = (await getEntitlements(env, m.orgId, user)).closechase;
+  const plan = (await getEntitlements()).closechase;
   return { user, ...m, seats: CC_LIMITS[plan].seats };
 }
 

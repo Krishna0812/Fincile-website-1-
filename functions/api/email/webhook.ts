@@ -1,13 +1,13 @@
 import type { Env } from "../../lib/env";
 import { fail, json } from "../../lib/http";
-import { verifyDodoWebhook } from "../../lib/dodo";
+import { verifyWebhookSignature } from "../../lib/webhook-signature";
 
 // Resend delivery events (signed by Svix with the same Standard Webhooks scheme as Dodo).
 // Bounces and complaints stop all further CloseChase email to that address for that organization.
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.RESEND_WEBHOOK_SECRET) return fail(503, "Webhook not configured");
   const raw = await request.text();
-  const ok = await verifyDodoWebhook(env.RESEND_WEBHOOK_SECRET, raw, {
+  const ok = await verifyWebhookSignature(env.RESEND_WEBHOOK_SECRET, raw, {
     id: request.headers.get("svix-id") || "",
     timestamp: request.headers.get("svix-timestamp") || "",
     signature: request.headers.get("svix-signature") || "",

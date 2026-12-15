@@ -1,11 +1,7 @@
 import type { Env } from "./env";
 import type { WebUser } from "./auth";
-import { isPaidPlanFor, type CcPlan, type Plan, type Product } from "./plans";
+import { OPEN_ACCESS, type CcPlan, type Plan } from "./plans";
 
-// Grace after a failed renewal (Dodo `subscription.on_hold`) before paid features stop.
-export const GRACE_DAYS = 7;
-
-export type SubscriptionRow = { product: Product; plan: string; status: string; grace_until: string | null };
 export type Entitlements = { payments: Plan; closechase: CcPlan };
 
 export type Role = "owner" | "admin" | "member";
@@ -32,24 +28,9 @@ export async function getOrgId(env: Env, user: Pick<WebUser, "id" | "name">): Pr
 
 export const canManage = (role: Role) => role === "owner" || role === "admin";
 
-// Pure: which plan a subscription row grants right now. Exported for tests.
-export function effectivePlan(product: Product, row: SubscriptionRow | null | undefined, now = Date.now()): string {
-  if (!row || !isPaidPlanFor(product, row.plan)) return "free";
-  if (row.status === "active") return row.plan;
-  // past_due: payment failed, inside the grace period. cancelled: keeps the time already paid for.
-  if ((row.status === "past_due" || row.status === "cancelled") && row.grace_until && Date.parse(row.grace_until) > now) return row.plan;
-  return "free";
-}
-
-// Server-side entitlements. Payments falls back to the legacy users.plan column when no subscription row exists.
-export async function getEntitlements(env: Env, orgId: string, user: Pick<WebUser, "plan">): Promise<Entitlements> {
-  const { results } = await env.DB.prepare("SELECT product, plan, status, grace_until FROM subscriptions WHERE org_id = ?").bind(orgId).all<SubscriptionRow>();
-  const find = (p: Product) => results.find((r) => r.product === p);
-  const paymentsRow = find("payments");
-  return {
-    payments: (paymentsRow ? effectivePlan("payments", paymentsRow) : user.plan) as Plan,
-    closechase: effectivePlan("closechase", find("closechase")) as CcPlan,
-  };
+// Server-side entitlements. Payments are switched off, so every organization gets OPEN_ACCESS.
+export async function getEntitlements(): Promise<Entitlements> {
+  return { ...OPEN_ACCESS };
 }
 
 export function closechaseEnabled(env: Env): boolean {

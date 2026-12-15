@@ -26,7 +26,7 @@ export const onRequestPost: Fn = async ({ request, env, data }) => {
   const perMonth = CC_LIMITS[data.plan].cyclesPerMonth;
   if (Number.isFinite(perMonth)) {
     const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM cc_cycles WHERE org_id = ? AND created_at >= ?").bind(data.orgId, monthStartIso()).first<{ n: number }>();
-    if ((used?.n ?? 0) >= perMonth) return fail(402, `Your ${data.plan} plan includes ${perMonth} collection a month. Upgrade to start more.`);
+    if ((used?.n ?? 0) >= perMonth) return fail(402, `This account includes ${perMonth} collection a month. It resets on the 1st.`);
   }
 
   const reqs = await env.DB.prepare("SELECT doc_type_id FROM cc_client_requirements WHERE client_id = ? AND org_id = ?").bind(client.id, data.orgId).all<{ doc_type_id: string }>();
