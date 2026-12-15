@@ -94,7 +94,7 @@ export function TeamPage() {
               <div className="grid gap-2"><label htmlFor="i-email" className="text-sm font-medium">Email</label><input id="i-email" name="email" type="email" className="field-input" required maxLength={254} /></div>
               <div className="grid gap-2">
                 <label htmlFor="i-role" className="text-sm font-medium">Role</label>
-                <select id="i-role" name="role" className="field-input" defaultValue="member"><option value="member">Member: works on clients</option><option value="admin">Admin: also manages billing and team</option></select>
+                <select id="i-role" name="role" className="field-input" defaultValue="member"><option value="member">Member: works on clients</option><option value="admin">Admin: also manages the team</option></select>
               </div>
               <button type="submit" className="btn btn-primary justify-self-start" disabled={!!busy} aria-busy={busy === 'invite'}>Send invite</button>
             </form>
