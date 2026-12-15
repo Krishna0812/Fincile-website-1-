@@ -120,6 +120,15 @@
   descent-override: 27%;
   line-gap-override: 0%;
 }
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  font-style: italic;
+  src: local("Georgia Italic"), local("Georgia-Italic"), local("Times New Roman Italic"), local("Liberation Serif Italic");
+  size-adjust: 88%;
+  ascent-override: 105%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
 
 @layer base {
   * {

@@ -13,9 +13,12 @@ function preloadDisplayFont(): Plugin {
     transformIndexHtml: {
       order: "post",
       handler(html, ctx) {
-        const file = Object.keys(ctx.bundle ?? {}).find((f) => /instrument-serif-latin-400-[\w-]+\.woff2$/.test(f));
-        if (!file) return html;
-        return html.replace("</title>", `</title>\n    <link rel="preload" href="/${file}" as="font" type="font/woff2" crossorigin />`);
+        // Preload both faces: the hero heading uses the upright and the italic, and with
+        // font-display: optional a face that misses the first paint stays on the fallback.
+        const files = Object.keys(ctx.bundle ?? {}).filter((f) => /instrument-serif-latin-400-[\w-]+\.woff2$/.test(f));
+        if (!files.length) return html;
+        const links = files.map((f) => `\n    <link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`).join("");
+        return html.replace("</title>", `</title>${links}`);
       },
     },
   };
