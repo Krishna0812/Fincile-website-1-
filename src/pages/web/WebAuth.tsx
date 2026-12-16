@@ -7,7 +7,7 @@ import { useSeoMeta } from '@/lib/seo';
 import { ErrorNote } from './AppShell';
 
 // Only same-site paths are allowed as a post-login destination (no open redirects).
-const safeNext = (n: string | null) => (n && /^\/(?![/\\])/.test(n) ? n : '/app');
+const safeNext = (n: string | null) => (n && /^\/(?![/\\])/.test(n) ? n : '/app/dashboard');
 
 export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
   const navigate = useNavigate();
@@ -55,7 +55,7 @@ export function WebAuth({ mode }: { mode: 'login' | 'signup' }) {
   };
 
   const other = mode === 'login' ? '/signup' : '/login';
-  const q = next !== '/app' ? `?next=${encodeURIComponent(next)}` : '';
+  const q = next !== '/app/dashboard' ? `?next=${encodeURIComponent(next)}` : '';
 
   if (sentTo) {
     return (

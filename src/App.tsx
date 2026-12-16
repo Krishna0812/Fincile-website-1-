@@ -24,6 +24,8 @@ const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Terms = lazy(() => import("./pages/Terms.tsx"));
 const WebAuth = lazy(() => import("./pages/web/WebAuth.tsx").then((m) => ({ default: m.WebAuth })));
 const WebDashboard = lazy(() => import("./pages/web/WebDashboard.tsx").then((m) => ({ default: m.WebDashboard })));
+const Overview = lazy(() => import("./pages/web/Overview.tsx").then((m) => ({ default: m.Overview })));
+const AppPricing = lazy(() => import("./pages/web/AppPricing.tsx").then((m) => ({ default: m.AppPricing })));
 const WebRun = lazy(() => import("./pages/web/WebRun.tsx").then((m) => ({ default: m.WebRun })));
 const CcHome = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcHome })));
 const CcClient = lazy(() => import("./pages/web/CloseChase.tsx").then((m) => ({ default: m.CcClient })));
@@ -66,6 +68,8 @@ const App = () => (
           <Route path="/login" element={<WebAuth mode="login" />} />
           <Route path="/signup" element={<WebAuth mode="signup" />} />
           <Route path="/app" element={<WebDashboard />} />
+          <Route path="/app/dashboard" element={<Overview />} />
+          <Route path="/app/pricing" element={<AppPricing />} />
           <Route path="/app/runs/:id" element={<WebRun />} />
           <Route path="/app/closechase" element={<CcHome />} />
           <Route path="/app/closechase/clients/:id" element={<CcClient />} />

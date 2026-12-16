@@ -157,6 +157,13 @@ test('SaaS flow: sign up, empty state, upgrade prompt, audit run, results', asyn
   await expect(page.getByRole('alert')).toContainText(/1 run per month/);
 });
 
+test('app: dashboard and plans pages need a login and send you back after it', async ({ page }) => {
+  for (const route of ['/app/dashboard', '/app/pricing']) {
+    await page.goto(route);
+    await expect(page).toHaveURL(new RegExp(`/login\\?next=${encodeURIComponent(route).replace(/%/g, '%')}`));
+  }
+});
+
 test('auth: wrong password shows an error, open redirects are ignored', async ({ page }) => {
   await page.goto('/login?next=//evil.example');
   await page.getByLabel('Email').fill('nobody@example.com');

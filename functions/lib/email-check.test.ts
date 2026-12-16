@@ -16,7 +16,7 @@ describe("isDisposable", () => {
 describe("safeNext", () => {
   it("keeps same-site paths only", () => {
     expect(safeNext("/app?upgrade=starter")).toBe("/app?upgrade=starter");
-    for (const bad of ["//evil.com", "/\\evil.com", "https://evil.com", "", null]) expect(safeNext(bad)).toBe("/app");
+    for (const bad of ["//evil.com", "/\\evil.com", "https://evil.com", "", null]) expect(safeNext(bad)).toBe("/app/dashboard");
   });
 });
 

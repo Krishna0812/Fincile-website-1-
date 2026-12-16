@@ -9,7 +9,7 @@ const navLink = 'rounded-lg px-2 py-2 sm:px-3 text-sm text-muted-foreground hove
 
 /** `closechase` shows the product switcher (feature flag); `plan` overrides the plan chip for the current product. */
 export function AppShell({ user, children, closechase, plan, product }: {
-  user: WebUser | null; children: React.ReactNode; closechase?: boolean; plan?: string; product?: 'payments' | 'closechase'; /** Tab to highlight; none on Account and Admin. */
+  user: WebUser | null; children: React.ReactNode; closechase?: boolean; plan?: string; product?: 'dashboard' | 'payments' | 'closechase' | 'pricing'; /** Tab to highlight; none on Account and Admin. */
 }) {
   const navigate = useNavigate();
   const logout = async () => {
@@ -20,15 +20,13 @@ export function AppShell({ user, children, closechase, plan, product }: {
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
         <nav className="wrap flex h-16 items-center gap-2 sm:gap-4" aria-label="Account">
-          <Brand to="/app" />
-          {closechase ? (
-            <div className="flex gap-1 sm:ml-4" role="group" aria-label="Products">
-              <Link to="/app" className={navLink} aria-current={product === 'payments' ? 'page' : undefined}><span className="sm:hidden">Audits</span><span className="hidden sm:inline">Payout audit</span></Link>
-              <Link to="/app/closechase" className={navLink} aria-current={product === 'closechase' ? 'page' : undefined}>Tieout</Link>
-            </div>
-          ) : (
-            <Link to="/app" className="ml-4 hidden rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground sm:block">Audits</Link>
-          )}
+          <Brand to="/app/dashboard" compact />
+          <div className="flex gap-1 sm:ml-4" role="group" aria-label="Sections">
+            <Link to="/app/dashboard" className={navLink} aria-current={product === 'dashboard' ? 'page' : undefined}><span className="sm:hidden">Home</span><span className="hidden sm:inline">Dashboard</span></Link>
+            <Link to="/app" className={navLink} aria-current={product === 'payments' ? 'page' : undefined}><span className="sm:hidden">Audits</span><span className="hidden sm:inline">Payout audit</span></Link>
+            {closechase && <Link to="/app/closechase" className={navLink} aria-current={product === 'closechase' ? 'page' : undefined}>Tieout</Link>}
+            <Link to="/app/pricing" className={`${navLink} hidden sm:block`} aria-current={product === 'pricing' ? 'page' : undefined}>Pricing</Link>
+          </div>
           {user?.role === 'admin' && <Link to="/admin" className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground">Admin</Link>}
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             {user ? <span className="chip hidden capitalize sm:inline-flex">{plan ?? user.plan}</span> : <span className="skeleton hidden h-6 w-14 sm:block" />}
