@@ -15,11 +15,12 @@ const links = [
   { label: 'Blog', href: '/blog', route: true },
 ];
 
-export function Brand({ to = '/' }: { to?: string }) {
+/** `compact` hides the word on narrow screens, where the signed-in header needs the room. */
+export function Brand({ to = '/', compact = false }: { to?: string; compact?: boolean }) {
   return (
     <Link to={to} className="flex shrink-0 items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]" aria-label="Fincile home">
       <img src={mark} alt="" width={49} height={24} className="h-6 w-auto" />
-      Fincile
+      <span className={compact ? 'hidden sm:inline' : undefined}>Fincile</span>
     </Link>
   );
 }
@@ -74,7 +75,7 @@ export default function Navbar() {
           <div className="hidden items-center gap-1 lg:flex">{links.map((l) => render(l, item))}</div>
           <div className="ml-auto hidden items-center gap-1.5 lg:flex">
             {signedIn ? (
-              <Link to="/app" className="btn btn-primary btn-sm">Dashboard</Link>
+              <Link to="/app/dashboard" className="btn btn-primary btn-sm">Dashboard</Link>
             ) : (
               <>
                 <Link to="/login" className={item}>Log in</Link>
@@ -97,7 +98,7 @@ export default function Navbar() {
           <div id="mobile-menu" className="wrap border-t border-border pb-6 pt-2 lg:hidden">
             {links.map((l) => render(l, 'block border-b border-border py-3.5 text-base'))}
             {signedIn ? (
-              <Link to="/app" className="btn btn-primary mt-5 w-full" onClick={close}>Dashboard</Link>
+              <Link to="/app/dashboard" className="btn btn-primary mt-5 w-full" onClick={close}>Dashboard</Link>
             ) : (
               <>
                 <Link to="/login" className="block border-b border-border py-3.5 text-base" onClick={close}>Log in</Link>

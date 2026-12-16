@@ -223,7 +223,7 @@ export function VerifyPage() {
   useEffect(() => {
     api<{ next: string }>('/api/auth/verify', { method: 'POST', body: JSON.stringify({ token }) })
       // Full load so the token page is gone from history and the new session is picked up everywhere.
-      .then((r) => window.location.replace(r.next || '/app'))
+      .then((r) => window.location.replace(r.next || '/app/dashboard'))
       .catch((e) => setError(e instanceof ApiError ? e.message : 'Something went wrong. Try the link again.'));
   }, [token]);
 

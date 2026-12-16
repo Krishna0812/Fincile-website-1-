@@ -14,7 +14,7 @@ export function isDisposable(email: string): boolean {
 }
 
 // Only same-site paths (no open redirects).
-export const safeNext = (n: unknown) => (typeof n === "string" && n.length < 500 && /^\/(?![/\\])/.test(n) ? n : "/app");
+export const safeNext = (n: unknown) => (typeof n === "string" && n.length < 500 && /^\/(?![/\\])/.test(n) ? n : "/app/dashboard");
 
 const DAY = 86_400_000;
 
